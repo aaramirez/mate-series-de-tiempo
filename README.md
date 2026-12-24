@@ -4,7 +4,7 @@ Datos que dependen de su pasado: estacionariedad y autocorrelación, procesos AR
 
 **Ver en línea:** https://aaramirez.github.io/mate-series-de-tiempo/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido ya está publicada para revisión.
+Este repositorio solo tiene el sitio generado. Curso completo: 11 capítulos con laboratorios interactivos, diagramas y prácticas. Los datos del curso están en `datos/`.
 
 | # | Capítulo |
 |---|---|

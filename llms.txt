@@ -9,3 +9,26 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/mate-series-de-tiempo/temario.md)
+
+## Parte 1 · Qué es una serie de tiempo
+
+- [01. Nociones básicas](https://aaramirez.github.io/mate-series-de-tiempo/01-nociones-basicas.md)
+- [02. Tendencia y estacionalidad](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.md)
+- [03. Predicción como proyección](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.md)
+
+## Parte 2 · Procesos estacionarios
+
+- [04. AR y MA](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.md)
+- [05. ARMA](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.md)
+- [06. Representación espectral](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.md)
+
+## Parte 3 · Más allá de la estacionariedad
+
+- [07. ARIMA](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.md)
+- [08. Modelos estacionales](https://aaramirez.github.io/mate-series-de-tiempo/08-modelos-estacionales.md)
+
+## Parte 4 · El ciclo de Box y Jenkins
+
+- [09. Identificación](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.md)
+- [10. Estimación y selección](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.md)
+- [11. Diagnóstico y predicción](https://aaramirez.github.io/mate-series-de-tiempo/11-diagnostico-y-prediccion.md)

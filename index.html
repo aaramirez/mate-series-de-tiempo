@@ -39,7 +39,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section>
   <h2>Cómo usar este curso</h2>
   <div class="prose">
-    <p><b>Estado.</b> El curso está en preparación. La <a href="temario.html">tabla de contenido</a> ya tiene los 11 capítulos con sus secciones y sus laboratorios, y está en revisión.</p>
+    <p><b>Estado.</b> Curso completo: los 11 capítulos tienen sus laboratorios, diagramas y prácticas. Empieza por la <a href="temario.html">tabla de contenido</a> o por el primer capítulo.</p>
     <p><b>Para quién es.</b> Para estudiantes de estadística, matemática, actuaría y economía, y para quien pronostica ventas, demanda o tráfico y quiere saber qué hay detrás. Conviene haber leído Procesos estocásticos (procesos, paseo al azar), Inferencia estadística (máxima verosimilitud, contrastes) y Álgebra lineal avanzada (espacios de Hilbert y el teorema de la proyección). Las ecuaciones en diferencias se repasan aquí en lo que hace falta.</p>
     <p><b>Cómo está hecho.</b> Una misma serie recorre el curso: la demanda mensual de electricidad de un país durante veinte años, con tendencia, estacionalidad y algún choque. Primero se describe y se limpia, luego se estudian los modelos con series simuladas, y al final se le aplica el ciclo completo de Box y Jenkins para pronosticar el año siguiente. Los laboratorios dejan mover los coeficientes de un ARMA y ver la serie, la autocorrelación, la autocorrelación parcial, las raíces en el plano complejo y el espectro. Las prácticas usan Python (`statsmodels.tsa`) o R (`forecast`, `stats::arima`). Este curso es la base de Econometría, donde están la cointegración y los modelos dinámicos; los modelos de volatilidad (GARCH) están en Finanzas cuantitativas.</p>
   </div>
@@ -54,32 +54,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <details class="stage" id="parte-1" open><summary><h2><span class="pn">Parte 1</span> Qué es una serie de tiempo</h2><span class="cuenta" data-etapa-cuenta="1"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="nociones-basicas"><span class="n">01</span><b>Series de tiempo, estacionariedad y autocorrelación</b><p>Una serie como realización de un proceso, la estacionariedad y la función de autocorrelación.</p></div>
-    <div class="mod soon" data-id="tendencia-y-estacionalidad"><span class="n">02</span><b>Estimación y supresión de la tendencia y la estacionalidad</b><p>Separar la serie en tendencia, componente estacional y resto, o quitarlas con diferencias.</p></div>
-    <div class="mod soon" data-id="prediccion-lineal-y-hilbert"><span class="n">03</span><b>La predicción lineal en el espacio de Hilbert L²</b><p>El mejor predictor lineal es una proyección ortogonal, y de ahí sale la autocorrelación parcial.</p></div>
+    <a class="mod" data-id="nociones-basicas" href="01-nociones-basicas.html"><span class="n">01</span><b>Series de tiempo, estacionariedad y autocorrelación</b><p>Una serie como realización de un proceso, la estacionariedad y la función de autocorrelación.</p></a>
+    <a class="mod" data-id="tendencia-y-estacionalidad" href="02-tendencia-y-estacionalidad.html"><span class="n">02</span><b>Estimación y supresión de la tendencia y la estacionalidad</b><p>Descomposición en tendencia, estación y resto (aditiva y multiplicativa), ajuste polinomial y medias móviles, promedios por estación, los operadores de retardo y de diferencias, la demostración de que diferenciar quita polinomios y estaciones, y la descomposición STL.</p></a>
+    <a class="mod" data-id="prediccion-lineal-y-hilbert" href="03-prediccion-lineal-y-hilbert.html"><span class="n">03</span><b>La predicción lineal en el espacio de Hilbert L²</b><p>El mejor predictor lineal como proyección ortogonal en $L^2$: esperanza condicional y proyección, ecuaciones de predicción y matriz de Toeplitz, autocorrelación parcial, convergencia en media cuadrática y teorema de Wold.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-2" open><summary><h2><span class="pn">Parte 2</span> Procesos estacionarios</h2><span class="cuenta" data-etapa-cuenta="2"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="ar-y-ma"><span class="n">04</span><b>Procesos lineales, autorregresivos y de promedios móviles</b><p>Construir dependencia filtrando ruido blanco: hacia el pasado de la serie o hacia el pasado del ruido.</p></div>
-    <div class="mod soon" data-id="arma"><span class="n">05</span><b>Procesos ARMA causales e invertibles</b><p>Juntar AR y MA, y saber cuándo el modelo tiene sentido mirando las raíces de dos polinomios.</p></div>
-    <div class="mod soon" data-id="representacion-espectral"><span class="n">06</span><b>La representación espectral de un proceso estacionario</b><p>Ver la serie como una suma de oscilaciones y medir cuánta varianza aporta cada frecuencia.</p></div>
+    <a class="mod" data-id="ar-y-ma" href="04-ar-y-ma.html"><span class="n">04</span><b>Procesos lineales, autorregresivos y de promedios móviles</b><p>Procesos lineales y filtros, MA(q) y MA(∞), AR(1) y AR(p), ecuaciones en diferencias lineales y sus raíces, y las huellas de cada familia en la autocorrelación y en la autocorrelación parcial.</p></a>
+    <a class="mod" data-id="arma" href="05-arma.html"><span class="n">05</span><b>Procesos ARMA causales e invertibles</b><p>El modelo ARMA(p, q), causalidad e invertibilidad como condiciones sobre las raíces, los pesos ψ, la redundancia por raíces comunes, la autocovarianza y la autocorrelación parcial de un ARMA y la función generadora de autocovarianzas.</p></a>
+    <a class="mod" data-id="representacion-espectral" href="06-representacion-espectral.html"><span class="n">06</span><b>La representación espectral de un proceso estacionario</b><p>Ver la serie como una suma de oscilaciones y medir cuánta varianza aporta cada frecuencia: ondas con amplitud aleatoria, teorema de Herglotz, densidad espectral del ARMA, filtros lineales y periodograma con sus propiedades asintóticas.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-3" open><summary><h2><span class="pn">Parte 3</span> Más allá de la estacionariedad</h2><span class="cuenta" data-etapa-cuenta="3"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="arima"><span class="n">07</span><b>Procesos integrados: ARIMA</b><p>Series que se vuelven estacionarias al diferenciarlas: el paseo al azar y sus parientes.</p></div>
-    <div class="mod soon" data-id="modelos-estacionales"><span class="n">08</span><b>Procesos estacionales: SARIMA</b><p>Dependencia que se repite cada 12 meses: diferencias estacionales y el modelo multiplicativo.</p></div>
+    <a class="mod" data-id="arima" href="07-arima.html"><span class="n">07</span><b>Procesos integrados: ARIMA</b><p>Series que se vuelven estacionarias al diferenciarlas: el paseo al azar y sus parientes, el modelo ARIMA(p, d, q), sus tres formas explícitas, los procesos IMA y el suavizamiento exponencial, la tendencia determinística frente a la estocástica y la sobrediferenciación.</p></a>
+    <a class="mod" data-id="modelos-estacionales" href="08-modelos-estacionales.html"><span class="n">08</span><b>Procesos estacionales: SARIMA</b><p>Estacionalidad determinística y estocástica, autocorrelación y parcial de los procesos estacionales, la diferencia estacional y sus raíces unitarias, el modelo multiplicativo SARIMA y el modelo de las líneas aéreas con su autocorrelación calculada completa.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-4" open><summary><h2><span class="pn">Parte 4</span> El ciclo de Box y Jenkins</h2><span class="cuenta" data-etapa-cuenta="4"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="identificacion"><span class="n">09</span><b>Identificación del modelo</b><p>Decidir transformaciones, diferencias y órdenes a partir de los datos.</p></div>
-    <div class="mod soon" data-id="estimacion-y-seleccion"><span class="n">10</span><b>Estimación de parámetros y selección del modelo</b><p>De Yule-Walker a la máxima verosimilitud exacta con el filtro de Kalman, y cómo elegir entre modelos.</p></div>
-    <div class="mod soon" data-id="diagnostico-y-prediccion"><span class="n">11</span><b>Diagnóstico y predicción</b><p>Comprobar que los residuos son ruido blanco y pronosticar con intervalos honestos.</p></div>
+    <a class="mod" data-id="identificacion" href="09-identificacion.html"><span class="n">09</span><b>Identificación del modelo</b><p>Transformación de Box-Cox, orden de diferenciación regular y estacional, las pruebas de Dickey-Fuller, Dickey-Fuller aumentada y KPSS, la distribución límite de Dickey-Fuller, lectura de la autocorrelación y de la parcial, la autocorrelación extendida, y la propuesta del modelo final de la demanda.</p></a>
+    <a class="mod" data-id="estimacion-y-seleccion" href="10-estimacion-y-seleccion.html"><span class="n">10</span><b>Estimación de parámetros y selección del modelo</b><p>De Yule-Walker a la máxima verosimilitud exacta con el filtro de Kalman, las propiedades de los estimadores y cómo elegir entre modelos con AIC y BIC.</p></a>
+    <a class="mod" data-id="diagnostico-y-prediccion" href="11-diagnostico-y-prediccion.html"><span class="n">11</span><b>Diagnóstico y predicción</b><p>Los residuos como ruido blanco, el contraste de Ljung-Box, normalidad, atípicos e intervención, el algoritmo de innovaciones, el error de predicción a h pasos, los intervalos gaussianos, de muestras grandes y por remuestreo, y la evaluación fuera de la muestra con datos reservados y con origen móvil.</p></a>
   </div>
 </details>
 
