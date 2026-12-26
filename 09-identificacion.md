@@ -37,7 +37,7 @@ La definición con $\lambda=0$ aparte parece arbitraria, pero no lo es: es el l�
 
 **Proposición 9.2** (el logaritmo es el límite de Box-Cox). Para todo $y>0$, $\displaystyle\lim_{\lambda\to0}\frac{y^{\lambda}-1}{\lambda}=\log y$.
 
-**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-limite).** Sea $a=\log y$ y $f(\lambda)=y^{\lambda}=e^{\lambda a}$. Entonces $(y^{\lambda}-1)/\lambda=(f(\lambda)-f(0))/(\lambda-0)$ es el cociente incremental de $f$ en $0$, que tiende a $f'(0)$. Como $f'(\lambda)=a\,e^{\lambda a}$, $f'(0)=a=\log y$. $\blacksquare$
+**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-limite).** Sea $a=\log y$ y $f(\lambda)=y^{\lambda}=e^{\lambda a}$. Entonces $(y^{\lambda}-1)/\lambda=(f(\lambda)-f(0))/(\lambda-0)$ es el cociente incremental de $f$ en $0$, que tiende a $f'(0)$. Como $f'(\lambda)=a\,e^{\lambda a}$, $f'(0)=a=\log y$.
 
 ∎
 
@@ -45,7 +45,7 @@ Así la familia es continua en $\lambda$, como en el laboratorio de abajo. ¿Qu�
 
 **Proposición 9.3** (qué λ estabiliza la varianza). Si la desviación típica de $Y_t$ es proporcional a una potencia de su media, $\operatorname{sd}(Y_t)=c\,\mu_t^{\,1-\lambda}$, entonces $\operatorname{Var}\bigl(Y_t^{(\lambda)}\bigr)\approx c^2$ no depende de $t$ (a primer orden).
 
-**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-delta).** Con $g(y)=(y^{\lambda}-1)/\lambda$ se tiene $g'(y)=y^{\lambda-1}$, también para $\lambda=0$ ($g=\log$, $g'=1/y$). Por el método delta, $\operatorname{Var}g(Y_t)\approx\mu_t^{2\lambda-2}\cdot c^2\mu_t^{2-2\lambda}=c^2$. $\blacksquare$
+**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-delta).** Con $g(y)=(y^{\lambda}-1)/\lambda$ se tiene $g'(y)=y^{\lambda-1}$, también para $\lambda=0$ ($g=\log$, $g'=1/y$). Por el método delta, $\operatorname{Var}g(Y_t)\approx\mu_t^{2\lambda-2}\cdot c^2\mu_t^{2-2\lambda}=c^2$.
 
 ∎
 
@@ -121,7 +121,7 @@ $$
 
 y el AR tiene una raíz unitaria ($\phi(1)=0$) si y solo si $\gamma=0$.
 
-**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-adf).** Para $j\ge2$, $X_{t-j}=X_{t-1}-\sum_{i=1}^{j-1}\nabla X_{t-i}$. Al sustituir en la ecuación, $X_t=\bigl(\sum_j\phi_j\bigr)X_{t-1}-\sum_{j\ge2}\phi_j\sum_{i=1}^{j-1}\nabla X_{t-i}+Z_t$. Al intercambiar las sumas, el coeficiente de $\nabla X_{t-i}$ es $-\sum_{j=i+1}^{p+1}\phi_j=\delta_i$. Restando $X_{t-1}$ a ambos lados queda [(9.3)](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#eq:st09-adf). Como $\phi(z)=1-\sum\phi_jz^j$, $\phi(1)=1-\sum\phi_j=-\gamma$. $\blacksquare$
+**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-adf).** Para $j\ge2$, $X_{t-j}=X_{t-1}-\sum_{i=1}^{j-1}\nabla X_{t-i}$. Al sustituir en la ecuación, $X_t=\bigl(\sum_j\phi_j\bigr)X_{t-1}-\sum_{j\ge2}\phi_j\sum_{i=1}^{j-1}\nabla X_{t-i}+Z_t$. Al intercambiar las sumas, el coeficiente de $\nabla X_{t-i}$ es $-\sum_{j=i+1}^{p+1}\phi_j=\delta_i$. Restando $X_{t-1}$ a ambos lados queda [(9.3)](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#eq:st09-adf). Como $\phi(z)=1-\sum\phi_jz^j$, $\phi(1)=1-\sum\phi_j=-\gamma$.
 
 ∎
 
@@ -183,7 +183,7 @@ La clave es el numerador.
 
 **Lema 9.5** (la suma que lo cambia todo). $\displaystyle\sum_{t=1}^nX_{t-1}Z_t=\tfrac12\Bigl(X_n^2-\sum_{t=1}^nZ_t^2\Bigr)$.
 
-**Demostración · [Lema 9.5](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-suma).** De $X_t=X_{t-1}+Z_t$, $X_t^2=X_{t-1}^2+2X_{t-1}Z_t+Z_t^2$, es decir $X_{t-1}Z_t=\tfrac12(X_t^2-X_{t-1}^2-Z_t^2)$. Sumando de $t=1$ a $n$, los términos $X_t^2-X_{t-1}^2$ se cancelan en cadena y queda $\tfrac12(X_n^2-X_0^2)-\tfrac12\sum Z_t^2$, con $X_0=0$. $\blacksquare$
+**Demostración · [Lema 9.5](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-suma).** De $X_t=X_{t-1}+Z_t$, $X_t^2=X_{t-1}^2+2X_{t-1}Z_t+Z_t^2$, es decir $X_{t-1}Z_t=\tfrac12(X_t^2-X_{t-1}^2-Z_t^2)$. Sumando de $t=1$ a $n$, los términos $X_t^2-X_{t-1}^2$ se cancelan en cadena y queda $\tfrac12(X_n^2-X_0^2)-\tfrac12\sum Z_t^2$, con $X_0=0$.
 
 ∎
 
@@ -197,7 +197,7 @@ $$
 
 Con constante, el denominador usa $W^\mu=W-\int_0^1W$ y el numerador es $\int_0^1W^\mu\,dW=\tfrac12\bigl(W(1)^2-1\bigr)-W(1)\int_0^1W$; con constante y tendencia, $W^\mu$ se reemplaza por los residuos de regresar $W$ sobre $1$ y $r$.
 
-**Demostración · [Teorema 9.6](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-df).** Se divide el numerador y el denominador de $n\hat\gamma$ por $n\sigma^2$ y $n^2\sigma^2$: $n\hat\gamma=\dfrac{(n\sigma^2)^{-1}\sum X_{t-1}Z_t}{(n^2\sigma^2)^{-1}\sum X_{t-1}^2}$. Por el lema [Lema 9.5](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-suma), el numerador es $\tfrac12\bigl(X_n^2/(n\sigma^2)-n^{-1}\sum Z_t^2/\sigma^2\bigr)$. Por el principio de invariancia de Donsker (se enuncia: el paseo reescalado $X_{\lfloor nr\rfloor}/(\sigma\sqrt n)$ converge en distribución a $W(r)$), $X_n/(\sigma\sqrt n)\Rightarrow W(1)$, y por la ley de los grandes números, $n^{-1}\sum Z_t^2\to\sigma^2$: el numerador converge a $\tfrac12(W(1)^2-1)$. En el denominador, $n^{-2}\sigma^{-2}\sum X_{t-1}^2=n^{-1}\sum\bigl(X_{t-1}/(\sigma\sqrt n)\bigr)^2$ es una suma de Riemann de $\int_0^1W^2$ (se enuncia, por el teorema de la aplicación continua). Los dos límites ocurren **juntos**, con el mismo $W$. Para $\tau$, el error estándar es $\hat s/(\sum X_{t-1}^2)^{1/2}$ con $\hat s^2\to\sigma^2$, y al dividir sale la segunda expresión. El caso con constante o tendencia es el mismo argumento con los residuos de la regresión de $X_t$ sobre esos términos, y da el numerador del enunciado. $\blacksquare$
+**Demostración · [Teorema 9.6](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-df).** Se divide el numerador y el denominador de $n\hat\gamma$ por $n\sigma^2$ y $n^2\sigma^2$: $n\hat\gamma=\dfrac{(n\sigma^2)^{-1}\sum X_{t-1}Z_t}{(n^2\sigma^2)^{-1}\sum X_{t-1}^2}$. Por el lema [Lema 9.5](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-suma), el numerador es $\tfrac12\bigl(X_n^2/(n\sigma^2)-n^{-1}\sum Z_t^2/\sigma^2\bigr)$. Por el principio de invariancia de Donsker (se enuncia: el paseo reescalado $X_{\lfloor nr\rfloor}/(\sigma\sqrt n)$ converge en distribución a $W(r)$), $X_n/(\sigma\sqrt n)\Rightarrow W(1)$, y por la ley de los grandes números, $n^{-1}\sum Z_t^2\to\sigma^2$: el numerador converge a $\tfrac12(W(1)^2-1)$. En el denominador, $n^{-2}\sigma^{-2}\sum X_{t-1}^2=n^{-1}\sum\bigl(X_{t-1}/(\sigma\sqrt n)\bigr)^2$ es una suma de Riemann de $\int_0^1W^2$ (se enuncia, por el teorema de la aplicación continua). Los dos límites ocurren **juntos**, con el mismo $W$. Para $\tau$, el error estándar es $\hat s/(\sum X_{t-1}^2)^{1/2}$ con $\hat s^2\to\sigma^2$, y al dividir sale la segunda expresión. El caso con constante o tendencia es el mismo argumento con los residuos de la regresión de $X_t$ sobre esos términos, y da el numerador del enunciado.
 
 ∎
 
@@ -254,7 +254,7 @@ Con esa fórmula se obtienen valores iniciales por el **método de los momentos*
 
 **Proposición 9.7** (la huella de un atípico aditivo en la doble diferencia). Si $x_t=n_t+\omega\,\mathbb 1\{t=t_0\}$ (un **atípico aditivo**, *additive outlier*: un valor aislado fuera de lugar), entonces $\nabla\nabla_{12}x_t=\nabla\nabla_{12}n_t+\omega\,(\delta_{t,t_0}-\delta_{t,t_0+1}-\delta_{t,t_0+12}+\delta_{t,t_0+13})$, donde $\delta$ es la delta de Kronecker.
 
-**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-eco).** Por linealidad basta aplicar el operador a $\mathbb 1\{t=t_0\}$. Como $\nabla\nabla_{12}=(1-B)(1-B^{12})=1-B-B^{12}+B^{13}$ y $B^k\mathbb 1\{t=t_0\}=\mathbb 1\{t-k=t_0\}=\mathbb 1\{t=t_0+k\}$, se obtiene $\mathbb 1\{t=t_0\}-\mathbb 1\{t=t_0+1\}-\mathbb 1\{t=t_0+12\}+\mathbb 1\{t=t_0+13\}$. $\blacksquare$
+**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-eco).** Por linealidad basta aplicar el operador a $\mathbb 1\{t=t_0\}$. Como $\nabla\nabla_{12}=(1-B)(1-B^{12})=1-B-B^{12}+B^{13}$ y $B^k\mathbb 1\{t=t_0\}=\mathbb 1\{t-k=t_0\}=\mathbb 1\{t=t_0+k\}$, se obtiene $\mathbb 1\{t=t_0\}-\mathbb 1\{t=t_0+1\}-\mathbb 1\{t=t_0+12\}+\mathbb 1\{t=t_0+13\}$.
 
 ∎
 

@@ -100,7 +100,7 @@ Lo notable de un atípico aditivo es el patrón que deja en los residuos.
 
 **Proposición 11.3** (un atípico aditivo se reparte en los residuos con los pesos π). Sea $\{x^*_t\}$ un ARIMA invertible con $\pi(B)x^*_t=Z_t$ ($\pi_0=1$) y se observa $x_t=x^*_t+\omega\,\mathbf 1[t=\tau]$. Los residuos del modelo, calculados con el modelo verdadero, son $\hat Z_t=Z_t+\omega\,\pi_{t-\tau}$ (con $\pi_j=0$ si $j<0$): el atípico aparece completo en $t=\tau$ y de allí en adelante se reparte con los pesos $\pi_1,\pi_2,\dots$, que decaen.
 
-**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-series-de-tiempo/11-diagnostico-y-prediccion.html#st11-ao).** Por linealidad, $\hat Z_t=\pi(B)x_t=\pi(B)x^*_t+\omega\,\pi(B)\mathbf 1[\,\cdot=\tau]_t=Z_t+\omega\sum_j\pi_j\mathbf 1[t-j=\tau]=Z_t+\omega\pi_{t-\tau}$. $\blacksquare$
+**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-series-de-tiempo/11-diagnostico-y-prediccion.html#st11-ao).** Por linealidad, $\hat Z_t=\pi(B)x_t=\pi(B)x^*_t+\omega\,\pi(B)\mathbf 1[\,\cdot=\tau]_t=Z_t+\omega\sum_j\pi_j\mathbf 1[t-j=\tau]=Z_t+\omega\pi_{t-\tau}$.
 
 ∎
 
@@ -162,7 +162,7 @@ $$
 
 su error es $X_{n+h}-P_nX_{n+h}=\sum_{j=0}^{h-1}\psi_jZ_{n+h-j}$ y su varianza, $v(h)=\sigma^2\sum_{j=0}^{h-1}\psi_j^2$.
 
-**Demostración · [Proposición 11.4](https://aaramirez.github.io/mate-series-de-tiempo/11-diagnostico-y-prediccion.html#st11-pred-h).** Por invertibilidad, cada $Z_s$ con $s\le n$ pertenece al espacio generado por $X_s,X_{s-1},\dots$, es decir, al pasado $\mathcal H$. La suma $S=\sum_{j\ge h}\psi_jZ_{n+h-j}$ solo contiene innovaciones de tiempo $\le n$, luego está en $\mathcal H$. El error $E=X_{n+h}-S=\sum_{j<h}\psi_jZ_{n+h-j}$ solo contiene innovaciones de tiempo $n+1,\dots,n+h$, y como $Z_s\perp\mathcal H$ para $s>n$ (no tienen correlación con $Z_s$ del pasado ni, por tanto, con $\mathcal H$), $E\perp\mathcal H$. Por la caracterización de la proyección por ortogonalidad, $S=P_nX_{n+h}$. La varianza de $E$ es la de una suma de ruidos blancos sin correlación con pesos $\psi_j$: $\sigma^2\sum_{j<h}\psi_j^2$. $\blacksquare$
+**Demostración · [Proposición 11.4](https://aaramirez.github.io/mate-series-de-tiempo/11-diagnostico-y-prediccion.html#st11-pred-h).** Por invertibilidad, cada $Z_s$ con $s\le n$ pertenece al espacio generado por $X_s,X_{s-1},\dots$, es decir, al pasado $\mathcal H$. La suma $S=\sum_{j\ge h}\psi_jZ_{n+h-j}$ solo contiene innovaciones de tiempo $\le n$, luego está en $\mathcal H$. El error $E=X_{n+h}-S=\sum_{j<h}\psi_jZ_{n+h-j}$ solo contiene innovaciones de tiempo $n+1,\dots,n+h$, y como $Z_s\perp\mathcal H$ para $s>n$ (no tienen correlación con $Z_s$ del pasado ni, por tanto, con $\mathcal H$), $E\perp\mathcal H$. Por la caracterización de la proyección por ortogonalidad, $S=P_nX_{n+h}$. La varianza de $E$ es la de una suma de ruidos blancos sin correlación con pesos $\psi_j$: $\sigma^2\sum_{j<h}\psi_j^2$.
 
 ∎
 
@@ -170,7 +170,7 @@ Ahora se ve lo que dice el predictor sobre el futuro.
 
 **Proposición 11.5** (el error de predicción crece con h). $v(h)$ es creciente en $h$. Si el proceso es estacionario (ARMA causal), $v(h)\uparrow\gamma(0)=\sigma^2\sum_j\psi_j^2<\infty$. Si es un ARIMA con $d\ge1$ y $\theta(1)\ne0$, $v(h)\to\infty$, y para $d=1$ $v(h)\sim\sigma^2c^2h$ con $c=\theta(1)/\phi(1)$.
 
-**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-series-de-tiempo/11-diagnostico-y-prediccion.html#st11-v-h).** $v(h+1)-v(h)=\sigma^2\psi_h^2\ge0$, luego $v$ crece. En el caso estacionario, $\sum\psi_j^2<\infty$ (los $\psi_j$ decaen geométricamente) y las sumas parciales tienden a $\gamma(0)/\sigma^2$ ([cap. 5](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html)). En el integrado con $d=1$, la proposición sobre los pesos $\psi$ del [cap. 7](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html) da $\psi_j\to c\ne0$; entonces $\psi_j^2\ge c^2/2$ para $j\ge J$ y la suma supera $(h-J)c^2/2\to\infty$; con más precisión, $\tfrac1h\sum_{j<h}\psi_j^2\to c^2$ (promedio de Cesàro). Con $d\ge2$ los $\psi_j$ crecen y diverge más rápido. $\blacksquare$
+**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-series-de-tiempo/11-diagnostico-y-prediccion.html#st11-v-h).** $v(h+1)-v(h)=\sigma^2\psi_h^2\ge0$, luego $v$ crece. En el caso estacionario, $\sum\psi_j^2<\infty$ (los $\psi_j$ decaen geométricamente) y las sumas parciales tienden a $\gamma(0)/\sigma^2$ ([cap. 5](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html)). En el integrado con $d=1$, la proposición sobre los pesos $\psi$ del [cap. 7](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html) da $\psi_j\to c\ne0$; entonces $\psi_j^2\ge c^2/2$ para $j\ge J$ y la suma supera $(h-J)c^2/2\to\infty$; con más precisión, $\tfrac1h\sum_{j<h}\psi_j^2\to c^2$ (promedio de Cesàro). Con $d\ge2$ los $\psi_j$ crecen y diverge más rápido.
 
 ∎
 

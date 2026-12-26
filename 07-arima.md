@@ -27,7 +27,7 @@ El saldo más sencillo acumula movimientos que no tienen ninguna memoria. El pas
 
 **Proposición 7.2** (el paseo al azar no es estacionario). Para $s\le t$, $\operatorname{Cov}(X_s,X_t)=s\sigma^2$. En particular $\operatorname{Var}X_t=t\sigma^2$ y $\operatorname{Corr}(X_s,X_t)=\sqrt{s/t}$. Como la varianza depende de $t$, el proceso no es estacionario.
 
-**Demostración · [Proposición 7.2](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-paseo-no-est).** Por bilinealidad, $\operatorname{Cov}(X_s,X_t)=\sum_{u=1}^s\sum_{v=1}^t\operatorname{Cov}(Z_u,Z_v)$. Como el ruido blanco no tiene correlación, solo sobreviven los términos con $u=v$, que son $\sigma^2$ cada uno, y hay $\min(s,t)=s$ de ellos. Con $s=t$ sale $\operatorname{Var}X_t=t\sigma^2$, y la correlación es $s\sigma^2/\sqrt{s\sigma^2\cdot t\sigma^2}=\sqrt{s/t}$. $\blacksquare$
+**Demostración · [Proposición 7.2](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-paseo-no-est).** Por bilinealidad, $\operatorname{Cov}(X_s,X_t)=\sum_{u=1}^s\sum_{v=1}^t\operatorname{Cov}(Z_u,Z_v)$. Como el ruido blanco no tiene correlación, solo sobreviven los términos con $u=v$, que son $\sigma^2$ cada uno, y hay $\min(s,t)=s$ de ellos. Con $s=t$ sale $\operatorname{Var}X_t=t\sigma^2$, y la correlación es $s\sigma^2/\sqrt{s\sigma^2\cdot t\sigma^2}=\sqrt{s/t}$.
 
 ∎
 
@@ -105,7 +105,7 @@ Los $\psi_k$ de un ARIMA son las **sumas parciales** de los de su ARMA: un solo 
 
 **Proposición 7.5** (los pesos ψ de un ARIMA no son sumables). Si $d\ge1$ y $\theta(1)\ne0$, entonces $\sum_j|\psi_j|=\infty$. Para $d=1$ además $\psi_j\to\theta(1)/\phi(1)\ne0$, así que tampoco $\sum\psi_j^2$ converge.
 
-**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-psi-no-sum).** Por la definición de $\psi$ vale, como identidad de series de potencias, $\phi(z)(1-z)^d\,\psi(z)=\theta(z)$. Supón que $\sum|\psi_j|<\infty$. Entonces la serie $\psi(z)$ converge absolutamente en $|z|\le1$ y es continua allí (criterio de Weierstrass), y la identidad vale para $|z|<1$. Haciendo $z\to1^-$ el lado izquierdo tiende a $\phi(1)\cdot0\cdot\psi(1)=0$ y el derecho a $\theta(1)\ne0$: contradicción. Para $d=1$, por [(7.2)](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#eq:st07-psi), $\psi_k$ son las sumas parciales de los $\chi_j$, que son absolutamente sumables (el ARMA es causal), y tienden a $\sum\chi_j=\chi(1)=\theta(1)/\phi(1)$, distinto de cero. $\blacksquare$
+**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-psi-no-sum).** Por la definición de $\psi$ vale, como identidad de series de potencias, $\phi(z)(1-z)^d\,\psi(z)=\theta(z)$. Supón que $\sum|\psi_j|<\infty$. Entonces la serie $\psi(z)$ converge absolutamente en $|z|\le1$ y es continua allí (criterio de Weierstrass), y la identidad vale para $|z|<1$. Haciendo $z\to1^-$ el lado izquierdo tiende a $\phi(1)\cdot0\cdot\psi(1)=0$ y el derecho a $\theta(1)\ne0$: contradicción. Para $d=1$, por [(7.2)](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#eq:st07-psi), $\psi_k$ son las sumas parciales de los $\chi_j$, que son absolutamente sumables (el ARMA es causal), y tienden a $\sum\chi_j=\chi(1)=\theta(1)/\phi(1)$, distinto de cero.
 
 ∎
 
@@ -115,7 +115,7 @@ La forma invertida sí tiene buen comportamiento si $\theta$ es invertible, y ti
 
 **Proposición 7.6** (en un ARIMA invertible los pesos π suman cero). Si $d\ge1$ y $\theta(z)\ne0$ en $|z|\le1$, los $\pi_j$ decaen geométricamente y $\sum_j\pi_j=\pi(1)=0$. Por tanto $X_t=-\sum_{j\ge1}\pi_jX_{t-j}+Z_t$ con pesos $-\pi_j$ que **suman 1**: el pronóstico a un paso es una combinación del pasado de pesos unitarios.
 
-**Demostración · [Proposición 7.6](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-pi-suman).** Como $\theta$ no tiene ceros en el disco cerrado, $1/\theta(z)$ es analítica allí y sus coeficientes decaen geométricamente; lo mismo $\pi(z)=\phi(z)(1-z)^d/\theta(z)$, que converge absolutamente en $|z|\le1$ y es continua. En $|z|<1$, $\pi(z)\theta(z)=\phi(z)(1-z)^d$; con $z\to1^-$, $\pi(1)\theta(1)=0$ y $\theta(1)\ne0$, luego $\pi(1)=0$. Como $\pi_0=1$, $\sum_{j\ge1}(-\pi_j)=1$. $\blacksquare$
+**Demostración · [Proposición 7.6](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-pi-suman).** Como $\theta$ no tiene ceros en el disco cerrado, $1/\theta(z)$ es analítica allí y sus coeficientes decaen geométricamente; lo mismo $\pi(z)=\phi(z)(1-z)^d/\theta(z)$, que converge absolutamente en $|z|\le1$ y es continua. En $|z|<1$, $\pi(z)\theta(z)=\phi(z)(1-z)^d$; con $z\to1^-$, $\pi(1)\theta(1)=0$ y $\theta(1)\ne0$, luego $\pi(1)=0$. Como $\pi_0=1$, $\sum_{j\ge1}(-\pi_j)=1$.
 
 ∎
 
@@ -157,7 +157,7 @@ $$
 P_nX_{n+1}=X_n-\theta\bigl(X_n-P_{n-1}X_n\bigr)=(1-\theta)X_n+\theta\,P_{n-1}X_n,
 $$
 
-que es [(7.3)](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#eq:st07-ses) con $\alpha=1-\theta$. Para $h\ge2$, $X_{n+h}=X_{n+1}+\sum_{k=2}^h(Z_{n+k}-\theta Z_{n+k-1})$ y todos los $Z$ del segundo término son posteriores a $n$, luego ortogonales a $H_n$: $P_nX_{n+h}=P_nX_{n+1}$. El error es $X_{n+h}-P_nX_{n+1}=(1-\theta)\sum_{k=1}^{h-1}Z_{n+k}+Z_{n+h}$, con varianza $\sigma^2[(h-1)\alpha^2+1]$. $\blacksquare$
+que es [(7.3)](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#eq:st07-ses) con $\alpha=1-\theta$. Para $h\ge2$, $X_{n+h}=X_{n+1}+\sum_{k=2}^h(Z_{n+k}-\theta Z_{n+k-1})$ y todos los $Z$ del segundo término son posteriores a $n$, luego ortogonales a $H_n$: $P_nX_{n+h}=P_nX_{n+1}$. El error es $X_{n+h}-P_nX_{n+1}=(1-\theta)\sum_{k=1}^{h-1}Z_{n+k}+Z_{n+h}$, con varianza $\sigma^2[(h-1)\alpha^2+1]$.
 
 ∎
 
@@ -187,7 +187,7 @@ En el primer caso la tendencia es una recta fija y la serie oscila alrededor. En
 
 **Proposición 7.11** (un choque se olvida o se arrastra). Se suma $\kappa$ a la innovación $Z_{t_0}$ de un proceso cuya forma de *shocks* es $X_t=\text{tendencia}+\sum_j\psi_jZ_{t-j}$. El efecto sobre $X_{t_0+h}$ es $\kappa\psi_h$. En una serie estacionaria en tendencia, $\psi_h\to0$ (geométricamente) y el choque se olvida. En una estacionaria en diferencias con $d=1$, $\psi_h\to\theta(1)/\phi(1)\ne0$: el choque deja un cambio permanente de nivel. Con el paseo al azar es exactamente $\kappa$ para todo $h\ge0$.
 
-**Demostración · [Proposición 7.11](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-choque).** Todo es lineal en las innovaciones: sumar $\kappa$ a $Z_{t_0}$ suma $\kappa\psi_{t-t_0}$ a $X_t$ y deja los demás términos iguales. En una serie estacionaria en tendencia, $\psi_h$ son los pesos del ARMA causal $U_t$, que decaen geométricamente. En una estacionaria en diferencias, los $\psi_h$ son las sumas parciales de los del ARMA de las diferencias, y la proposición [Proposición 7.5](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-psi-no-sum) da su límite. $\blacksquare$
+**Demostración · [Proposición 7.11](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-choque).** Todo es lineal en las innovaciones: sumar $\kappa$ a $Z_{t_0}$ suma $\kappa\psi_{t-t_0}$ a $X_t$ y deja los demás términos iguales. En una serie estacionaria en tendencia, $\psi_h$ son los pesos del ARMA causal $U_t$, que decaen geométricamente. En una estacionaria en diferencias, los $\psi_h$ son las sumas parciales de los del ARMA de las diferencias, y la proposición [Proposición 7.5](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-psi-no-sum) da su límite.
 
 ∎
 
@@ -199,7 +199,7 @@ Hay otra manera de ver el contraste: ¿qué pasa si se diferencia una serie con 
 
 **Proposición 7.12** (diferenciar una tendencia lineal da un MA(1) con θ = 1). Si $X_t=a+bt+Z_t$ con $Z_t\sim\mathrm{RB}(0,\sigma^2)$, entonces $\nabla X_t=b+Z_t-Z_{t-1}$: un MA(1) con media $b$ y $\theta=1$ en la convención $1-\theta B$. Su autocorrelación es $\rho(1)=-1/2$ y $\rho(h)=0$ para $h\ge2$. El proceso no es invertible: ni siquiera $Z_t$ se puede expresar como límite de combinaciones del pasado de $\nabla X$.
 
-**Demostración · [Proposición 7.12](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-ma1-theta1).** $\nabla X_t=a+bt+Z_t-a-b(t-1)-Z_{t-1}=b+Z_t-Z_{t-1}$. Su autocovarianza: $\gamma(0)=2\sigma^2$, $\gamma(1)=\operatorname{Cov}(Z_t-Z_{t-1},Z_{t-1}-Z_{t-2})=-\sigma^2$ y $\gamma(h)=0$ para $h\ge2$, de donde $\rho(1)=-1/2$. Para la invertibilidad, el polinomio MA es $1-z$, con la raíz $z=1$ **sobre** el círculo unitario. Concretamente, sea $W_t=\nabla X_t-b=Z_t-Z_{t-1}$: la suma telescópica $\sum_{j=0}^mW_{t-j}=Z_t-Z_{t-m-1}$ no converge a $Z_t$ en media cuadrática, porque el error $Z_{t-m-1}$ tiene varianza $\sigma^2$ para todo $m$. $\blacksquare$
+**Demostración · [Proposición 7.12](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-ma1-theta1).** $\nabla X_t=a+bt+Z_t-a-b(t-1)-Z_{t-1}=b+Z_t-Z_{t-1}$. Su autocovarianza: $\gamma(0)=2\sigma^2$, $\gamma(1)=\operatorname{Cov}(Z_t-Z_{t-1},Z_{t-1}-Z_{t-2})=-\sigma^2$ y $\gamma(h)=0$ para $h\ge2$, de donde $\rho(1)=-1/2$. Para la invertibilidad, el polinomio MA es $1-z$, con la raíz $z=1$ **sobre** el círculo unitario. Concretamente, sea $W_t=\nabla X_t-b=Z_t-Z_{t-1}$: la suma telescópica $\sum_{j=0}^mW_{t-j}=Z_t-Z_{t-m-1}$ no converge a $Z_t$ en media cuadrática, porque el error $Z_{t-m-1}$ tiene varianza $\sigma^2$ para todo $m$.
 
 ∎
 
@@ -221,7 +221,7 @@ Diferenciar de menos deja una raíz unitaria sin quitar (la autocorrelación dec
 
 **Proposición 7.13** (una diferencia de más agrega una raíz unitaria al MA). Si $\{X_t\}$ es un ARMA(p, q) estacionario, $\phi(B)X_t=\theta(B)Z_t$, entonces $\nabla X_t$ es un ARMA(p, q+1) con polinomio de promedios móviles $(1-z)\theta(z)$. Tiene una raíz sobre el círculo unitario, y no es invertible.
 
-**Demostración · [Proposición 7.13](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-sobredif).** Aplicando $(1-B)$ a ambos lados, $\phi(B)\,\nabla X_t=(1-B)\theta(B)Z_t$, y $(1-z)\theta(z)$ es un polinomio de grado $q+1$ que se anula en $z=1$. $\blacksquare$
+**Demostración · [Proposición 7.13](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-sobredif).** Aplicando $(1-B)$ a ambos lados, $\phi(B)\,\nabla X_t=(1-B)\theta(B)Z_t$, y $(1-z)\theta(z)$ es un polinomio de grado $q+1$ que se anula en $z=1$.
 
 ∎
 
@@ -229,7 +229,7 @@ Si el proceso original ya era estacionario, la autocorrelación no se corrige: e
 
 **Proposición 7.14** (diferenciar ruido blanco k veces). Si $Z_t\sim\mathrm{RB}(0,\sigma^2)$, $\operatorname{Var}(\nabla^kZ_t)=\binom{2k}{k}\sigma^2$ y $\rho(1)=-k/(k+1)$. La varianza vale $\sigma^2$, $2\sigma^2$, $6\sigma^2$, $20\sigma^2$ y $70\sigma^2$ para $k=0,\dots,4$.
 
-**Demostración · [Proposición 7.14](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-var-dif).** $\nabla^kZ_t=\sum_{j=0}^k(-1)^j\binom kjZ_{t-j}$. Su autocovarianza es $\gamma(h)=\sigma^2\sum_j(-1)^j\binom kj(-1)^{j+h}\binom k{j+h}=(-1)^h\sigma^2\sum_j\binom kj\binom k{k-j-h}=(-1)^h\sigma^2\binom{2k}{k-h}$, por la identidad de Vandermonde. Con $h=0$, $\binom{2k}k\sigma^2$; y $\rho(1)=-\binom{2k}{k-1}/\binom{2k}k=-k/(k+1)$. $\blacksquare$
+**Demostración · [Proposición 7.14](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-var-dif).** $\nabla^kZ_t=\sum_{j=0}^k(-1)^j\binom kjZ_{t-j}$. Su autocovarianza es $\gamma(h)=\sigma^2\sum_j(-1)^j\binom kj(-1)^{j+h}\binom k{j+h}=(-1)^h\sigma^2\sum_j\binom kj\binom k{k-j-h}=(-1)^h\sigma^2\binom{2k}{k-h}$, por la identidad de Vandermonde. Con $h=0$, $\binom{2k}k\sigma^2$; y $\rho(1)=-\binom{2k}{k-1}/\binom{2k}k=-k/(k+1)$.
 
 ∎
 

@@ -15,7 +15,7 @@ licencia: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es)
 
 El material de Matemática está en proceso de curado: puede tener errores.
 
-Hasta el [cap. 5](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html) todo se dijo en el **dominio del tiempo** (*time domain*): la autocovarianza $\gamma(h)$ responde «¿cuánto se parece la serie a sí misma $h$ meses después?». Este capítulo responde la misma pregunta en el **dominio de la frecuencia** (*frequency domain*): «¿cuánta de la varianza viene de oscilaciones lentas y cuánta de rápidas?». Son dos descripciones de una misma información, y pasar de una a la otra se hace con la transformada de Fourier, la herramienta del curso de [ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/temario.html) que aquí se usa sin repasarla más allá de lo necesario.
+Hasta el [cap. 5](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html) todo se dijo en el **dominio del tiempo** (*time domain*): la autocovarianza $\gamma(h)$ responde «¿cuánto se parece la serie a sí misma $h$ meses después?». Este capítulo responde la misma pregunta en el **dominio de la frecuencia** (*frequency domain*): «¿cuánta de la varianza viene de oscilaciones lentas y cuánta de rápidas?». Son dos descripciones de una misma información, y pasar de una a la otra se hace con la transformada de Fourier, la herramienta del curso de [ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/13-transformadas-integrales.html) que aquí se usa sin repasarla más allá de lo necesario.
 
 Dos convenciones. La **frecuencia angular** $\lambda\in[-\pi,\pi]$ se mide en radianes por periodo (por mes) y la **frecuencia** $\nu=\lambda/2\pi\in[0,\tfrac12]$ en ciclos por mes; el **periodo** de una oscilación es $1/\nu=2\pi/\lambda$ meses. Una oscilación anual tiene $\nu=1/12$ y periodo 12; la más rápida que se ve en datos mensuales tiene $\nu=\tfrac12$ (periodo de 2 meses). Y la serie que sirve de ejemplo es la demanda de electricidad $y_t$ del curso, pero diferenciada: $\nabla\log y_t$, con $n=239$ valores, que ya no tiene tendencia (la tendencia concentraría casi todo en las frecuencias más bajas).
 
@@ -47,7 +47,7 @@ $$
 E[X_{t+h}X_t]=\sum_j\sigma_j^2\bigl[\cos\omega_j(t+h)\cos\omega_jt+\sin\omega_j(t+h)\sin\omega_jt\bigr]=\sum_j\sigma_j^2\cos(\omega_jh),
 $$
 
-por la identidad $\cos a\cos b+\sin a\sin b=\cos(a-b)$ con $a=\omega_j(t+h)$ y $b=\omega_jt$. No depende de $t$. $\blacksquare$
+por la identidad $\cos a\cos b+\sin a\sin b=\cos(a-b)$ con $a=\omega_j(t+h)$ y $b=\omega_jt$. No depende de $t$.
 
 ∎
 
@@ -93,7 +93,7 @@ $$
 \sum_{s,t}a_s\bar a_t\gamma(s-t)=\int\Bigl(\sum_sa_se^{is\lambda}\Bigr)\overline{\Bigl(\sum_ta_te^{it\lambda}\Bigr)}\,dF(\lambda)=\int\Bigl|\sum_sa_se^{is\lambda}\Bigr|^2dF(\lambda)\ge0,
 $$
 
-porque $F$ no decrece. (⇒) En el caso general, la idea es esta: para cada $n$ se define $f_n(\lambda)=\frac{1}{2\pi n}\sum_{s,t=1}^{n}e^{-is\lambda}\gamma(s-t)e^{it\lambda}$, que es $\ge0$ por hipótesis (con $a_s=e^{-is\lambda}$), cumple $\int_{-\pi}^{\pi}e^{ih\lambda}f_n(\lambda)\,d\lambda=(1-|h|/n)\gamma(h)$ para $|h|<n$, y las distribuciones $F_n(\lambda)=\int_{-\pi}^\lambda f_n$ están acotadas por $\gamma(0)$; el teorema de selección de Helly extrae una subsucesión que converge a una $F$, y al pasar al límite se obtiene [(6.3)](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#eq:st06-herglotz). La unicidad sale de la unicidad de los coeficientes de Fourier. Esa demostración general se da solo como idea; el caso con autocovarianza sumable, el que usa el resto del capítulo, se demuestra completo a continuación. $\blacksquare$
+porque $F$ no decrece. (⇒) En el caso general, la idea es esta: para cada $n$ se define $f_n(\lambda)=\frac{1}{2\pi n}\sum_{s,t=1}^{n}e^{-is\lambda}\gamma(s-t)e^{it\lambda}$, que es $\ge0$ por hipótesis (con $a_s=e^{-is\lambda}$), cumple $\int_{-\pi}^{\pi}e^{ih\lambda}f_n(\lambda)\,d\lambda=(1-|h|/n)\gamma(h)$ para $|h|<n$, y las distribuciones $F_n(\lambda)=\int_{-\pi}^\lambda f_n$ están acotadas por $\gamma(0)$; el teorema de selección de Helly extrae una subsucesión que converge a una $F$, y al pasar al límite se obtiene [(6.3)](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#eq:st06-herglotz). La unicidad sale de la unicidad de los coeficientes de Fourier. Esa demostración general se da solo como idea; el caso con autocovarianza sumable, el que usa el resto del capítulo, se demuestra completo a continuación.
 
 ∎
 
@@ -111,7 +111,7 @@ $$
 0\le f_n(\lambda)=\frac1{2\pi n}\sum_{s,t=1}^{n}e^{-is\lambda}\gamma(s-t)e^{it\lambda}=\frac1{2\pi}\sum_{|h|<n}\Bigl(1-\frac{|h|}{n}\Bigr)\gamma(h)e^{-ih\lambda},
 $$
 
-donde se agruparon los $n-|h|$ pares con $s-t=h$. Los sumandos de la derecha están dominados por $|\gamma(h)|$, que es sumable, y convergen a $\gamma(h)e^{-ih\lambda}$; por convergencia dominada $f_n(\lambda)\to f(\lambda)$, y un límite de números no negativos es no negativo. $\blacksquare$
+donde se agruparon los $n-|h|$ pares con $s-t=h$. Los sumandos de la derecha están dominados por $|\gamma(h)|$, que es sumable, y convergen a $\gamma(h)e^{-ih\lambda}$; por convergencia dominada $f_n(\lambda)\to f(\lambda)$, y un límite de números no negativos es no negativo.
 
 ∎
 
@@ -139,7 +139,7 @@ $$
 2\pi f_X(\lambda)=\sigma^2\sum_{j,k\ge0}\psi_j\psi_ke^{-i(k-j)\lambda}=\sigma^2\Bigl(\sum_k\psi_ke^{-ik\lambda}\Bigr)\Bigl(\sum_j\psi_je^{ij\lambda}\Bigr)=\sigma^2\Psi(e^{-i\lambda})\overline{\Psi(e^{-i\lambda})},
 $$
 
-porque los $\psi_j$ son reales. $\blacksquare$
+porque los $\psi_j$ son reales.
 
 ∎
 
@@ -149,7 +149,7 @@ $$
 f(\lambda)=\frac{\sigma^2}{2\pi}\,\frac{|\theta(e^{-i\lambda})|^2}{|\phi(e^{-i\lambda})|^2}.\tag{6.6}
 $$
 
-**Demostración · [Corolario 6.5](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-cor-arma).** Por causalidad $X_t=\sum\psi_jZ_{t-j}$ con $\Psi(z)=\theta(z)/\phi(z)$, que es analítica en un disco de radio mayor que 1 (porque $\phi$ no tiene ceros en $|z|\le1$ y los ceros están separados del círculo). Por tanto $|\psi_j|\le C\rho^j$ con $\rho<1$ (cap. 5), $\sum|\psi_j|<\infty$ y se aplica [(6.5)](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#eq:st06-lineal) con $\Psi(e^{-i\lambda})=\theta(e^{-i\lambda})/\phi(e^{-i\lambda})$. $\blacksquare$
+**Demostración · [Corolario 6.5](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-cor-arma).** Por causalidad $X_t=\sum\psi_jZ_{t-j}$ con $\Psi(z)=\theta(z)/\phi(z)$, que es analítica en un disco de radio mayor que 1 (porque $\phi$ no tiene ceros en $|z|\le1$ y los ceros están separados del círculo). Por tanto $|\psi_j|\le C\rho^j$ con $\rho<1$ (cap. 5), $\sum|\psi_j|<\infty$ y se aplica [(6.5)](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#eq:st06-lineal) con $\Psi(e^{-i\lambda})=\theta(e^{-i\lambda})/\phi(e^{-i\lambda})$.
 
 ∎
 
@@ -169,7 +169,7 @@ $$
 
 **Proposición 6.6** (el pico del AR(2)). Sea $c_0=\phi_1(\phi_2-1)/(4\phi_2)$. Si $\phi_2<0$ y $|c_0|<1$, la densidad del AR(2) tiene un máximo local en $\lambda_0=\arccos c_0$ (si $\phi_2>0$ y $|c_0|<1$, ahí hay un mínimo local).
 
-**Demostración · [Proposición 6.6](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-prop-pico).** La densidad es máxima donde $D$ es mínima. De [(6.7)](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#eq:st06-D), $D'(\lambda)=2\phi_1(1-\phi_2)\sin\lambda+4\phi_2\sin2\lambda=2\sin\lambda\,[\phi_1(1-\phi_2)+4\phi_2\cos\lambda]$, que se anula en $\sin\lambda=0$ (los extremos del intervalo) o en $\cos\lambda=c_0$. En $\lambda_0$ el corchete se anula, así que $D''(\lambda_0)=2\sin\lambda_0\cdot(-4\phi_2\sin\lambda_0)=-8\phi_2\sin^2\lambda_0$, positiva si y solo si $\phi_2<0$: $D$ tiene un mínimo y $f$ un máximo. $\blacksquare$
+**Demostración · [Proposición 6.6](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-prop-pico).** La densidad es máxima donde $D$ es mínima. De [(6.7)](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#eq:st06-D), $D'(\lambda)=2\phi_1(1-\phi_2)\sin\lambda+4\phi_2\sin2\lambda=2\sin\lambda\,[\phi_1(1-\phi_2)+4\phi_2\cos\lambda]$, que se anula en $\sin\lambda=0$ (los extremos del intervalo) o en $\cos\lambda=c_0$. En $\lambda_0$ el corchete se anula, así que $D''(\lambda_0)=2\sin\lambda_0\cdot(-4\phi_2\sin\lambda_0)=-8\phi_2\sin^2\lambda_0$, positiva si y solo si $\phi_2<0$: $D$ tiene un mínimo y $f$ un máximo.
 
 ∎
 
@@ -211,7 +211,7 @@ $$
 \gamma_Y(h)=\int_{-\pi}^{\pi}e^{ih\lambda}\Bigl(\sum_j\psi_je^{-ij\lambda}\Bigr)\Bigl(\sum_k\psi_ke^{ik\lambda}\Bigr)f_X(\lambda)\,d\lambda=\int_{-\pi}^{\pi}e^{ih\lambda}\,|\Psi(e^{-i\lambda})|^2f_X(\lambda)\,d\lambda.
 $$
 
-El intercambio de la integral con la doble suma se justifica porque la suma de los valores absolutos está acotada por $(\sum|\psi_j|)^2\int f_X<\infty$. Por la unicidad de Herglotz, $|\Psi|^2f_X$ es la densidad de $Y$. $\blacksquare$
+El intercambio de la integral con la doble suma se justifica porque la suma de los valores absolutos está acotada por $(\sum|\psi_j|)^2\int f_X<\infty$. Por la unicidad de Herglotz, $|\Psi|^2f_X$ es la densidad de $Y$.
 
 ∎
 
@@ -266,7 +266,7 @@ $$
 
 y en las frecuencias de Fourier $\frac1n\sum_{j}I(\lambda_j)=\hat\gamma(0)$ (la suma recorre las $n$ frecuencias): **la varianza muestral se reparte entre las frecuencias.**
 
-**Demostración · [Proposición 6.8](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-prop-pares).** Se desarrolla el módulo al cuadrado y se agrupan los pares $(s,t)$ con $s-t=h$: $I(\lambda)=\frac1n\sum_{s,t}x_sx_te^{-i(s-t)\lambda}=\sum_{|h|<n}\bigl(\frac1n\sum_{t}x_{t+|h|}x_t\bigr)e^{-ih\lambda}=\sum_h\hat\gamma(h)e^{-ih\lambda}$. Es un polinomio trigonométrico, y sus coeficientes se recuperan con la ortogonalidad $\frac1{2\pi}\int e^{i(h-k)\lambda}d\lambda=\delta_{hk}$, lo que da la segunda igualdad. Para la tercera, $\frac1n\sum_{j}e^{-ih\lambda_j}$ vale 1 si $h=0$ y 0 si $0<|h|<n$ (suma geométrica de raíces $n$-ésimas de la unidad), de modo que $\frac1n\sum_jI(\lambda_j)=\sum_h\hat\gamma(h)\cdot\frac1n\sum_je^{-ih\lambda_j}=\hat\gamma(0)$. $\blacksquare$
+**Demostración · [Proposición 6.8](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-prop-pares).** Se desarrolla el módulo al cuadrado y se agrupan los pares $(s,t)$ con $s-t=h$: $I(\lambda)=\frac1n\sum_{s,t}x_sx_te^{-i(s-t)\lambda}=\sum_{|h|<n}\bigl(\frac1n\sum_{t}x_{t+|h|}x_t\bigr)e^{-ih\lambda}=\sum_h\hat\gamma(h)e^{-ih\lambda}$. Es un polinomio trigonométrico, y sus coeficientes se recuperan con la ortogonalidad $\frac1{2\pi}\int e^{i(h-k)\lambda}d\lambda=\delta_{hk}$, lo que da la segunda igualdad. Para la tercera, $\frac1n\sum_{j}e^{-ih\lambda_j}$ vale 1 si $h=0$ y 0 si $0<|h|<n$ (suma geométrica de raíces $n$-ésimas de la unidad), de modo que $\frac1n\sum_jI(\lambda_j)=\sum_h\hat\gamma(h)\cdot\frac1n\sum_je^{-ih\lambda_j}=\hat\gamma(0)$.
 
 ∎
 
@@ -294,7 +294,7 @@ Qué tan bien estima $I(\lambda)$ a $2\pi f(\lambda)$ se responde en dos partes,
 
 **Teorema 6.9** (el periodograma es asintóticamente insesgado). Sea $X_t$ estacionario con $\sum|\gamma(h)|<\infty$, y sean $\lambda_{j(n)}\ne0$ frecuencias de Fourier con $\lambda_{j(n)}\to\lambda$. Entonces $E\,I(\lambda_{j(n)})\to2\pi f(\lambda)$.
 
-**Demostración · [Teorema 6.9](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-teo-sesgo).** Como $\sum_te^{-it\lambda_j}=0$ para $j\ne0$, $I(\lambda_j)=\frac1n|\sum_t(X_t-\mu)e^{-it\lambda_j}|^2$ y, con la media $\mu$ ya restada, $E\,I(\lambda_j)=\frac1n\sum_{s,t}\gamma(s-t)e^{-i(s-t)\lambda_j}=\sum_{|h|<n}\bigl(1-\frac{|h|}n\bigr)\gamma(h)e^{-ih\lambda_j}$. Cada sumando converge a $\gamma(h)e^{-ih\lambda}$ y está dominado por $|\gamma(h)|$, que es sumable: por convergencia dominada el límite es $\sum_h\gamma(h)e^{-ih\lambda}=2\pi f(\lambda)$. $\blacksquare$
+**Demostración · [Teorema 6.9](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-teo-sesgo).** Como $\sum_te^{-it\lambda_j}=0$ para $j\ne0$, $I(\lambda_j)=\frac1n|\sum_t(X_t-\mu)e^{-it\lambda_j}|^2$ y, con la media $\mu$ ya restada, $E\,I(\lambda_j)=\frac1n\sum_{s,t}\gamma(s-t)e^{-i(s-t)\lambda_j}=\sum_{|h|<n}\bigl(1-\frac{|h|}n\bigr)\gamma(h)e^{-ih\lambda_j}$. Cada sumando converge a $\gamma(h)e^{-ih\lambda}$ y está dominado por $|\gamma(h)|$, que es sumable: por convergencia dominada el límite es $\sum_h\gamma(h)e^{-ih\lambda}=2\pi f(\lambda)$.
 
 ∎
 
@@ -302,7 +302,7 @@ El sesgo se va; la varianza no. El caso gaussiano de ruido blanco lo prueba comp
 
 **Proposición 6.10** (el periodograma del ruido blanco gaussiano). Si $Z_1,\dots,Z_n$ son independientes $N(0,\sigma^2)$, las ordenadas $I(\lambda_j)$ con $0<\lambda_j<\pi$ son **independientes** y cada una tiene la distribución de $\sigma^2\chi^2_2/2$, es decir, **exponencial** de media $\sigma^2=2\pi f$. En particular $\operatorname{Var}I(\lambda_j)=\sigma^4$ **no depende de $n$**.
 
-**Demostración · [Proposición 6.10](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-prop-expo).** Sean $A_j=\sqrt{2/n}\sum_tZ_t\cos t\lambda_j$ y $B_j=\sqrt{2/n}\sum_tZ_t\sin t\lambda_j$. Son combinaciones lineales de normales independientes: conjuntamente normales con media 0. Sus varianzas y covarianzas salen de la ortogonalidad de los cosenos y senos en las frecuencias de Fourier: para $0<j,k<n/2$, $\sum_{t=1}^n\cos t\lambda_j\cos t\lambda_k=\frac n2\delta_{jk}$, $\sum\sin t\lambda_j\sin t\lambda_k=\frac n2\delta_{jk}$ y $\sum\cos t\lambda_j\sin t\lambda_k=0$ (se reducen a $\sum_te^{it(\lambda_j\pm\lambda_k)}$, que vale 0 si $\lambda_j\pm\lambda_k\notin2\pi\mathbb Z$, por ser suma geométrica de raíces de la unidad). Luego $\operatorname{Var}A_j=\operatorname{Var}B_j=\sigma^2$ y todas las covarianzas son 0; normales no correlacionadas son independientes. Finalmente $I(\lambda_j)=\frac1n\bigl[(\sum Z_t\cos t\lambda_j)^2+(\sum Z_t\sin t\lambda_j)^2\bigr]=\frac12(A_j^2+B_j^2)$, y $(A_j^2+B_j^2)/\sigma^2\sim\chi^2_2$. Su media es $\sigma^2$ y su varianza $\sigma^4$, porque $\operatorname{Var}\chi^2_2=4$. $\blacksquare$
+**Demostración · [Proposición 6.10](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-prop-expo).** Sean $A_j=\sqrt{2/n}\sum_tZ_t\cos t\lambda_j$ y $B_j=\sqrt{2/n}\sum_tZ_t\sin t\lambda_j$. Son combinaciones lineales de normales independientes: conjuntamente normales con media 0. Sus varianzas y covarianzas salen de la ortogonalidad de los cosenos y senos en las frecuencias de Fourier: para $0<j,k<n/2$, $\sum_{t=1}^n\cos t\lambda_j\cos t\lambda_k=\frac n2\delta_{jk}$, $\sum\sin t\lambda_j\sin t\lambda_k=\frac n2\delta_{jk}$ y $\sum\cos t\lambda_j\sin t\lambda_k=0$ (se reducen a $\sum_te^{it(\lambda_j\pm\lambda_k)}$, que vale 0 si $\lambda_j\pm\lambda_k\notin2\pi\mathbb Z$, por ser suma geométrica de raíces de la unidad). Luego $\operatorname{Var}A_j=\operatorname{Var}B_j=\sigma^2$ y todas las covarianzas son 0; normales no correlacionadas son independientes. Finalmente $I(\lambda_j)=\frac1n\bigl[(\sum Z_t\cos t\lambda_j)^2+(\sum Z_t\sin t\lambda_j)^2\bigr]=\frac12(A_j^2+B_j^2)$, y $(A_j^2+B_j^2)/\sigma^2\sim\chi^2_2$. Su media es $\sigma^2$ y su varianza $\sigma^4$, porque $\operatorname{Var}\chi^2_2=4$.
 
 ∎
 

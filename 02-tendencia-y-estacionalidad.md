@@ -67,7 +67,7 @@ Dos cosas se piden a un filtro que estima la tendencia: que no la deforme y que 
 
 **Proposición 2.3** (un filtro simétrico no deforma una recta). Si $a_{-j}=a_j$ y $\sum_ja_j=1$, y $m_t=\alpha+\beta t$ es una recta, entonces $\sum_{j=-q}^qa_j\,m_{t+j}=m_t$ para todo $t$.
 
-**Demostración · [Proposición 2.3](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-prop-recta).** Se abre la suma: $\sum_ja_j\bigl(\alpha+\beta(t+j)\bigr)=(\alpha+\beta t)\sum_ja_j+\beta\sum_jj\,a_j$. El primer sumando es $\alpha+\beta t$ porque $\sum_ja_j=1$. El segundo es cero: al ser $a_{-j}=a_j$, cada término $j\,a_j$ se cancela con el de $-j$, que vale $-j\,a_j$, y el de $j=0$ es nulo. $\blacksquare$
+**Demostración · [Proposición 2.3](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-prop-recta).** Se abre la suma: $\sum_ja_j\bigl(\alpha+\beta(t+j)\bigr)=(\alpha+\beta t)\sum_ja_j+\beta\sum_jj\,a_j$. El primer sumando es $\alpha+\beta t$ porque $\sum_ja_j=1$. El segundo es cero: al ser $a_{-j}=a_j$, cada término $j\,a_j$ se cancela con el de $-j$, que vale $-j\,a_j$, y el de $j=0$ es nulo.
 
 ∎
 
@@ -103,7 +103,7 @@ El filtro del primer paso debe borrar la estación del todo. Para datos mensuale
 
 **Proposición 2.4** (la media móvil 2×12 elimina una estación fija de periodo 12). Sean los pesos $a_{\pm6}=\frac1{24}$ y $a_j=\frac1{12}$ para $|j|\le5$. Si $s_{t+12}=s_t$ y $\sum_{j=1}^{12}s_j=0$, entonces $\sum_{j=-6}^6a_j\,s_{t+j}=0$ para todo $t$. Además $\sum_ja_j=1$ y $a_{-j}=a_j$, de modo que, por la proposición [Proposición 2.3](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-prop-recta), el filtro deja intacta una tendencia lineal.
 
-**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-prop-2x12).** Por la periodicidad, $s_{t-6}=s_{t+6}$, así que $\frac1{24}s_{t-6}+\frac1{24}s_{t+6}=\frac1{12}s_{t+6}$. Entonces la suma es $\frac1{12}\bigl(s_{t-5}+s_{t-4}+\cdots+s_{t+5}+s_{t+6}\bigr)$: doce valores consecutivos de la estación. Cualquier ventana de 12 valores consecutivos de una función de periodo 12 contiene cada mes del año exactamente una vez, y su suma es $\sum_{j=1}^{12}s_j=0$. Los pesos suman $11\cdot\frac1{12}+2\cdot\frac1{24}=1$ y son simétricos por construcción. $\blacksquare$
+**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-prop-2x12).** Por la periodicidad, $s_{t-6}=s_{t+6}$, así que $\frac1{24}s_{t-6}+\frac1{24}s_{t+6}=\frac1{12}s_{t+6}$. Entonces la suma es $\frac1{12}\bigl(s_{t-5}+s_{t-4}+\cdots+s_{t+5}+s_{t+6}\bigr)$: doce valores consecutivos de la estación. Cualquier ventana de 12 valores consecutivos de una función de periodo 12 contiene cada mes del año exactamente una vez, y su suma es $\sum_{j=1}^{12}s_j=0$. Los pesos suman $11\cdot\frac1{12}+2\cdot\frac1{24}=1$ y son simétricos por construcción.
 
 ∎
 
@@ -162,13 +162,13 @@ Se necesita primero un hecho sobre cómo $\nabla$ trata las potencias.
 
 **Lema 2.6** (∇ baja el grado en uno). Si $p(t)$ es un polinomio de grado $k\ge1$ con coeficiente principal $c_k$, entonces $\nabla p(t)=p(t)-p(t-1)$ es un polinomio de grado $k-1$ con coeficiente principal $k\,c_k$.
 
-**Demostración · [Lema 2.6](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-lema-grado).** Basta ver la potencia más alta: por el binomio, $(t-1)^k=t^k-k\,t^{k-1}+\binom k2t^{k-2}-\cdots$, de modo que $t^k-(t-1)^k=k\,t^{k-1}-\binom k2t^{k-2}+\cdots$ tiene grado $k-1$ y coeficiente principal $k$. Las potencias menores $t^j$, $j<k$, solo aportan términos de grado a lo sumo $j-1\le k-2$. Entonces $\nabla p(t)=c_k\bigl(t^k-(t-1)^k\bigr)+(\text{grado}\le k-2)$ tiene coeficiente principal $k\,c_k$ en $t^{k-1}$. $\blacksquare$
+**Demostración · [Lema 2.6](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-lema-grado).** Basta ver la potencia más alta: por el binomio, $(t-1)^k=t^k-k\,t^{k-1}+\binom k2t^{k-2}-\cdots$, de modo que $t^k-(t-1)^k=k\,t^{k-1}-\binom k2t^{k-2}+\cdots$ tiene grado $k-1$ y coeficiente principal $k$. Las potencias menores $t^j$, $j<k$, solo aportan términos de grado a lo sumo $j-1\le k-2$. Entonces $\nabla p(t)=c_k\bigl(t^k-(t-1)^k\bigr)+(\text{grado}\le k-2)$ tiene coeficiente principal $k\,c_k$ en $t^{k-1}$.
 
 ∎
 
 **Teorema 2.7** (∇ᵏ vuelve constante a un polinomio de grado k). Si $m_t=c_0+c_1t+\cdots+c_kt^k$, entonces $\nabla^km_t=k!\,c_k$, una constante, y $\nabla^{k+1}m_t=0$.
 
-**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-teo-poli).** Por inducción en $k$. Para $k=0$, $m_t=c_0$ es constante y $\nabla^0m_t=0!\,c_0=c_0$ (y $\nabla c_0=0$). Supóngase cierto para el grado $k-1$ y sea $m_t$ de grado $k$. Por el lema, $\nabla m_t$ es un polinomio de grado $k-1$ con coeficiente principal $k\,c_k$. Por la hipótesis de inducción, $\nabla^{k-1}(\nabla m_t)=(k-1)!\cdot k\,c_k=k!\,c_k$. Como una constante tiene diferencia cero, $\nabla^{k+1}m_t=\nabla(k!\,c_k)=0$. $\blacksquare$
+**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-teo-poli).** Por inducción en $k$. Para $k=0$, $m_t=c_0$ es constante y $\nabla^0m_t=0!\,c_0=c_0$ (y $\nabla c_0=0$). Supóngase cierto para el grado $k-1$ y sea $m_t$ de grado $k$. Por el lema, $\nabla m_t$ es un polinomio de grado $k-1$ con coeficiente principal $k\,c_k$. Por la hipótesis de inducción, $\nabla^{k-1}(\nabla m_t)=(k-1)!\cdot k\,c_k=k!\,c_k$. Como una constante tiene diferencia cero, $\nabla^{k+1}m_t=\nabla(k!\,c_k)=0$.
 
 ∎
 
@@ -180,7 +180,7 @@ Falta que lo que sobra, después de diferenciar, sea estacionario.
 
 **Corolario 2.8** (tendencia polinomial más resto estacionario). Si $X_t=m_t+Y_t$ con $m_t$ un polinomio de grado $k$ e $Y_t$ estacionario (en sentido amplio), entonces $\nabla^kX_t=k!\,c_k+\nabla^kY_t$ es estacionario, con media $k!\,c_k$.
 
-**Demostración · [Corolario 2.8](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-cor-estac).** Por el teorema, $\nabla^km_t=k!\,c_k$. Falta ver que $W_t=\nabla^kY_t=\sum_{j=0}^k(-1)^j\binom kjY_{t-j}=\sum_ja_jY_{t-j}$ es estacionario. Su media es $\mu_Y\sum_ja_j=\mu_Y(1-1)^k=0$ para $k\ge1$ (es el binomio de Newton), constante. Su covarianza es $\operatorname{Cov}(W_{t+h},W_t)=\sum_{i,j}a_ia_j\,\gamma_Y(h+j-i)$, que depende solo de $h$ (los $a_j$ no dependen de $t$). $\blacksquare$
+**Demostración · [Corolario 2.8](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-cor-estac).** Por el teorema, $\nabla^km_t=k!\,c_k$. Falta ver que $W_t=\nabla^kY_t=\sum_{j=0}^k(-1)^j\binom kjY_{t-j}=\sum_ja_jY_{t-j}$ es estacionario. Su media es $\mu_Y\sum_ja_j=\mu_Y(1-1)^k=0$ para $k\ge1$ (es el binomio de Newton), constante. Su covarianza es $\operatorname{Cov}(W_{t+h},W_t)=\sum_{i,j}a_ia_j\,\gamma_Y(h+j-i)$, que depende solo de $h$ (los $a_j$ no dependen de $t$).
 
 ∎
 
@@ -188,7 +188,7 @@ Falta que lo que sobra, después de diferenciar, sea estacionario.
 
 **Teorema 2.9** (∇ₛ anula toda estación de periodo s). Si $p_{t+s}=p_t$ para todo $t$ (una sucesión de periodo $s$, como una estación), entonces $\nabla_sp_t=0$. Si además $m_t$ es un polinomio de grado $k\ge1$ con coeficiente principal $c_k$, entonces $\nabla_s(m_t+p_t)$ es un polinomio de grado $k-1$ con coeficiente principal $s\,k\,c_k$, y $\nabla^{k-1}\nabla_s(m_t+p_t)=s\,k!\,c_k$ es constante.
 
-**Demostración · [Teorema 2.9](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-teo-estacional).** La primera afirmación es la definición: $\nabla_sp_t=p_t-p_{t-s}=0$. Para la segunda, $\nabla_s=\nabla(1+B+\cdots+B^{s-1})$ y el filtro $1+B+\cdots+B^{s-1}$ manda un polinomio de grado $k$ con coeficiente principal $c_k$ a otro del mismo grado con coeficiente principal $s\,c_k$ (cada uno de los $s$ retardos conserva el coeficiente principal, porque $(t-j)^k=t^k-\dots$). Luego $\nabla$ baja el grado a $k-1$ con coeficiente principal $s\,k\,c_k$ (lema), y aplicar $\nabla^{k-1}$ da, por el teorema anterior, $(k-1)!\,s\,k\,c_k=s\,k!\,c_k$. $\blacksquare$
+**Demostración · [Teorema 2.9](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-teo-estacional).** La primera afirmación es la definición: $\nabla_sp_t=p_t-p_{t-s}=0$. Para la segunda, $\nabla_s=\nabla(1+B+\cdots+B^{s-1})$ y el filtro $1+B+\cdots+B^{s-1}$ manda un polinomio de grado $k$ con coeficiente principal $c_k$ a otro del mismo grado con coeficiente principal $s\,c_k$ (cada uno de los $s$ retardos conserva el coeficiente principal, porque $(t-j)^k=t^k-\dots$). Luego $\nabla$ baja el grado a $k-1$ con coeficiente principal $s\,k\,c_k$ (lema), y aplicar $\nabla^{k-1}$ da, por el teorema anterior, $(k-1)!\,s\,k\,c_k=s\,k!\,c_k$.
 
 ∎
 
@@ -198,7 +198,7 @@ Con una tendencia lineal ($k=1$), $\nabla_{12}X_t$ ya es estacionario; con una c
 
 **Proposición 2.10** (el ruido se amplifica al diferenciar). Si $Z_t\sim\mathrm{RB}(0,\sigma^2)$, entonces $\operatorname{Var}(\nabla^kZ_t)=\binom{2k}{k}\sigma^2$. Con $k=1,2,3$, los factores son $2$, $6$ y $20$.
 
-**Demostración · [Proposición 2.10](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-prop-varianza).** Como $\nabla^kZ_t=\sum_{j=0}^k(-1)^j\binom kjZ_{t-j}$ y los $Z_t$ no están correlacionados, la varianza es $\sigma^2\sum_{j=0}^k\binom kj^2$. Esa suma es el coeficiente de $x^k$ en $(1+x)^k(1+x)^k=(1+x)^{2k}$: al multiplicar, el coeficiente es $\sum_j\binom kj\binom k{k-j}=\sum_j\binom kj^2$ (porque $\binom k{k-j}=\binom kj$), y en el segundo miembro es $\binom{2k}k$ por el binomio. $\blacksquare$
+**Demostración · [Proposición 2.10](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-prop-varianza).** Como $\nabla^kZ_t=\sum_{j=0}^k(-1)^j\binom kjZ_{t-j}$ y los $Z_t$ no están correlacionados, la varianza es $\sigma^2\sum_{j=0}^k\binom kj^2$. Esa suma es el coeficiente de $x^k$ en $(1+x)^k(1+x)^k=(1+x)^{2k}$: al multiplicar, el coeficiente es $\sum_j\binom kj\binom k{k-j}=\sum_j\binom kj^2$ (porque $\binom k{k-j}=\binom kj$), y en el segundo miembro es $\binom{2k}k$ por el binomio.
 
 ∎
 

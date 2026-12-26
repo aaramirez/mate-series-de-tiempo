@@ -362,7 +362,7 @@ La estacionariedad estricta pide toda la distribución y casi nunca se puede com
 
 **Proposición 1.5** (estricta implica amplia (con varianza finita)). Si $\{X_t\}$ es estrictamente estacionario y $E\,X_t^2<\infty$, entonces es estacionario en sentido amplio. El recíproco es falso en general; es cierto para los **procesos gaussianos** (con todas sus distribuciones finito-dimensionales normales).
 
-**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-series-de-tiempo/01-nociones-basicas.html#st01-prop-estricta-amplia).** Con $k=1$ y $k=2$ en la definición estricta: $X_t$ y $X_{t+h}$ tienen la misma distribución, luego la misma media y la misma varianza (finitas por hipótesis), y la media $\mu$ no depende de $t$. Con $k=2$, el par $(X_{t+h},X_t)$ tiene la misma distribución que $(X_{s+h},X_s)$ para cualesquiera $s,t$ (se desplaza el par entero $s-t$ unidades), así que su covarianza es la misma y solo depende de $h$. Para el recíproco, un vector normal queda determinado por su vector de medias y su matriz de covarianzas, y en un proceso gaussiano en sentido amplio esos objetos para $(X_{t_1+h},\dots,X_{t_k+h})$ y para $(X_{t_1},\dots,X_{t_k})$ coinciden. Que en general no vale lo contrario lo muestra el ejemplo siguiente. $\blacksquare$
+**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-series-de-tiempo/01-nociones-basicas.html#st01-prop-estricta-amplia).** Con $k=1$ y $k=2$ en la definición estricta: $X_t$ y $X_{t+h}$ tienen la misma distribución, luego la misma media y la misma varianza (finitas por hipótesis), y la media $\mu$ no depende de $t$. Con $k=2$, el par $(X_{t+h},X_t)$ tiene la misma distribución que $(X_{s+h},X_s)$ para cualesquiera $s,t$ (se desplaza el par entero $s-t$ unidades), así que su covarianza es la misma y solo depende de $h$. Para el recíproco, un vector normal queda determinado por su vector de medias y su matriz de covarianzas, y en un proceso gaussiano en sentido amplio esos objetos para $(X_{t_1+h},\dots,X_{t_k+h})$ y para $(X_{t_1},\dots,X_{t_k})$ coinciden. Que en general no vale lo contrario lo muestra el ejemplo siguiente.
 
 ∎
 
@@ -408,7 +408,7 @@ $$
 0\le\operatorname{Var}W=\sum_{i,j}a_ia_j\operatorname{Cov}(X_{t_i},X_{t_j})=\sum_{i,j}a_ia_j\gamma(t_i-t_j).
 $$
 
-La covarianza $\operatorname{Cov}(X_{t_i},X_{t_j})$ depende solo de la diferencia $t_i-t_j$, y por (iii) da lo mismo el signo. Como la forma cuadrática $a^\top\Gamma_na$ es no negativa para todo $a$ y $\Gamma_n$ es simétrica, sus valores propios son no negativos. $\blacksquare$
+La covarianza $\operatorname{Cov}(X_{t_i},X_{t_j})$ depende solo de la diferencia $t_i-t_j$, y por (iii) da lo mismo el signo. Como la forma cuadrática $a^\top\Gamma_na$ es no negativa para todo $a$ y $\Gamma_n$ es simétrica, sus valores propios son no negativos.
 
 ∎
 
@@ -474,7 +474,7 @@ Obsérvese que el divisor es $n$ y no $n-h$, aunque en la suma haya solo $n-h$ p
 
 **Teorema 1.15** (la matriz de autocovarianzas muestrales es definida no negativa). Para cualquier serie $x_1,\dots,x_n$, la matriz $\hat\Gamma_n=[\hat\gamma(i-j)]_{i,j=1}^n$ es definida no negativa. En consecuencia $|\hat\rho(h)|\le1$. Con el divisor $n-h$ en lugar de $n$ esto **no** está garantizado.
 
-**Demostración · [Teorema 1.15](https://aaramirez.github.io/mate-series-de-tiempo/01-nociones-basicas.html#st01-teo-gamma-gorro).** Sea $y_t=x_t-\bar x$ y sea $T$ la matriz de $n$ filas y $2n-1$ columnas cuya fila $i$ contiene $y_1,\dots,y_n$ en las columnas $i,\dots,i+n-1$ y ceros en el resto. El producto escalar de las filas $i$ y $j$ (con $h=j-i\ge0$) suma los productos $y_ty_{t+h}$ de los valores que coinciden en columna, es decir, $\sum_{t=1}^{n-h}y_ty_{t+h}=n\hat\gamma(h)$. Entonces $\hat\Gamma_n=\frac1nTT^\top$, y para todo $a$, $a^\top\hat\Gamma_na=\frac1n\|T^\top a\|^2\ge0$. Para $|\hat\rho(h)|\le1$ se usa que los menores principales de una matriz definida no negativa son no negativos: el de índices $1$ y $h+1$ vale $\hat\gamma(0)^2-\hat\gamma(h)^2\ge0$. Para el divisor $n-h$ basta un contraejemplo: con $x=(1,0,-1)$ (media 0, $n=3$), las autocovarianzas con divisor $n-h$ son $\tilde\gamma(0)=\tfrac23$, $\tilde\gamma(1)=0$ y $\tilde\gamma(2)=-1$, y la matriz de Toeplitz resultante tiene el valor propio $\tfrac23-1=-\tfrac13<0$ (y el «coeficiente» $\tilde\rho(2)=-1{,}5$, imposible). Con el divisor $n$ salen $\tfrac23$, $0$, $-\tfrac13$ y los valores propios $\tfrac13$, $\tfrac23$ y $1$, todos positivos. $\blacksquare$
+**Demostración · [Teorema 1.15](https://aaramirez.github.io/mate-series-de-tiempo/01-nociones-basicas.html#st01-teo-gamma-gorro).** Sea $y_t=x_t-\bar x$ y sea $T$ la matriz de $n$ filas y $2n-1$ columnas cuya fila $i$ contiene $y_1,\dots,y_n$ en las columnas $i,\dots,i+n-1$ y ceros en el resto. El producto escalar de las filas $i$ y $j$ (con $h=j-i\ge0$) suma los productos $y_ty_{t+h}$ de los valores que coinciden en columna, es decir, $\sum_{t=1}^{n-h}y_ty_{t+h}=n\hat\gamma(h)$. Entonces $\hat\Gamma_n=\frac1nTT^\top$, y para todo $a$, $a^\top\hat\Gamma_na=\frac1n\|T^\top a\|^2\ge0$. Para $|\hat\rho(h)|\le1$ se usa que los menores principales de una matriz definida no negativa son no negativos: el de índices $1$ y $h+1$ vale $\hat\gamma(0)^2-\hat\gamma(h)^2\ge0$. Para el divisor $n-h$ basta un contraejemplo: con $x=(1,0,-1)$ (media 0, $n=3$), las autocovarianzas con divisor $n-h$ son $\tilde\gamma(0)=\tfrac23$, $\tilde\gamma(1)=0$ y $\tilde\gamma(2)=-1$, y la matriz de Toeplitz resultante tiene el valor propio $\tfrac23-1=-\tfrac13<0$ (y el «coeficiente» $\tilde\rho(2)=-1{,}5$, imposible). Con el divisor $n$ salen $\tfrac23$, $0$, $-\tfrac13$ y los valores propios $\tfrac13$, $\tfrac23$ y $1$, todos positivos.
 
 ∎
 
@@ -638,7 +638,7 @@ $$
 
 Además: (a) si $\gamma(h)\to0$ cuando $h\to\infty$, entonces $\bar X_n\to\mu$ en media cuadrática (el proceso es ergódico en la media); (b) si $\sum_h|\gamma(h)|<\infty$, entonces $n\operatorname{Var}(\bar X_n)\to\sum_{h=-\infty}^\infty\gamma(h)$.
 
-**Demostración · [Teorema 1.19](https://aaramirez.github.io/mate-series-de-tiempo/01-nociones-basicas.html#st01-teo-media).** La media de $\bar X_n$ es $\mu$, así que su error cuadrático es su varianza. Por bilinealidad, $\operatorname{Var}(\bar X_n)=\frac1{n^2}\sum_{s=1}^n\sum_{t=1}^n\gamma(s-t)$. Hay exactamente $n-|h|$ pares $(s,t)$ con $s-t=h$, de donde sale la fórmula [(1.4)](https://aaramirez.github.io/mate-series-de-tiempo/01-nociones-basicas.html#eq:st01-varmedia). (a) Como $0\le1-|h|/n\le1$ y $\gamma$ es par, $\operatorname{Var}(\bar X_n)\le\frac1n\sum_{|h|<n}|\gamma(h)|\le\frac2n\sum_{h=0}^{n-1}|\gamma(h)|$. Si $\gamma(h)\to0$, el promedio de Cesàro $\frac1n\sum_{h=0}^{n-1}|\gamma(h)|$ tiende a 0: dado $\varepsilon>0$ existe $N$ con $|\gamma(h)|<\varepsilon$ para $h\ge N$, y entonces el promedio es a lo más $\frac1n\sum_{h<N}|\gamma(h)|+\varepsilon$, que es menor que $2\varepsilon$ para $n$ grande. Luego $\operatorname{Var}(\bar X_n)\to0$. (b) $n\operatorname{Var}(\bar X_n)=\sum_{h\in\mathbb Z}(1-|h|/n)\mathbf 1_{\{|h|<n\}}\gamma(h)$; cada sumando está dominado por $|\gamma(h)|$, que es sumable, y converge a $\gamma(h)$; el teorema de convergencia dominada, aplicado a la suma, da el límite. $\blacksquare$
+**Demostración · [Teorema 1.19](https://aaramirez.github.io/mate-series-de-tiempo/01-nociones-basicas.html#st01-teo-media).** La media de $\bar X_n$ es $\mu$, así que su error cuadrático es su varianza. Por bilinealidad, $\operatorname{Var}(\bar X_n)=\frac1{n^2}\sum_{s=1}^n\sum_{t=1}^n\gamma(s-t)$. Hay exactamente $n-|h|$ pares $(s,t)$ con $s-t=h$, de donde sale la fórmula [(1.4)](https://aaramirez.github.io/mate-series-de-tiempo/01-nociones-basicas.html#eq:st01-varmedia). (a) Como $0\le1-|h|/n\le1$ y $\gamma$ es par, $\operatorname{Var}(\bar X_n)\le\frac1n\sum_{|h|<n}|\gamma(h)|\le\frac2n\sum_{h=0}^{n-1}|\gamma(h)|$. Si $\gamma(h)\to0$, el promedio de Cesàro $\frac1n\sum_{h=0}^{n-1}|\gamma(h)|$ tiende a 0: dado $\varepsilon>0$ existe $N$ con $|\gamma(h)|<\varepsilon$ para $h\ge N$, y entonces el promedio es a lo más $\frac1n\sum_{h<N}|\gamma(h)|+\varepsilon$, que es menor que $2\varepsilon$ para $n$ grande. Luego $\operatorname{Var}(\bar X_n)\to0$. (b) $n\operatorname{Var}(\bar X_n)=\sum_{h\in\mathbb Z}(1-|h|/n)\mathbf 1_{\{|h|<n\}}\gamma(h)$; cada sumando está dominado por $|\gamma(h)|$, que es sumable, y converge a $\gamma(h)$; el teorema de convergencia dominada, aplicado a la suma, da el límite.
 
 ∎
 
@@ -832,7 +832,7 @@ Dos cosas se piden a un filtro que estima la tendencia: que no la deforme y que 
 
 **Proposición 2.3** (un filtro simétrico no deforma una recta). Si $a_{-j}=a_j$ y $\sum_ja_j=1$, y $m_t=\alpha+\beta t$ es una recta, entonces $\sum_{j=-q}^qa_j\,m_{t+j}=m_t$ para todo $t$.
 
-**Demostración · [Proposición 2.3](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-prop-recta).** Se abre la suma: $\sum_ja_j\bigl(\alpha+\beta(t+j)\bigr)=(\alpha+\beta t)\sum_ja_j+\beta\sum_jj\,a_j$. El primer sumando es $\alpha+\beta t$ porque $\sum_ja_j=1$. El segundo es cero: al ser $a_{-j}=a_j$, cada término $j\,a_j$ se cancela con el de $-j$, que vale $-j\,a_j$, y el de $j=0$ es nulo. $\blacksquare$
+**Demostración · [Proposición 2.3](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-prop-recta).** Se abre la suma: $\sum_ja_j\bigl(\alpha+\beta(t+j)\bigr)=(\alpha+\beta t)\sum_ja_j+\beta\sum_jj\,a_j$. El primer sumando es $\alpha+\beta t$ porque $\sum_ja_j=1$. El segundo es cero: al ser $a_{-j}=a_j$, cada término $j\,a_j$ se cancela con el de $-j$, que vale $-j\,a_j$, y el de $j=0$ es nulo.
 
 ∎
 
@@ -868,7 +868,7 @@ El filtro del primer paso debe borrar la estación del todo. Para datos mensuale
 
 **Proposición 2.4** (la media móvil 2×12 elimina una estación fija de periodo 12). Sean los pesos $a_{\pm6}=\frac1{24}$ y $a_j=\frac1{12}$ para $|j|\le5$. Si $s_{t+12}=s_t$ y $\sum_{j=1}^{12}s_j=0$, entonces $\sum_{j=-6}^6a_j\,s_{t+j}=0$ para todo $t$. Además $\sum_ja_j=1$ y $a_{-j}=a_j$, de modo que, por la proposición [Proposición 2.3](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-prop-recta), el filtro deja intacta una tendencia lineal.
 
-**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-prop-2x12).** Por la periodicidad, $s_{t-6}=s_{t+6}$, así que $\frac1{24}s_{t-6}+\frac1{24}s_{t+6}=\frac1{12}s_{t+6}$. Entonces la suma es $\frac1{12}\bigl(s_{t-5}+s_{t-4}+\cdots+s_{t+5}+s_{t+6}\bigr)$: doce valores consecutivos de la estación. Cualquier ventana de 12 valores consecutivos de una función de periodo 12 contiene cada mes del año exactamente una vez, y su suma es $\sum_{j=1}^{12}s_j=0$. Los pesos suman $11\cdot\frac1{12}+2\cdot\frac1{24}=1$ y son simétricos por construcción. $\blacksquare$
+**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-prop-2x12).** Por la periodicidad, $s_{t-6}=s_{t+6}$, así que $\frac1{24}s_{t-6}+\frac1{24}s_{t+6}=\frac1{12}s_{t+6}$. Entonces la suma es $\frac1{12}\bigl(s_{t-5}+s_{t-4}+\cdots+s_{t+5}+s_{t+6}\bigr)$: doce valores consecutivos de la estación. Cualquier ventana de 12 valores consecutivos de una función de periodo 12 contiene cada mes del año exactamente una vez, y su suma es $\sum_{j=1}^{12}s_j=0$. Los pesos suman $11\cdot\frac1{12}+2\cdot\frac1{24}=1$ y son simétricos por construcción.
 
 ∎
 
@@ -927,13 +927,13 @@ Se necesita primero un hecho sobre cómo $\nabla$ trata las potencias.
 
 **Lema 2.6** (∇ baja el grado en uno). Si $p(t)$ es un polinomio de grado $k\ge1$ con coeficiente principal $c_k$, entonces $\nabla p(t)=p(t)-p(t-1)$ es un polinomio de grado $k-1$ con coeficiente principal $k\,c_k$.
 
-**Demostración · [Lema 2.6](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-lema-grado).** Basta ver la potencia más alta: por el binomio, $(t-1)^k=t^k-k\,t^{k-1}+\binom k2t^{k-2}-\cdots$, de modo que $t^k-(t-1)^k=k\,t^{k-1}-\binom k2t^{k-2}+\cdots$ tiene grado $k-1$ y coeficiente principal $k$. Las potencias menores $t^j$, $j<k$, solo aportan términos de grado a lo sumo $j-1\le k-2$. Entonces $\nabla p(t)=c_k\bigl(t^k-(t-1)^k\bigr)+(\text{grado}\le k-2)$ tiene coeficiente principal $k\,c_k$ en $t^{k-1}$. $\blacksquare$
+**Demostración · [Lema 2.6](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-lema-grado).** Basta ver la potencia más alta: por el binomio, $(t-1)^k=t^k-k\,t^{k-1}+\binom k2t^{k-2}-\cdots$, de modo que $t^k-(t-1)^k=k\,t^{k-1}-\binom k2t^{k-2}+\cdots$ tiene grado $k-1$ y coeficiente principal $k$. Las potencias menores $t^j$, $j<k$, solo aportan términos de grado a lo sumo $j-1\le k-2$. Entonces $\nabla p(t)=c_k\bigl(t^k-(t-1)^k\bigr)+(\text{grado}\le k-2)$ tiene coeficiente principal $k\,c_k$ en $t^{k-1}$.
 
 ∎
 
 **Teorema 2.7** (∇ᵏ vuelve constante a un polinomio de grado k). Si $m_t=c_0+c_1t+\cdots+c_kt^k$, entonces $\nabla^km_t=k!\,c_k$, una constante, y $\nabla^{k+1}m_t=0$.
 
-**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-teo-poli).** Por inducción en $k$. Para $k=0$, $m_t=c_0$ es constante y $\nabla^0m_t=0!\,c_0=c_0$ (y $\nabla c_0=0$). Supóngase cierto para el grado $k-1$ y sea $m_t$ de grado $k$. Por el lema, $\nabla m_t$ es un polinomio de grado $k-1$ con coeficiente principal $k\,c_k$. Por la hipótesis de inducción, $\nabla^{k-1}(\nabla m_t)=(k-1)!\cdot k\,c_k=k!\,c_k$. Como una constante tiene diferencia cero, $\nabla^{k+1}m_t=\nabla(k!\,c_k)=0$. $\blacksquare$
+**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-teo-poli).** Por inducción en $k$. Para $k=0$, $m_t=c_0$ es constante y $\nabla^0m_t=0!\,c_0=c_0$ (y $\nabla c_0=0$). Supóngase cierto para el grado $k-1$ y sea $m_t$ de grado $k$. Por el lema, $\nabla m_t$ es un polinomio de grado $k-1$ con coeficiente principal $k\,c_k$. Por la hipótesis de inducción, $\nabla^{k-1}(\nabla m_t)=(k-1)!\cdot k\,c_k=k!\,c_k$. Como una constante tiene diferencia cero, $\nabla^{k+1}m_t=\nabla(k!\,c_k)=0$.
 
 ∎
 
@@ -945,7 +945,7 @@ Falta que lo que sobra, después de diferenciar, sea estacionario.
 
 **Corolario 2.8** (tendencia polinomial más resto estacionario). Si $X_t=m_t+Y_t$ con $m_t$ un polinomio de grado $k$ e $Y_t$ estacionario (en sentido amplio), entonces $\nabla^kX_t=k!\,c_k+\nabla^kY_t$ es estacionario, con media $k!\,c_k$.
 
-**Demostración · [Corolario 2.8](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-cor-estac).** Por el teorema, $\nabla^km_t=k!\,c_k$. Falta ver que $W_t=\nabla^kY_t=\sum_{j=0}^k(-1)^j\binom kjY_{t-j}=\sum_ja_jY_{t-j}$ es estacionario. Su media es $\mu_Y\sum_ja_j=\mu_Y(1-1)^k=0$ para $k\ge1$ (es el binomio de Newton), constante. Su covarianza es $\operatorname{Cov}(W_{t+h},W_t)=\sum_{i,j}a_ia_j\,\gamma_Y(h+j-i)$, que depende solo de $h$ (los $a_j$ no dependen de $t$). $\blacksquare$
+**Demostración · [Corolario 2.8](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-cor-estac).** Por el teorema, $\nabla^km_t=k!\,c_k$. Falta ver que $W_t=\nabla^kY_t=\sum_{j=0}^k(-1)^j\binom kjY_{t-j}=\sum_ja_jY_{t-j}$ es estacionario. Su media es $\mu_Y\sum_ja_j=\mu_Y(1-1)^k=0$ para $k\ge1$ (es el binomio de Newton), constante. Su covarianza es $\operatorname{Cov}(W_{t+h},W_t)=\sum_{i,j}a_ia_j\,\gamma_Y(h+j-i)$, que depende solo de $h$ (los $a_j$ no dependen de $t$).
 
 ∎
 
@@ -953,7 +953,7 @@ Falta que lo que sobra, después de diferenciar, sea estacionario.
 
 **Teorema 2.9** (∇ₛ anula toda estación de periodo s). Si $p_{t+s}=p_t$ para todo $t$ (una sucesión de periodo $s$, como una estación), entonces $\nabla_sp_t=0$. Si además $m_t$ es un polinomio de grado $k\ge1$ con coeficiente principal $c_k$, entonces $\nabla_s(m_t+p_t)$ es un polinomio de grado $k-1$ con coeficiente principal $s\,k\,c_k$, y $\nabla^{k-1}\nabla_s(m_t+p_t)=s\,k!\,c_k$ es constante.
 
-**Demostración · [Teorema 2.9](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-teo-estacional).** La primera afirmación es la definición: $\nabla_sp_t=p_t-p_{t-s}=0$. Para la segunda, $\nabla_s=\nabla(1+B+\cdots+B^{s-1})$ y el filtro $1+B+\cdots+B^{s-1}$ manda un polinomio de grado $k$ con coeficiente principal $c_k$ a otro del mismo grado con coeficiente principal $s\,c_k$ (cada uno de los $s$ retardos conserva el coeficiente principal, porque $(t-j)^k=t^k-\dots$). Luego $\nabla$ baja el grado a $k-1$ con coeficiente principal $s\,k\,c_k$ (lema), y aplicar $\nabla^{k-1}$ da, por el teorema anterior, $(k-1)!\,s\,k\,c_k=s\,k!\,c_k$. $\blacksquare$
+**Demostración · [Teorema 2.9](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-teo-estacional).** La primera afirmación es la definición: $\nabla_sp_t=p_t-p_{t-s}=0$. Para la segunda, $\nabla_s=\nabla(1+B+\cdots+B^{s-1})$ y el filtro $1+B+\cdots+B^{s-1}$ manda un polinomio de grado $k$ con coeficiente principal $c_k$ a otro del mismo grado con coeficiente principal $s\,c_k$ (cada uno de los $s$ retardos conserva el coeficiente principal, porque $(t-j)^k=t^k-\dots$). Luego $\nabla$ baja el grado a $k-1$ con coeficiente principal $s\,k\,c_k$ (lema), y aplicar $\nabla^{k-1}$ da, por el teorema anterior, $(k-1)!\,s\,k\,c_k=s\,k!\,c_k$.
 
 ∎
 
@@ -963,7 +963,7 @@ Con una tendencia lineal ($k=1$), $\nabla_{12}X_t$ ya es estacionario; con una c
 
 **Proposición 2.10** (el ruido se amplifica al diferenciar). Si $Z_t\sim\mathrm{RB}(0,\sigma^2)$, entonces $\operatorname{Var}(\nabla^kZ_t)=\binom{2k}{k}\sigma^2$. Con $k=1,2,3$, los factores son $2$, $6$ y $20$.
 
-**Demostración · [Proposición 2.10](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-prop-varianza).** Como $\nabla^kZ_t=\sum_{j=0}^k(-1)^j\binom kjZ_{t-j}$ y los $Z_t$ no están correlacionados, la varianza es $\sigma^2\sum_{j=0}^k\binom kj^2$. Esa suma es el coeficiente de $x^k$ en $(1+x)^k(1+x)^k=(1+x)^{2k}$: al multiplicar, el coeficiente es $\sum_j\binom kj\binom k{k-j}=\sum_j\binom kj^2$ (porque $\binom k{k-j}=\binom kj$), y en el segundo miembro es $\binom{2k}k$ por el binomio. $\blacksquare$
+**Demostración · [Proposición 2.10](https://aaramirez.github.io/mate-series-de-tiempo/02-tendencia-y-estacionalidad.html#st02-prop-varianza).** Como $\nabla^kZ_t=\sum_{j=0}^k(-1)^j\binom kjZ_{t-j}$ y los $Z_t$ no están correlacionados, la varianza es $\sigma^2\sum_{j=0}^k\binom kj^2$. Esa suma es el coeficiente de $x^k$ en $(1+x)^k(1+x)^k=(1+x)^{2k}$: al multiplicar, el coeficiente es $\sum_j\binom kj\binom k{k-j}=\sum_j\binom kj^2$ (porque $\binom k{k-j}=\binom kj$), y en el segundo miembro es $\binom{2k}k$ por el binomio.
 
 ∎
 
@@ -1261,7 +1261,7 @@ El subespacio $H_n=\operatorname{gen}\{X_1,\dots,X_n\}$ de las combinaciones lin
 
 **Proposición 3.2** (el producto escalar es continuo). Si $X_n\to X$ y $Y_n\to Y$ en media cuadrática, entonces $\langle X_n,Y_n\rangle\to\langle X,Y\rangle$ y $\|X_n\|\to\|X\|$. En particular $E(X_n)\to E(X)$.
 
-**Demostración · [Proposición 3.2](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-prop-continuidad).** Por Cauchy-Schwarz, $|\langle X_n,Y_n\rangle-\langle X,Y\rangle|\le|\langle X_n-X,Y_n\rangle|+|\langle X,Y_n-Y\rangle|\le\|X_n-X\|\|Y_n\|+\|X\|\|Y_n-Y\|$. Los dos sumandos tienden a cero: $\|X_n-X\|\to0$, $\|Y_n-Y\|\to0$ y $\|Y_n\|$ está acotada (converge a $\|Y\|$, pues $|\|Y_n\|-\|Y\||\le\|Y_n-Y\|$). La esperanza es el producto escalar con la constante $1$, que está en $L^2$. $\blacksquare$
+**Demostración · [Proposición 3.2](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-prop-continuidad).** Por Cauchy-Schwarz, $|\langle X_n,Y_n\rangle-\langle X,Y\rangle|\le|\langle X_n-X,Y_n\rangle|+|\langle X,Y_n-Y\rangle|\le\|X_n-X\|\|Y_n\|+\|X\|\|Y_n-Y\|$. Los dos sumandos tienden a cero: $\|X_n-X\|\to0$, $\|Y_n-Y\|\to0$ y $\|Y_n\|$ está acotada (converge a $\|Y\|$, pues $|\|Y_n\|-\|Y\||\le\|Y_n-Y\|$). La esperanza es el producto escalar con la constante $1$, que está en $L^2$.
 
 ∎
 
@@ -1275,7 +1275,7 @@ Sea $Y$ la variable que se quiere predecir y $X_1,\dots,X_n$ lo observado. Se bu
 
 **Teorema 3.3** (la esperanza condicional es el mejor predictor). Si $Y\in L^2$, entre todas las funciones $g(X_1,\dots,X_n)$ con $E\,g^2<\infty$, el ECM $E(Y-g)^2$ se minimiza en $g^*=E(Y\mid X_1,\dots,X_n)$.
 
-**Demostración · [Teorema 3.3](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-teo-condicional).** Se escribe $Y-g=(Y-g^*)+(g^*-g)$. La propiedad que **define** la esperanza condicional es $E[h\,(Y-g^*)]=0$ para toda función $h$ de $X_1,\dots,X_n$ con $E\,h^2<\infty$ (se vio en [Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/04-esperanza-condicional.html)). Como $h=g^*-g$ es una de esas funciones, el producto cruzado se anula y $E(Y-g)^2=E(Y-g^*)^2+E(g^*-g)^2\ge E(Y-g^*)^2$, con igualdad solo si $g=g^*$ casi seguramente. $\blacksquare$
+**Demostración · [Teorema 3.3](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-teo-condicional).** Se escribe $Y-g=(Y-g^*)+(g^*-g)$. La propiedad que **define** la esperanza condicional es $E[h\,(Y-g^*)]=0$ para toda función $h$ de $X_1,\dots,X_n$ con $E\,h^2<\infty$ (se vio en [Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/04-esperanza-condicional.html)). Como $h=g^*-g$ es una de esas funciones, el producto cruzado se anula y $E(Y-g)^2=E(Y-g^*)^2+E(g^*-g)^2\ge E(Y-g^*)^2$, con igualdad solo si $g=g^*$ casi seguramente.
 
 ∎
 
@@ -1295,7 +1295,7 @@ $$
 \|Y-Z\|^2=\|Y-\hat Y\|^2+\|\hat Y-Z\|^2\ \ge\ \|Y-\hat Y\|^2 ,\tag{3.3}
 $$
 
-con igualdad si y solo si $Z=\hat Y$. Eso prueba que $\hat Y$ es un minimizador y que es único. (a)$\Rightarrow$(b). Sea $\hat Y$ un minimizador, $Z\in M$ y $t\in\mathbb R$. Como $\hat Y+tZ\in M$, $\|Y-\hat Y-tZ\|^2=\|Y-\hat Y\|^2-2t\langle Y-\hat Y,Z\rangle+t^2\|Z\|^2\ge\|Y-\hat Y\|^2$ para todo $t$, es decir, $-2t\langle Y-\hat Y,Z\rangle+t^2\|Z\|^2\ge0$. Para $t>0$ esto da $\langle Y-\hat Y,Z\rangle\le t\|Z\|^2/2$, y para $t<0$ da $\langle Y-\hat Y,Z\rangle\ge t\|Z\|^2/2$; haciendo $t\to0$ por los dos lados queda $\langle Y-\hat Y,Z\rangle=0$. $\blacksquare$
+con igualdad si y solo si $Z=\hat Y$. Eso prueba que $\hat Y$ es un minimizador y que es único. (a)$\Rightarrow$(b). Sea $\hat Y$ un minimizador, $Z\in M$ y $t\in\mathbb R$. Como $\hat Y+tZ\in M$, $\|Y-\hat Y-tZ\|^2=\|Y-\hat Y\|^2-2t\langle Y-\hat Y,Z\rangle+t^2\|Z\|^2\ge\|Y-\hat Y\|^2$ para todo $t$, es decir, $-2t\langle Y-\hat Y,Z\rangle+t^2\|Z\|^2\ge0$. Para $t>0$ esto da $\langle Y-\hat Y,Z\rangle\le t\|Z\|^2/2$, y para $t<0$ da $\langle Y-\hat Y,Z\rangle\ge t\|Z\|^2/2$; haciendo $t\to0$ por los dos lados queda $\langle Y-\hat Y,Z\rangle=0$.
 
 ∎
 
@@ -1331,7 +1331,7 @@ $$
 
 Si $\Gamma_n$ es invertible, la solución $\phi_n=\Gamma_n^{-1}\gamma_n$ es única.
 
-**Demostración · [Teorema 3.5](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-teo-ecuaciones).** Por el teorema de la proyección, $\hat X_{n+1}=\sum_j\phi_{nj}X_{n+1-j}$ es el predictor si y solo si el error es ortogonal a cada generador de $H_n$: $\langle X_{n+1}-\sum_j\phi_{nj}X_{n+1-j},\,X_{n+1-k}\rangle=0$ para $k=1,\dots,n$. Desarrollando, $\gamma(k)-\sum_j\phi_{nj}\gamma(k-j)=0$, y como $\gamma$ es par, $\gamma(k-j)=\gamma(j-k)$: es la fila $k$ de [(3.4)](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#eq:st03-pred). Para el error, $e=X_{n+1}-\hat X_{n+1}$ es ortogonal a $\hat X_{n+1}\in H_n$, luego $\|X_{n+1}\|^2=\|\hat X_{n+1}\|^2+\|e\|^2$ y $v_n=\gamma(0)-\|\hat X_{n+1}\|^2$; pero $\|\hat X_{n+1}\|^2=\phi_n^\top\Gamma_n\phi_n=\phi_n^\top\gamma_n$ por [(3.4)](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#eq:st03-pred). Si $\Gamma_n$ es invertible la solución es única. $\blacksquare$
+**Demostración · [Teorema 3.5](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-teo-ecuaciones).** Por el teorema de la proyección, $\hat X_{n+1}=\sum_j\phi_{nj}X_{n+1-j}$ es el predictor si y solo si el error es ortogonal a cada generador de $H_n$: $\langle X_{n+1}-\sum_j\phi_{nj}X_{n+1-j},\,X_{n+1-k}\rangle=0$ para $k=1,\dots,n$. Desarrollando, $\gamma(k)-\sum_j\phi_{nj}\gamma(k-j)=0$, y como $\gamma$ es par, $\gamma(k-j)=\gamma(j-k)$: es la fila $k$ de [(3.4)](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#eq:st03-pred). Para el error, $e=X_{n+1}-\hat X_{n+1}$ es ortogonal a $\hat X_{n+1}\in H_n$, luego $\|X_{n+1}\|^2=\|\hat X_{n+1}\|^2+\|e\|^2$ y $v_n=\gamma(0)-\|\hat X_{n+1}\|^2$; pero $\|\hat X_{n+1}\|^2=\phi_n^\top\Gamma_n\phi_n=\phi_n^\top\gamma_n$ por [(3.4)](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#eq:st03-pred). Si $\Gamma_n$ es invertible la solución es única.
 
 ∎
 
@@ -1355,7 +1355,7 @@ Resolver [(3.4)](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion
 
 **Teorema 3.6** ($\Gamma_n$ es invertible). Si $\gamma(0)>0$ y $\gamma(h)\to0$ cuando $h\to\infty$, la matriz $\Gamma_n$ es invertible para todo $n\ge1$.
 
-**Demostración · [Teorema 3.6](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-teo-invertible).** Por [(3.2)](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#eq:st03-gram), $\Gamma_n$ es singular si y solo si existe $a\ne0$ con $\|\sum_ja_jX_j\|^2=0$, esto es, si $X_1,\dots,X_n$ son linealmente dependientes en $L^2$. $\Gamma_1=\gamma(0)>0$ no es singular. Supóngase que alguna $\Gamma_n$ lo fuera y sea $r\ge2$ el menor orden con $\Gamma_r$ singular. Entonces $X_1,\dots,X_{r-1}$ son independientes y $X_r=\sum_{j<r}a_jX_j$. Por estacionariedad, la misma relación vale desplazada: $X_{r+k}=\sum_{j<r}a_jX_{j+k}$, de modo que todo $X_t$ con $t\ge1$ está en $S=\operatorname{gen}\{X_1,\dots,X_{r-1}\}$ (por inducción sobre $t$). Para $t$ grande, $X_t=P_SX_t$ y la proyección sobre $S$ tiene coeficientes $b^{(t)}=\Gamma_{r-1}^{-1}(\gamma(t-1),\dots,\gamma(t-r+1))^\top$ (por el teorema anterior aplicado a $S$). Como $\gamma(h)\to0$, $b^{(t)}\to0$. Entonces $\gamma(0)=\|X_t\|^2=\|\sum_jb_j^{(t)}X_j\|^2\le\bigl(\sum_j|b_j^{(t)}|\bigr)^2\gamma(0)\to0$, lo que contradice $\gamma(0)>0$. $\blacksquare$
+**Demostración · [Teorema 3.6](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-teo-invertible).** Por [(3.2)](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#eq:st03-gram), $\Gamma_n$ es singular si y solo si existe $a\ne0$ con $\|\sum_ja_jX_j\|^2=0$, esto es, si $X_1,\dots,X_n$ son linealmente dependientes en $L^2$. $\Gamma_1=\gamma(0)>0$ no es singular. Supóngase que alguna $\Gamma_n$ lo fuera y sea $r\ge2$ el menor orden con $\Gamma_r$ singular. Entonces $X_1,\dots,X_{r-1}$ son independientes y $X_r=\sum_{j<r}a_jX_j$. Por estacionariedad, la misma relación vale desplazada: $X_{r+k}=\sum_{j<r}a_jX_{j+k}$, de modo que todo $X_t$ con $t\ge1$ está en $S=\operatorname{gen}\{X_1,\dots,X_{r-1}\}$ (por inducción sobre $t$). Para $t$ grande, $X_t=P_SX_t$ y la proyección sobre $S$ tiene coeficientes $b^{(t)}=\Gamma_{r-1}^{-1}(\gamma(t-1),\dots,\gamma(t-r+1))^\top$ (por el teorema anterior aplicado a $S$). Como $\gamma(h)\to0$, $b^{(t)}\to0$. Entonces $\gamma(0)=\|X_t\|^2=\|\sum_jb_j^{(t)}X_j\|^2\le\bigl(\sum_j|b_j^{(t)}|\bigr)^2\gamma(0)\to0$, lo que contradice $\gamma(0)>0$.
 
 ∎
 
@@ -1530,7 +1530,7 @@ La definición es geométrica; se calcula con las ecuaciones de predicción, gra
 
 **Teorema 3.8** (la parcial es el último coeficiente). Si $\Gamma_h$ es invertible, $\phi_{hh}$ definida por [(3.6)](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#eq:st03-pacf) es el **último coeficiente** $\phi_{hh}$ del mejor predictor lineal $\hat X_{h+1}=\phi_{h1}X_h+\cdots+\phi_{hh}X_1$ de orden $h$. Además $v_h=v_{h-1}(1-\phi_{hh}^2)$.
 
-**Demostración · [Teorema 3.8](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-teo-pacf).** Sean $M=\operatorname{gen}\{X_2,\dots,X_h\}$, $A=X_{h+1}-P_MX_{h+1}$ y $B=X_1-P_MX_1$. Como $H_h=M\oplus\operatorname{gen}\{B\}$ con $B\perp M$, el predictor de orden $h$ es $\hat X_{h+1}=P_MX_{h+1}+cB$ con $c=\langle X_{h+1},B\rangle/\|B\|^2$, y como $P_MX_{h+1}\in M$ es perpendicular a $B$, $c=\langle A,B\rangle/\|B\|^2$. El coeficiente de $X_1$ en $\hat X_{h+1}$ es $c$, porque $P_MX_{h+1}$ no contiene a $X_1$ y $B$ lo contiene con coeficiente 1 (la escritura es única porque $\Gamma_h$ es invertible). Falta ver que $\|A\|=\|B\|$ para que $c=\langle A,B\rangle/(\|A\|\|B\|)=\operatorname{corr}(A,B)$. Se tiene $A=X_{h+1}-\sum_{j=1}^{h-1}a_jX_{h+1-j}$ y $B=X_1-\sum_{j=1}^{h-1}b_jX_{1+j}$, donde $a$ y $b$ resuelven ambos $\Gamma_{h-1}a=\gamma_{h-1}$: el sistema de $a$ usa $\langle X_{h+1-j},X_{h+1-k}\rangle=\gamma(j-k)$ y $\langle X_{h+1},X_{h+1-k}\rangle=\gamma(k)$; el de $b$ usa $\langle X_{1+j},X_{1+k}\rangle=\gamma(j-k)$ y $\langle X_1,X_{1+k}\rangle=\gamma(k)$. Son el mismo sistema, luego $a=b$ y $\|A\|^2=\|B\|^2=\gamma(0)-a^\top\gamma_{h-1}=v_{h-1}$. Por último, $v_h=\|A-cB\|^2=\|A\|^2-2c\langle A,B\rangle+c^2\|B\|^2=v_{h-1}-2c^2v_{h-1}+c^2v_{h-1}=v_{h-1}(1-c^2)$, con $c=\phi_{hh}$. $\blacksquare$
+**Demostración · [Teorema 3.8](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-teo-pacf).** Sean $M=\operatorname{gen}\{X_2,\dots,X_h\}$, $A=X_{h+1}-P_MX_{h+1}$ y $B=X_1-P_MX_1$. Como $H_h=M\oplus\operatorname{gen}\{B\}$ con $B\perp M$, el predictor de orden $h$ es $\hat X_{h+1}=P_MX_{h+1}+cB$ con $c=\langle X_{h+1},B\rangle/\|B\|^2$, y como $P_MX_{h+1}\in M$ es perpendicular a $B$, $c=\langle A,B\rangle/\|B\|^2$. El coeficiente de $X_1$ en $\hat X_{h+1}$ es $c$, porque $P_MX_{h+1}$ no contiene a $X_1$ y $B$ lo contiene con coeficiente 1 (la escritura es única porque $\Gamma_h$ es invertible). Falta ver que $\|A\|=\|B\|$ para que $c=\langle A,B\rangle/(\|A\|\|B\|)=\operatorname{corr}(A,B)$. Se tiene $A=X_{h+1}-\sum_{j=1}^{h-1}a_jX_{h+1-j}$ y $B=X_1-\sum_{j=1}^{h-1}b_jX_{1+j}$, donde $a$ y $b$ resuelven ambos $\Gamma_{h-1}a=\gamma_{h-1}$: el sistema de $a$ usa $\langle X_{h+1-j},X_{h+1-k}\rangle=\gamma(j-k)$ y $\langle X_{h+1},X_{h+1-k}\rangle=\gamma(k)$; el de $b$ usa $\langle X_{1+j},X_{1+k}\rangle=\gamma(j-k)$ y $\langle X_1,X_{1+k}\rangle=\gamma(k)$. Son el mismo sistema, luego $a=b$ y $\|A\|^2=\|B\|^2=\gamma(0)-a^\top\gamma_{h-1}=v_{h-1}$. Por último, $v_h=\|A-cB\|^2=\|A\|^2-2c\langle A,B\rangle+c^2\|B\|^2=v_{h-1}-2c^2v_{h-1}+c^2v_{h-1}=v_{h-1}(1-c^2)$, con $c=\phi_{hh}$.
 
 ∎
 
@@ -1554,7 +1554,7 @@ Con el AR(2): $(0{,}6571-0{,}7143^2)/(1-0{,}7143^2)=0{,}3000=\phi_2$. Si $\rho(2
 
 **Teorema 3.9** (la parcial de un AR(p) se anula después de $p$). Sea $X_t=\phi_1X_{t-1}+\cdots+\phi_pX_{t-p}+Z_t$ un AR(p) causal, con $\phi_p\ne0$ y $Z_t\perp X_s$ para $s<t$. Entonces $\phi_{pp}=\phi_p$ y $\phi_{hh}=0$ para todo $h>p$.
 
-**Demostración · [Teorema 3.9](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-teo-corte).** Sea $n\ge p$ y el candidato $\phi_n=(\phi_1,\dots,\phi_p,0,\dots,0)$, es decir $\tilde X_{n+1}=\phi_1X_n+\cdots+\phi_pX_{n+1-p}\in H_n$. El error es $X_{n+1}-\tilde X_{n+1}=Z_{n+1}$, que por hipótesis es ortogonal a $X_1,\dots,X_n$, así que es ortogonal a todo $H_n$. Por la caracterización del teorema de la proyección, $\tilde X_{n+1}$ es el mejor predictor lineal, y por unicidad de los coeficientes $\phi_{nj}=\phi_j$ para $j\le p$ y $\phi_{nj}=0$ para $j>p$. En particular, para $n=p$ el último coeficiente es $\phi_{pp}=\phi_p$, y para $n=h>p$ el último es $\phi_{hh}=0$. $\blacksquare$
+**Demostración · [Teorema 3.9](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-teo-corte).** Sea $n\ge p$ y el candidato $\phi_n=(\phi_1,\dots,\phi_p,0,\dots,0)$, es decir $\tilde X_{n+1}=\phi_1X_n+\cdots+\phi_pX_{n+1-p}\in H_n$. El error es $X_{n+1}-\tilde X_{n+1}=Z_{n+1}$, que por hipótesis es ortogonal a $X_1,\dots,X_n$, así que es ortogonal a todo $H_n$. Por la caracterización del teorema de la proyección, $\tilde X_{n+1}$ es el mejor predictor lineal, y por unicidad de los coeficientes $\phi_{nj}=\phi_j$ para $j\le p$ y $\phi_{nj}=0$ para $j>p$. En particular, para $n=p$ el último coeficiente es $\phi_{pp}=\phi_p$, y para $n=h>p$ el último es $\phi_{hh}=0$.
 
 ∎
 
@@ -1583,7 +1583,7 @@ Los modelos del curso escriben $X_t=\sum_{j=0}^\infty\psi_jZ_{t-j}$. Hay que dec
 
 **Proposición 3.10** (series de ruido blanco en $L^2$). Sea $\{Z_t\}\sim\mathrm{RB}(0,\sigma^2)$ y $\{\psi_j\}$ reales. Si $\sum_{j=0}^\infty\psi_j^2<\infty$, las sumas parciales $S_n=\sum_{j=0}^n\psi_jZ_{t-j}$ convergen en media cuadrática a una variable $X_t\in L^2$ con $E(X_t)=0$ y $\operatorname{Var}X_t=\sigma^2\sum_{j=0}^\infty\psi_j^2$. Si $\sum_j\psi_j^2=\infty$, $\|S_n\|\to\infty$ y no hay límite en $L^2$.
 
-**Demostración · [Proposición 3.10](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-prop-serie).** Para $m<n$, $S_n-S_m=\sum_{j=m+1}^n\psi_jZ_{t-j}$ es una suma de variables **no correlacionadas**, y por Pitágoras $\|S_n-S_m\|^2=\sigma^2\sum_{j=m+1}^n\psi_j^2$. Como la serie $\sum\psi_j^2$ converge, sus colas tienden a cero: $\sup_{n>m}\|S_n-S_m\|^2\to0$ cuando $m\to\infty$. Es decir, $(S_n)$ es una sucesión de Cauchy y, por la completitud de $L^2$ (teorema de Riesz-Fischer), converge a un $X_t\in L^2$. Por la continuidad del producto escalar, $E(X_t)=\lim E(S_n)=0$ y $\|X_t\|^2=\lim\|S_n\|^2=\lim\sigma^2\sum_{j\le n}\psi_j^2$. Si la serie de cuadrados diverge, $\|S_n\|^2=\sigma^2\sum_{j\le n}\psi_j^2\to\infty$ y una sucesión convergente tiene norma acotada. $\blacksquare$
+**Demostración · [Proposición 3.10](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-prop-serie).** Para $m<n$, $S_n-S_m=\sum_{j=m+1}^n\psi_jZ_{t-j}$ es una suma de variables **no correlacionadas**, y por Pitágoras $\|S_n-S_m\|^2=\sigma^2\sum_{j=m+1}^n\psi_j^2$. Como la serie $\sum\psi_j^2$ converge, sus colas tienden a cero: $\sup_{n>m}\|S_n-S_m\|^2\to0$ cuando $m\to\infty$. Es decir, $(S_n)$ es una sucesión de Cauchy y, por la completitud de $L^2$ (teorema de Riesz-Fischer), converge a un $X_t\in L^2$. Por la continuidad del producto escalar, $E(X_t)=\lim E(S_n)=0$ y $\|X_t\|^2=\lim\|S_n\|^2=\lim\sigma^2\sum_{j\le n}\psi_j^2$. Si la serie de cuadrados diverge, $\|S_n\|^2=\sigma^2\sum_{j\le n}\psi_j^2\to\infty$ y una sucesión convergente tiene norma acotada.
 
 ∎
 
@@ -1595,7 +1595,7 @@ Si los pesos son sumables en valor absoluto, $\sum|\psi_j|<\infty$ (una condici�
 
 **Proposición 3.11** (un filtro absolutamente sumable converge en $L^2$). Si $\{X_t\}$ es estacionario de media cero y $\sum_j|\psi_j|<\infty$, entonces $\sum_{j=0}^n\psi_jX_{t-j}$ converge en media cuadrática cuando $n\to\infty$.
 
-**Demostración · [Proposición 3.11](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-prop-filtro).** Para $m<n$, por la desigualdad triangular, $\bigl\|\sum_{j=m+1}^n\psi_jX_{t-j}\bigr\|\le\sum_{j=m+1}^n|\psi_j|\,\|X_{t-j}\|=\sqrt{\gamma(0)}\sum_{j=m+1}^n|\psi_j|\to0$. La sucesión es de Cauchy y converge por completitud. $\blacksquare$
+**Demostración · [Proposición 3.11](https://aaramirez.github.io/mate-series-de-tiempo/03-prediccion-lineal-y-hilbert.html#st03-prop-filtro).** Para $m<n$, por la desigualdad triangular, $\bigl\|\sum_{j=m+1}^n\psi_jX_{t-j}\bigr\|\le\sum_{j=m+1}^n|\psi_j|\,\|X_{t-j}\|=\sqrt{\gamma(0)}\sum_{j=m+1}^n|\psi_j|\to0$. La sucesión es de Cauchy y converge por completitud.
 
 ∎
 
@@ -1791,7 +1791,7 @@ $$
 E(S_mS'_m)=\sigma^2\sum_{j}\psi_j\psi_{j+h}\quad(\text{con } 0\le j,\ j+h\le m).
 $$
 
-Al hacer $m\to\infty$ queda [(4.2)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-gamma-lineal) para $h\ge0$; para $h<0$ se usa $\gamma(-h)=\gamma(h)$. El resultado no depende de $t$, así que el proceso es estacionario. Por Cauchy-Schwarz, $\sum_j|\psi_j\psi_{j+h}|\le\sum_j\psi_j^2<\infty$, lo que da la convergencia absoluta. Si $\sum|\psi_j|<\infty$, entonces $\sum_h|\gamma(h)|\le2\sigma^2\sum_h\sum_j|\psi_j||\psi_{j+h}|\le2\sigma^2\bigl(\sum_j|\psi_j|\bigr)^2<\infty$. $\blacksquare$
+Al hacer $m\to\infty$ queda [(4.2)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-gamma-lineal) para $h\ge0$; para $h<0$ se usa $\gamma(-h)=\gamma(h)$. El resultado no depende de $t$, así que el proceso es estacionario. Por Cauchy-Schwarz, $\sum_j|\psi_j\psi_{j+h}|\le\sum_j\psi_j^2<\infty$, lo que da la convergencia absoluta. Si $\sum|\psi_j|<\infty$, entonces $\sum_h|\gamma(h)|\le2\sigma^2\sum_h\sum_j|\psi_j||\psi_{j+h}|\le2\sigma^2\bigl(\sum_j|\psi_j|\bigr)^2<\infty$.
 
 ∎
 
@@ -1803,7 +1803,7 @@ $$
 \gamma_Y(h)=\sum_{j}\sum_{k}a_j\,a_k\,\gamma_X(h+k-j).\tag{4.3}
 $$
 
-**Demostración · [Proposición 4.3](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#st04-prop-filtro).** Sea $m_2=\sqrt{\gamma_X(0)+\mu^2}$, la norma de $X_t$ en $L^2$, que no depende de $t$. Por la desigualdad triangular, $\bigl\|\sum_{j=n}^{m}a_jX_{t-j}\bigr\|_2\le m_2\sum_{j=n}^m|a_j|\to0$: la serie es de Cauchy en $L^2$ y converge. También $E\sum_j|a_j||X_{t-j}|\le m_2\sum|a_j|<\infty$, así que la serie converge absolutamente casi seguro (véase [modos de convergencia](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)). La media sale por continuidad. Para la covarianza, $\operatorname{Cov}(Y_t,Y_{t+h})$ es el límite de $\sum_{j,k}a_ja_k\operatorname{Cov}(X_{t-j},X_{t+h-k})$, y $\operatorname{Cov}(X_{t-j},X_{t+h-k})=\gamma_X(h-k+j)$. Con el cambio de nombre $j\leftrightarrow k$ (los dos sumandos corren en $\mathbb Z$) queda [(4.3)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-filtro); no depende de $t$. $\blacksquare$
+**Demostración · [Proposición 4.3](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#st04-prop-filtro).** Sea $m_2=\sqrt{\gamma_X(0)+\mu^2}$, la norma de $X_t$ en $L^2$, que no depende de $t$. Por la desigualdad triangular, $\bigl\|\sum_{j=n}^{m}a_jX_{t-j}\bigr\|_2\le m_2\sum_{j=n}^m|a_j|\to0$: la serie es de Cauchy en $L^2$ y converge. También $E\sum_j|a_j||X_{t-j}|\le m_2\sum|a_j|<\infty$, así que la serie converge absolutamente casi seguro (véase [modos de convergencia](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)). La media sale por continuidad. Para la covarianza, $\operatorname{Cov}(Y_t,Y_{t+h})$ es el límite de $\sum_{j,k}a_ja_k\operatorname{Cov}(X_{t-j},X_{t+h-k})$, y $\operatorname{Cov}(X_{t-j},X_{t+h-k})=\gamma_X(h-k+j)$. Con el cambio de nombre $j\leftrightarrow k$ (los dos sumandos corren en $\mathbb Z$) queda [(4.3)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-filtro); no depende de $t$.
 
 ∎
 
@@ -1837,7 +1837,7 @@ $$
 \gamma(h)=\begin{cases}\sigma^2\sum_{j=0}^{q-|h|}\theta_j\theta_{j+|h|},&|h|\le q,\\0,&|h|>q.\end{cases}\tag{4.5}
 $$
 
-**Demostración · [Proposición 4.5](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#st04-prop-ma-corte).** Es la fórmula [(4.2)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-gamma-lineal) con $\psi_j=\theta_j$ para $0\le j\le q$ y $\psi_j=0$ para $j>q$. Para $h\ge0$ el término $\psi_j\psi_{j+h}$ es no nulo solo si $j\le q$ y $j+h\le q$, es decir, $0\le j\le q-h$. Si $h>q$ no hay ningún $j$ que cumpla las dos condiciones: la suma es vacía y vale 0. Para $h<0$ se usa la simetría. $\blacksquare$
+**Demostración · [Proposición 4.5](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#st04-prop-ma-corte).** Es la fórmula [(4.2)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-gamma-lineal) con $\psi_j=\theta_j$ para $0\le j\le q$ y $\psi_j=0$ para $j>q$. Para $h\ge0$ el término $\psi_j\psi_{j+h}$ es no nulo solo si $j\le q$ y $j+h\le q$, es decir, $0\le j\le q-h$. Si $h>q$ no hay ningún $j$ que cumpla las dos condiciones: la suma es vacía y vale 0. Para $h<0$ se usa la simetría.
 
 ∎
 
@@ -1889,7 +1889,7 @@ Para el AR(1), $X_t=\phi X_{t-1}+Z_t$, el valor de $\phi$ decide todo. Aquí est
 
 *Diagrama: **Iterar hacia atrás.** Se sustituye $X_{t-1}$ por su propia ecuación una y otra vez: después de $k$ pasos queda la suma de los ruidos $Z_t,\phi Z_{t-1},\dots,\phi^{k-1}Z_{t-k+1}$ más el resto $\phi^kX_{t-k}$. Si $|\phi|<1$ el resto se apaga (el panel del medio) y queda la solución causal; si $|\phi|>1$ crece y hay que iterar hacia adelante; con $|\phi|=1$ ni una cosa ni la otra.* ([ver el diagrama](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#04-diagrama-5))
 
-**Demostración · [Teorema 4.7](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#st04-teo-ar1).** **Caso 1.** La serie $\sum\phi^jZ_{t-j}$ es un proceso lineal con $\sum\phi^{2j}<\infty$ y resuelve la ecuación: $\phi X_{t-1}+Z_t=\sum_{j\ge0}\phi^{j+1}Z_{t-1-j}+Z_t=\sum_{j\ge0}\phi^jZ_{t-j}=X_t$. Unicidad: si $X_t$ es una solución estacionaria cualquiera, iterar $k$ veces da $X_t=\sum_{j=0}^{k-1}\phi^jZ_{t-j}+\phi^kX_{t-k}$, y como $E X_{t-k}^2=m$ no depende de $k$, $E\bigl(X_t-\sum_{j<k}\phi^jZ_{t-j}\bigr)^2=\phi^{2k}m\to0$. Entonces $X_t$ es el límite en media cuadrática de la suma: es la solución dada. **Caso 2.** Se despeja $X_{t}=\phi^{-1}X_{t+1}-\phi^{-1}Z_{t+1}$ e iterar hacia adelante $k$ veces da $X_t=-\sum_{j=1}^{k}\phi^{-j}Z_{t+j}+\phi^{-k}X_{t+k}$. Con $|\phi^{-1}|<1$ el resto tiende a cero en media cuadrática por el mismo argumento, y la única solución estacionaria es $-\sum_{j\ge1}\phi^{-j}Z_{t+j}$ (se comprueba que la resuelve como en el caso 1). **Caso 3.** Sea $|\phi|=1$ y supóngase que $X_t$ es una solución estacionaria, con $E X_t^2=m<\infty$. Iterar $n$ veces da $X_t-\phi^nX_{t-n}=\sum_{j=0}^{n-1}\phi^jZ_{t-j}$. El segundo miembro tiene media cero y varianza $n\sigma^2$, así que $E(X_t-\phi^nX_{t-n})^2=n\sigma^2$. Pero por la desigualdad triangular, $\|X_t-\phi^nX_{t-n}\|_2\le\|X_t\|_2+\|X_{t-n}\|_2=2\sqrt m$ y por lo tanto $n\sigma^2\le4m$ para todo $n$, lo que es imposible si $\sigma^2>0$. $\blacksquare$
+**Demostración · [Teorema 4.7](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#st04-teo-ar1).** **Caso 1.** La serie $\sum\phi^jZ_{t-j}$ es un proceso lineal con $\sum\phi^{2j}<\infty$ y resuelve la ecuación: $\phi X_{t-1}+Z_t=\sum_{j\ge0}\phi^{j+1}Z_{t-1-j}+Z_t=\sum_{j\ge0}\phi^jZ_{t-j}=X_t$. Unicidad: si $X_t$ es una solución estacionaria cualquiera, iterar $k$ veces da $X_t=\sum_{j=0}^{k-1}\phi^jZ_{t-j}+\phi^kX_{t-k}$, y como $E X_{t-k}^2=m$ no depende de $k$, $E\bigl(X_t-\sum_{j<k}\phi^jZ_{t-j}\bigr)^2=\phi^{2k}m\to0$. Entonces $X_t$ es el límite en media cuadrática de la suma: es la solución dada. **Caso 2.** Se despeja $X_{t}=\phi^{-1}X_{t+1}-\phi^{-1}Z_{t+1}$ e iterar hacia adelante $k$ veces da $X_t=-\sum_{j=1}^{k}\phi^{-j}Z_{t+j}+\phi^{-k}X_{t+k}$. Con $|\phi^{-1}|<1$ el resto tiende a cero en media cuadrática por el mismo argumento, y la única solución estacionaria es $-\sum_{j\ge1}\phi^{-j}Z_{t+j}$ (se comprueba que la resuelve como en el caso 1). **Caso 3.** Sea $|\phi|=1$ y supóngase que $X_t$ es una solución estacionaria, con $E X_t^2=m<\infty$. Iterar $n$ veces da $X_t-\phi^nX_{t-n}=\sum_{j=0}^{n-1}\phi^jZ_{t-j}$. El segundo miembro tiene media cero y varianza $n\sigma^2$, así que $E(X_t-\phi^nX_{t-n})^2=n\sigma^2$. Pero por la desigualdad triangular, $\|X_t-\phi^nX_{t-n}\|_2\le\|X_t\|_2+\|X_{t-n}\|_2=2\sqrt m$ y por lo tanto $n\sigma^2\le4m$ para todo $n$, lo que es imposible si $\sigma^2>0$.
 
 ∎
 
@@ -1941,7 +1941,7 @@ $$
 \sum_{k=0}^pc_k\,(t-k)^l\,m^{t-k}=D^l\bigl[m^{t-p}P(m)\bigr].
 $$
 
-Por la regla de Leibniz, $D^l[m^{t-p}P(m)]$ es una suma de términos con $P^{(i)}(m)$, $i\le l$, y todos valen 0 en una raíz de multiplicidad $r>l$. Es decir, $u_t=t^lm^t$ resuelve [(4.9)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-dif) para $l=0,\dots,r-1$. Son $p$ funciones en total y su independencia se comprueba con un determinante de tipo Vandermonde (se enuncia). Para coeficientes reales, si $m=re^{i\omega}$ es raíz también lo es $\bar m=re^{-i\omega}$, y la combinación real de $m^t$ y $\bar m^t$ es $r^t(a\cos\omega t+b\sin\omega t)=Cr^t\cos(\omega t+\delta)$. $\blacksquare$
+Por la regla de Leibniz, $D^l[m^{t-p}P(m)]$ es una suma de términos con $P^{(i)}(m)$, $i\le l$, y todos valen 0 en una raíz de multiplicidad $r>l$. Es decir, $u_t=t^lm^t$ resuelve [(4.9)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-dif) para $l=0,\dots,r-1$. Son $p$ funciones en total y su independencia se comprueba con un determinante de tipo Vandermonde (se enuncia). Para coeficientes reales, si $m=re^{i\omega}$ es raíz también lo es $\bar m=re^{-i\omega}$, y la combinación real de $m^t$ y $\bar m^t$ es $r^t(a\cos\omega t+b\sin\omega t)=Cr^t\cos(\omega t+\delta)$.
 
 ∎
 
@@ -1979,7 +1979,7 @@ $$
 
 y por lo tanto $\rho(h)-\phi_1\rho(h-1)-\cdots-\phi_p\rho(h-p)=0$ para todo $h\ge1$.
 
-**Demostración · [Proposición 4.9](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#st04-prop-yw).** Se multiplica [(4.7)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-ar) por $X_{t-h}$ y se toma esperanza: $\gamma(h)-\sum_k\phi_k\gamma(h-k)=E(Z_tX_{t-h})$. Por causalidad $X_{t-h}=\sum_j\psi_jZ_{t-h-j}$ depende de ruidos con índice $\le t-h$. Si $h\ge1$ ninguno de ellos es $Z_t$, de modo que $E(Z_tX_{t-h})=0$. Si $h=0$, solo el término $j=0$ ($\psi_0=1$) se correlaciona con $Z_t$ y $E(Z_tX_t)=\sigma^2$. Se divide entre $\gamma(0)$ para obtener la ecuación de $\rho$. $\blacksquare$
+**Demostración · [Proposición 4.9](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#st04-prop-yw).** Se multiplica [(4.7)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-ar) por $X_{t-h}$ y se toma esperanza: $\gamma(h)-\sum_k\phi_k\gamma(h-k)=E(Z_tX_{t-h})$. Por causalidad $X_{t-h}=\sum_j\psi_jZ_{t-h-j}$ depende de ruidos con índice $\le t-h$. Si $h\ge1$ ninguno de ellos es $Z_t$, de modo que $E(Z_tX_{t-h})=0$. Si $h=0$, solo el término $j=0$ ($\psi_0=1$) se correlaciona con $Z_t$ y $E(Z_tX_t)=\sigma^2$. Se divide entre $\gamma(0)$ para obtener la ecuación de $\rho$.
 
 ∎
 
@@ -1989,7 +1989,7 @@ Esta es **la misma ecuación en diferencias** [(4.9)](https://aaramirez.github.i
 
 **Proposición 4.10** (la autocorrelación de un AR causal decae exponencialmente). Sea $\{X_t\}$ un AR($p$) causal y $m_1,\dots,m_k$ las raíces de $P$ ($|m_i|<1$), con $r=\max|m_i|$. Entonces para cada $r'\in(r,1)$ existe $C$ con $|\rho(h)|\le Cr'^{\,h}$ para todo $h\ge0$. Además, si $\phi_p\ne0$, no existe $q$ tal que $\rho(h)=0$ para todo $h>q$.
 
-**Demostración · [Proposición 4.10](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#st04-prop-ar-decae).** La sucesión $(\rho(h))_{h\ge1-p}$ (con $\rho(-k)=\rho(k)$) cumple [(4.11)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-yw) para $h\ge1$, que es la ecuación [(4.9)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-dif) sobre esos índices. Por el teorema de las ecuaciones en diferencias, $\rho(h)=\sum_i(c_{i0}+\cdots+c_{i,r_i-1}h^{r_i-1})m_i^h$. Cada término cumple $|h^lm_i^h|\le h^lr^h$ y $h^l(r/r')^h\to0$, así que está acotado, lo que da $|\rho(h)|\le Cr'^h$. Para la segunda afirmación: si $\rho(h)=0$ para todo $h>q$, se toman los $p$ valores consecutivos $\rho(q+1),\dots,\rho(q+p)$, todos nulos. La ecuación [(4.11)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-yw) con $h=q+p$ da $\phi_p\rho(q)=\rho(q+p)-\sum_{k<p}\phi_k\rho(q+p-k)=0$, y como $\phi_p\ne0$, $\rho(q)=0$. Repitiendo con $h=q+p-1,\dots$ se anulan $\rho(q-1),\dots,\rho(1)$ y, con $h=p$, $\rho(0)=0$, lo que contradice $\rho(0)=1$. $\blacksquare$
+**Demostración · [Proposición 4.10](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#st04-prop-ar-decae).** La sucesión $(\rho(h))_{h\ge1-p}$ (con $\rho(-k)=\rho(k)$) cumple [(4.11)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-yw) para $h\ge1$, que es la ecuación [(4.9)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-dif) sobre esos índices. Por el teorema de las ecuaciones en diferencias, $\rho(h)=\sum_i(c_{i0}+\cdots+c_{i,r_i-1}h^{r_i-1})m_i^h$. Cada término cumple $|h^lm_i^h|\le h^lr^h$ y $h^l(r/r')^h\to0$, así que está acotado, lo que da $|\rho(h)|\le Cr'^h$. Para la segunda afirmación: si $\rho(h)=0$ para todo $h>q$, se toman los $p$ valores consecutivos $\rho(q+1),\dots,\rho(q+p)$, todos nulos. La ecuación [(4.11)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-yw) con $h=q+p$ da $\phi_p\rho(q)=\rho(q+p)-\sum_{k<p}\phi_k\rho(q+p-k)=0$, y como $\phi_p\ne0$, $\rho(q)=0$. Repitiendo con $h=q+p-1,\dots$ se anulan $\rho(q-1),\dots,\rho(1)$ y, con $h=p$, $\rho(0)=0$, lo que contradice $\rho(0)=1$.
 
 ∎
 
@@ -2021,7 +2021,7 @@ $$
 
 En particular $\phi_{hh}\ne0$ para todo $h$ y, si $|\theta|<1$, $|\phi_{hh}|$ tiende a cero como $|\theta|^h$.
 
-**Demostración · [Proposición 4.11](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#st04-prop-pacf-ma1).** Con $\sigma^2=1$, $\gamma(0)=1+\theta^2$ y $\gamma(1)=\theta$. Las ecuaciones $\Gamma_h\phi=\gamma_h$ del cap. 3, con $\phi=(\phi_{h1},\dots,\phi_{hh})$ y $\phi_{h,0}=-1$ y $\phi_{h,h+1}=0$ como convenios, dicen para $1<i<h$: $\theta\phi_{h,i-1}+(1+\theta^2)\phi_{h,i}+\theta\phi_{h,i+1}=0$. Esa ecuación en diferencias tiene polinomio característico $\theta m^2+(1+\theta^2)m+\theta$, con raíces $m=-\theta$ y $m=-1/\theta$, así que $\phi_{h,i}=A(-\theta)^i+B(-\theta)^{-i}$. Con los convenios, esa fórmula vale también en los extremos: la fila $i=1$ dice $(1+\theta^2)\phi_{h1}+\theta\phi_{h2}=\theta$, que es la ecuación general con $\phi_{h,0}=-1$; la fila $i=h$ dice $\theta\phi_{h,h-1}+(1+\theta^2)\phi_{hh}=0$, la general con $\phi_{h,h+1}=0$. Las dos condiciones son $A+B=-1$ y $A(-\theta)^{h+1}+B(-\theta)^{-(h+1)}=0$. De la segunda, $B=-A\theta^{2(h+1)}$, y de la primera, $A=-1/(1-\theta^{2(h+1)})$. Entonces $\phi_{hh}=A(-\theta)^h+B(-\theta)^{-h}=-\frac{(-\theta)^h}{1-\theta^{2(h+1)}}\bigl(1-\theta^{2}\bigr)$, que es [(4.13)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-pacf-ma1). $\blacksquare$
+**Demostración · [Proposición 4.11](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#st04-prop-pacf-ma1).** Con $\sigma^2=1$, $\gamma(0)=1+\theta^2$ y $\gamma(1)=\theta$. Las ecuaciones $\Gamma_h\phi=\gamma_h$ del cap. 3, con $\phi=(\phi_{h1},\dots,\phi_{hh})$ y $\phi_{h,0}=-1$ y $\phi_{h,h+1}=0$ como convenios, dicen para $1<i<h$: $\theta\phi_{h,i-1}+(1+\theta^2)\phi_{h,i}+\theta\phi_{h,i+1}=0$. Esa ecuación en diferencias tiene polinomio característico $\theta m^2+(1+\theta^2)m+\theta$, con raíces $m=-\theta$ y $m=-1/\theta$, así que $\phi_{h,i}=A(-\theta)^i+B(-\theta)^{-i}$. Con los convenios, esa fórmula vale también en los extremos: la fila $i=1$ dice $(1+\theta^2)\phi_{h1}+\theta\phi_{h2}=\theta$, que es la ecuación general con $\phi_{h,0}=-1$; la fila $i=h$ dice $\theta\phi_{h,h-1}+(1+\theta^2)\phi_{hh}=0$, la general con $\phi_{h,h+1}=0$. Las dos condiciones son $A+B=-1$ y $A(-\theta)^{h+1}+B(-\theta)^{-(h+1)}=0$. De la segunda, $B=-A\theta^{2(h+1)}$, y de la primera, $A=-1/(1-\theta^{2(h+1)})$. Entonces $\phi_{hh}=A(-\theta)^h+B(-\theta)^{-h}=-\frac{(-\theta)^h}{1-\theta^{2(h+1)}}\bigl(1-\theta^{2}\bigr)$, que es [(4.13)](https://aaramirez.github.io/mate-series-de-tiempo/04-ar-y-ma.html#eq:st04-pacf-ma1).
 
 ∎
 
@@ -2343,7 +2343,7 @@ Es un proceso lineal del cap. 4 que solo usa el presente y el pasado de $Z$. Par
 
 **Lema 5.3** (filtros absolutamente sumables). Sea $\{Y_t\}$ estacionario y $\sum_{j\ge0}|a_j|<\infty$. Entonces $\sum_{j\ge0}a_jY_{t-j}$ converge en media cuadrática a un proceso estacionario. Si además $\sum_{k\ge0}|b_k|<\infty$, aplicar primero el filtro $b$ y luego el $a$ equivale a aplicar el filtro de coeficientes $c_m=\sum_{j+k=m}a_jb_k$, es decir, el producto de series $a(z)b(z)$.
 
-**Demostración · [Lema 5.3](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html#st05-lema-filtro).** Por la estacionariedad, $\|Y_t\|_2=\sqrt{E\,Y_t^2}=c$ no depende de $t$. Para $n<m$, la desigualdad triangular da $\bigl\|\sum_{j=n+1}^{m}a_jY_{t-j}\bigr\|_2\le c\sum_{j=n+1}^{m}|a_j|\to0$: las sumas parciales forman una sucesión de Cauchy en $L^2$, que es completo, y convergen. El límite es estacionario porque sus covarianzas son los límites de las covarianzas de las sumas parciales (el producto interno es continuo), y cada una depende solo de la diferencia de tiempos. Para la composición, $\sum_ja_j\bigl(\sum_kb_kY_{t-j-k}\bigr)$ es una serie doble con $\sum_{j,k}|a_j||b_k|\|Y\|_2<\infty$, que converge absolutamente en $L^2$ y puede reagruparse por $m=j+k$: da $\sum_mc_mY_{t-m}$. $\blacksquare$
+**Demostración · [Lema 5.3](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html#st05-lema-filtro).** Por la estacionariedad, $\|Y_t\|_2=\sqrt{E\,Y_t^2}=c$ no depende de $t$. Para $n<m$, la desigualdad triangular da $\bigl\|\sum_{j=n+1}^{m}a_jY_{t-j}\bigr\|_2\le c\sum_{j=n+1}^{m}|a_j|\to0$: las sumas parciales forman una sucesión de Cauchy en $L^2$, que es completo, y convergen. El límite es estacionario porque sus covarianzas son los límites de las covarianzas de las sumas parciales (el producto interno es continuo), y cada una depende solo de la diferencia de tiempos. Para la composición, $\sum_ja_j\bigl(\sum_kb_kY_{t-j-k}\bigr)$ es una serie doble con $\sum_{j,k}|a_j||b_k|\|Y\|_2<\infty$, que converge absolutamente en $L^2$ y puede reagruparse por $m=j+k$: da $\sum_mc_mY_{t-m}$.
 
 ∎
 
@@ -2355,7 +2355,7 @@ $$
 
 En ese caso la solución es única, $\psi(z)=\theta(z)/\phi(z)$ y, para cualquier $s$ con $1<s<\min|\text{raíz de }\phi|$, existe $K$ con $|\psi_j|\le K s^{-j}$.
 
-**Demostración · [Teorema 5.4](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html#st05-teo-causal).** *Suficiencia.* Sea $r>1$ el menor módulo de las raíces de $\phi$ (hay un número finito y todas tienen módulo mayor que 1). La función $1/\phi(z)$ es analítica en $|z|<r$, de modo que $1/\phi(z)=\sum_{j\ge0}\chi_jz^j$ con radio de convergencia al menos $r$. Si $1<s<r$, la serie converge en $z=s$ y por eso $\chi_js^j\to0$: existe $K_0$ con $|\chi_j|\le K_0s^{-j}$, que es sumable. Se define $\psi(z)=\chi(z)\theta(z)$; como $\theta$ es un polinomio, $\psi_j$ es una combinación finita de los $\chi_{j-i}$ y $|\psi_j|\le Ks^{-j}$. *Existe una solución.* Por el lema, $X_t=\psi(B)Z_t$ es estacionario, y $\phi(B)X_t=\phi(B)\psi(B)Z_t=(\phi\psi)(B)Z_t$. Pero $\phi(z)\psi(z)=\phi(z)\chi(z)\theta(z)=\theta(z)$ como series, de modo que $\phi(B)X_t=\theta(B)Z_t$. *Es la única.* Si $X_t$ es cualquier solución estacionaria, el lema permite aplicar $\chi(B)$ a los dos lados de $\phi(B)X_t=\theta(B)Z_t$. Como $\chi(z)\phi(z)=1$, queda $X_t=\chi(B)\theta(B)Z_t=\psi(B)Z_t$. *Necesidad.* Si $X_t=\sum\psi_jZ_{t-j}$ con $\sum|\psi_j|<\infty$ es solución, entonces $\theta(B)Z_t=\phi(B)X_t=\phi(B)\psi(B)Z_t$. Los dos lados son combinaciones lineales de $Z_t,Z_{t-1},\dots$ con coeficientes sumables. Si $\sum_jc_jZ_{t-j}=\sum_jd_jZ_{t-j}$, entonces $0=E\bigl(\sum(c_j-d_j)Z_{t-j}\bigr)^2=\sigma^2\sum(c_j-d_j)^2$, así que $c_j=d_j$ para todo $j$ (aquí $\sigma^2>0$). Entonces $\theta(z)=\phi(z)\psi(z)$ como series, y como $\psi$ converge absolutamente en $|z|\le1$, la igualdad vale en todo el disco cerrado. Si $\phi(z_0)=0$ con $|z_0|\le1$, también $\theta(z_0)=\phi(z_0)\psi(z_0)=0$, y $\phi$ y $\theta$ tendrían una raíz común, contra la hipótesis. $\blacksquare$
+**Demostración · [Teorema 5.4](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html#st05-teo-causal).** *Suficiencia.* Sea $r>1$ el menor módulo de las raíces de $\phi$ (hay un número finito y todas tienen módulo mayor que 1). La función $1/\phi(z)$ es analítica en $|z|<r$, de modo que $1/\phi(z)=\sum_{j\ge0}\chi_jz^j$ con radio de convergencia al menos $r$. Si $1<s<r$, la serie converge en $z=s$ y por eso $\chi_js^j\to0$: existe $K_0$ con $|\chi_j|\le K_0s^{-j}$, que es sumable. Se define $\psi(z)=\chi(z)\theta(z)$; como $\theta$ es un polinomio, $\psi_j$ es una combinación finita de los $\chi_{j-i}$ y $|\psi_j|\le Ks^{-j}$. *Existe una solución.* Por el lema, $X_t=\psi(B)Z_t$ es estacionario, y $\phi(B)X_t=\phi(B)\psi(B)Z_t=(\phi\psi)(B)Z_t$. Pero $\phi(z)\psi(z)=\phi(z)\chi(z)\theta(z)=\theta(z)$ como series, de modo que $\phi(B)X_t=\theta(B)Z_t$. *Es la única.* Si $X_t$ es cualquier solución estacionaria, el lema permite aplicar $\chi(B)$ a los dos lados de $\phi(B)X_t=\theta(B)Z_t$. Como $\chi(z)\phi(z)=1$, queda $X_t=\chi(B)\theta(B)Z_t=\psi(B)Z_t$. *Necesidad.* Si $X_t=\sum\psi_jZ_{t-j}$ con $\sum|\psi_j|<\infty$ es solución, entonces $\theta(B)Z_t=\phi(B)X_t=\phi(B)\psi(B)Z_t$. Los dos lados son combinaciones lineales de $Z_t,Z_{t-1},\dots$ con coeficientes sumables. Si $\sum_jc_jZ_{t-j}=\sum_jd_jZ_{t-j}$, entonces $0=E\bigl(\sum(c_j-d_j)Z_{t-j}\bigr)^2=\sigma^2\sum(c_j-d_j)^2$, así que $c_j=d_j$ para todo $j$ (aquí $\sigma^2>0$). Entonces $\theta(z)=\phi(z)\psi(z)$ como series, y como $\psi$ converge absolutamente en $|z|\le1$, la igualdad vale en todo el disco cerrado. Si $\phi(z_0)=0$ con $|z_0|\le1$, también $\theta(z_0)=\phi(z_0)\psi(z_0)=0$, y $\phi$ y $\theta$ tendrían una raíz común, contra la hipótesis.
 
 ∎
 
@@ -2367,7 +2367,7 @@ $$
 \psi_j-\sum_{k=1}^{\min(j,p)}\phi_k\,\psi_{j-k}=\theta_j,\qquad j=0,1,2,\dots\tag{5.5}
 $$
 
-**Demostración · [Proposición 5.5](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html#st05-prop-psi).** De $\phi(z)\psi(z)=\theta(z)$ se igualan los coeficientes de $z^j$. A la izquierda, el coeficiente de $z^j$ en el producto es $\psi_j-\phi_1\psi_{j-1}-\cdots-\phi_p\psi_{j-p}$; a la derecha es $\theta_j$. $\blacksquare$
+**Demostración · [Proposición 5.5](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html#st05-prop-psi).** De $\phi(z)\psi(z)=\theta(z)$ se igualan los coeficientes de $z^j$. A la izquierda, el coeficiente de $z^j$ en el producto es $\psi_j-\phi_1\psi_{j-1}-\cdots-\phi_p\psi_{j-p}$; a la derecha es $\theta_j$.
 
 ∎
 
@@ -2401,7 +2401,7 @@ Es el espejo de la causalidad: ahora el ruido se escribe con el pasado de la ser
 
 **Teorema 5.6** (invertibilidad). Sea $\{X_t\}$ un proceso estacionario con $\phi(B)X_t=\theta(B)Z_t$, sin raíces comunes. Si $\theta(z)\ne0$ para todo $|z|\le1$, el proceso es invertible, con $\pi(z)=\phi(z)/\theta(z)$. Si $X_t$ es además causal, la condición también es necesaria.
 
-**Demostración · [Teorema 5.6](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html#st05-teo-invert).** *Suficiencia.* Es el argumento de la causalidad con los papeles de $X$ y $Z$ intercambiados. Como $\theta$ no se anula en $|z|\le1$, $1/\theta(z)=\sum\kappa_jz^j$ con $|\kappa_j|\le Ks^{-j}$ para algún $s>1$. El lema permite aplicar $\kappa(B)$ a los dos lados de $\phi(B)X_t=\theta(B)Z_t$ (ahora el proceso que se filtra es $X$, estacionario por hipótesis): $\kappa(B)\phi(B)X_t=\kappa(B)\theta(B)Z_t=Z_t$. Por tanto $Z_t=\pi(B)X_t$ con $\pi=\kappa\phi$, que es sumable por ser $\phi$ un polinomio. *Necesidad si $X$ es causal.* Entonces $X_t=\psi(B)Z_t$, y si $Z_t=\pi(B)X_t$, queda $Z_t=\pi(B)\psi(B)Z_t$. Por la unicidad de coeficientes de la sección 2, $\pi(z)\psi(z)=1$ en $|z|\le1$; en particular $\psi(z)\ne0$ allí. Como $\theta(z)=\phi(z)\psi(z)$, si $\theta(z_0)=0$ con $|z_0|\le1$ se anularía $\phi(z_0)\psi(z_0)$ con $\psi(z_0)\neq0$, es decir, $\phi(z_0)=0$, otra vez una raíz común. $\blacksquare$
+**Demostración · [Teorema 5.6](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html#st05-teo-invert).** *Suficiencia.* Es el argumento de la causalidad con los papeles de $X$ y $Z$ intercambiados. Como $\theta$ no se anula en $|z|\le1$, $1/\theta(z)=\sum\kappa_jz^j$ con $|\kappa_j|\le Ks^{-j}$ para algún $s>1$. El lema permite aplicar $\kappa(B)$ a los dos lados de $\phi(B)X_t=\theta(B)Z_t$ (ahora el proceso que se filtra es $X$, estacionario por hipótesis): $\kappa(B)\phi(B)X_t=\kappa(B)\theta(B)Z_t=Z_t$. Por tanto $Z_t=\pi(B)X_t$ con $\pi=\kappa\phi$, que es sumable por ser $\phi$ un polinomio. *Necesidad si $X$ es causal.* Entonces $X_t=\psi(B)Z_t$, y si $Z_t=\pi(B)X_t$, queda $Z_t=\pi(B)\psi(B)Z_t$. Por la unicidad de coeficientes de la sección 2, $\pi(z)\psi(z)=1$ en $|z|\le1$; en particular $\psi(z)\ne0$ allí. Como $\theta(z)=\phi(z)\psi(z)$, si $\theta(z_0)=0$ con $|z_0|\le1$ se anularía $\phi(z_0)\psi(z_0)$ con $\psi(z_0)\neq0$, es decir, $\phi(z_0)=0$, otra vez una raíz común.
 
 ∎
 
@@ -2417,7 +2417,7 @@ En un MA(1), $\pi_j=(-\theta)^j$. En el ARMA(1,1) con $\phi=0{,}7$ y $\theta=0{,
 
 **Proposición 5.7** (dos MA(1) con la misma autocorrelación). Sea $X_t=Z_t+\theta Z_{t-1}$ con $Z_t\sim\mathrm{RB}(0,\sigma^2)$ y $\theta\ne0$. Entonces $\gamma(0)=\sigma^2(1+\theta^2)$, $\gamma(1)=\sigma^2\theta$ y $\rho(1)=\theta/(1+\theta^2)$. El proceso $X'_t=Z'_t+\theta^{-1}Z'_{t-1}$ con $Z'_t\sim\mathrm{RB}(0,\sigma^2\theta^2)$ tiene **la misma** autocovarianza. Si $|\theta|<1$, el primero es invertible y el segundo no.
 
-**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html#st05-prop-dos-ma).** Para el primero, $\gamma(0)=\sigma^2(1+\theta^2)$, $\gamma(1)=E(Z_t+\theta Z_{t-1})(Z_{t-1}+\theta Z_{t-2})=\theta\sigma^2$ y $\gamma(h)=0$ si $h\ge2$. Para el segundo, con $\theta'=1/\theta$ y $\sigma'^2=\sigma^2\theta^2$: $\gamma'(0)=\sigma^2\theta^2(1+\theta^{-2})=\sigma^2(\theta^2+1)$ y $\gamma'(1)=\sigma^2\theta^2\cdot\theta^{-1}=\sigma^2\theta$. Las dos autocovarianzas coinciden en todos los retardos. La raíz de $1+\theta z$ es $-1/\theta$ y la de $1+\theta^{-1}z$ es $-\theta$: una está fuera del círculo si la otra está dentro. $\blacksquare$
+**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html#st05-prop-dos-ma).** Para el primero, $\gamma(0)=\sigma^2(1+\theta^2)$, $\gamma(1)=E(Z_t+\theta Z_{t-1})(Z_{t-1}+\theta Z_{t-2})=\theta\sigma^2$ y $\gamma(h)=0$ si $h\ge2$. Para el segundo, con $\theta'=1/\theta$ y $\sigma'^2=\sigma^2\theta^2$: $\gamma'(0)=\sigma^2\theta^2(1+\theta^{-2})=\sigma^2(\theta^2+1)$ y $\gamma'(1)=\sigma^2\theta^2\cdot\theta^{-1}=\sigma^2\theta$. Las dos autocovarianzas coinciden en todos los retardos. La raíz de $1+\theta z$ es $-1/\theta$ y la de $1+\theta^{-1}z$ es $-\theta$: una está fuera del círculo si la otra está dentro.
 
 ∎
 
@@ -2480,7 +2480,7 @@ $$
 
 donde la suma de la derecha es vacía si $k>q$ y $\gamma(-h)=\gamma(h)$.
 
-**Demostración · [Proposición 5.9](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html#st05-prop-acov).** Se multiplica $X_t-\sum_i\phi_iX_{t-i}=\sum_j\theta_jZ_{t-j}$ por $X_{t-k}$ y se toma esperanza. A la izquierda queda $\gamma(k)-\sum_i\phi_i\gamma(k-i)$. A la derecha, $\sum_{j=0}^{q}\theta_jE[Z_{t-j}X_{t-k}]$. Como $X_{t-k}=\sum_l\psi_lZ_{t-k-l}$ solo contiene choques de los instantes $t-k$ y anteriores, $Z_{t-j}$ no está correlacionado con $X_{t-k}$ cuando $t-j>t-k$, o sea $j<k$. Para $j\ge k$, el único choque común es $Z_{t-j}=Z_{t-k-l}$ con $l=j-k$, así que $E[Z_{t-j}X_{t-k}]=\sigma^2\psi_{j-k}$. Queda $\sigma^2\sum_{j=k}^q\theta_j\psi_{j-k}$, que es $0$ si $k>q$. Desde $k=q+1$ la suma de la derecha es vacía; el umbral $m=\max(p,q+1)$ separa las ecuaciones donde la derecha puede valer algo de las que son recursión pura. $\blacksquare$
+**Demostración · [Proposición 5.9](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html#st05-prop-acov).** Se multiplica $X_t-\sum_i\phi_iX_{t-i}=\sum_j\theta_jZ_{t-j}$ por $X_{t-k}$ y se toma esperanza. A la izquierda queda $\gamma(k)-\sum_i\phi_i\gamma(k-i)$. A la derecha, $\sum_{j=0}^{q}\theta_jE[Z_{t-j}X_{t-k}]$. Como $X_{t-k}=\sum_l\psi_lZ_{t-k-l}$ solo contiene choques de los instantes $t-k$ y anteriores, $Z_{t-j}$ no está correlacionado con $X_{t-k}$ cuando $t-j>t-k$, o sea $j<k$. Para $j\ge k$, el único choque común es $Z_{t-j}=Z_{t-k-l}$ con $l=j-k$, así que $E[Z_{t-j}X_{t-k}]=\sigma^2\psi_{j-k}$. Queda $\sigma^2\sum_{j=k}^q\theta_j\psi_{j-k}$, que es $0$ si $k>q$. Desde $k=q+1$ la suma de la derecha es vacía; el umbral $m=\max(p,q+1)$ separa las ecuaciones donde la derecha puede valer algo de las que son recursión pura.
 
 ∎
 
@@ -2684,7 +2684,7 @@ $$
 G(z)=\sigma^2\sum_{h}\sum_{j}\psi_j\psi_{j+h}z^h=\sigma^2\sum_{j}\sum_{k}\psi_j\psi_kz^{k-j}=\sigma^2\Bigl(\sum_k\psi_kz^k\Bigr)\Bigl(\sum_j\psi_jz^{-j}\Bigr),
 $$
 
-donde se cambió $k=j+h$. El reordenamiento es legítimo porque $\sum_{j,k}|\psi_j||\psi_k||z|^{k-j}$ converge cuando $\psi(z)$ y $\psi(z^{-1})$ convergen absolutamente, es decir, para $|z|<s$ y $|z|>s^{-1}$. La segunda igualdad es $\psi=\theta/\phi$. $\blacksquare$
+donde se cambió $k=j+h$. El reordenamiento es legítimo porque $\sum_{j,k}|\psi_j||\psi_k||z|^{k-j}$ converge cuando $\psi(z)$ y $\psi(z^{-1})$ convergen absolutamente, es decir, para $|z|<s$ y $|z|>s^{-1}$. La segunda igualdad es $\psi=\theta/\phi$.
 
 ∎
 
@@ -2822,7 +2822,7 @@ Un ARMA(p, q) es una receta $\phi(B)X_t=\theta(B)Z_t$, y que tenga sentido se le
 
 El material de Matemática está en proceso de curado: puede tener errores.
 
-Hasta el [cap. 5](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html) todo se dijo en el **dominio del tiempo** (*time domain*): la autocovarianza $\gamma(h)$ responde «¿cuánto se parece la serie a sí misma $h$ meses después?». Este capítulo responde la misma pregunta en el **dominio de la frecuencia** (*frequency domain*): «¿cuánta de la varianza viene de oscilaciones lentas y cuánta de rápidas?». Son dos descripciones de una misma información, y pasar de una a la otra se hace con la transformada de Fourier, la herramienta del curso de [ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/temario.html) que aquí se usa sin repasarla más allá de lo necesario.
+Hasta el [cap. 5](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html) todo se dijo en el **dominio del tiempo** (*time domain*): la autocovarianza $\gamma(h)$ responde «¿cuánto se parece la serie a sí misma $h$ meses después?». Este capítulo responde la misma pregunta en el **dominio de la frecuencia** (*frequency domain*): «¿cuánta de la varianza viene de oscilaciones lentas y cuánta de rápidas?». Son dos descripciones de una misma información, y pasar de una a la otra se hace con la transformada de Fourier, la herramienta del curso de [ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/13-transformadas-integrales.html) que aquí se usa sin repasarla más allá de lo necesario.
 
 Dos convenciones. La **frecuencia angular** $\lambda\in[-\pi,\pi]$ se mide en radianes por periodo (por mes) y la **frecuencia** $\nu=\lambda/2\pi\in[0,\tfrac12]$ en ciclos por mes; el **periodo** de una oscilación es $1/\nu=2\pi/\lambda$ meses. Una oscilación anual tiene $\nu=1/12$ y periodo 12; la más rápida que se ve en datos mensuales tiene $\nu=\tfrac12$ (periodo de 2 meses). Y la serie que sirve de ejemplo es la demanda de electricidad $y_t$ del curso, pero diferenciada: $\nabla\log y_t$, con $n=239$ valores, que ya no tiene tendencia (la tendencia concentraría casi todo en las frecuencias más bajas).
 
@@ -2854,7 +2854,7 @@ $$
 E[X_{t+h}X_t]=\sum_j\sigma_j^2\bigl[\cos\omega_j(t+h)\cos\omega_jt+\sin\omega_j(t+h)\sin\omega_jt\bigr]=\sum_j\sigma_j^2\cos(\omega_jh),
 $$
 
-por la identidad $\cos a\cos b+\sin a\sin b=\cos(a-b)$ con $a=\omega_j(t+h)$ y $b=\omega_jt$. No depende de $t$. $\blacksquare$
+por la identidad $\cos a\cos b+\sin a\sin b=\cos(a-b)$ con $a=\omega_j(t+h)$ y $b=\omega_jt$. No depende de $t$.
 
 ∎
 
@@ -2900,7 +2900,7 @@ $$
 \sum_{s,t}a_s\bar a_t\gamma(s-t)=\int\Bigl(\sum_sa_se^{is\lambda}\Bigr)\overline{\Bigl(\sum_ta_te^{it\lambda}\Bigr)}\,dF(\lambda)=\int\Bigl|\sum_sa_se^{is\lambda}\Bigr|^2dF(\lambda)\ge0,
 $$
 
-porque $F$ no decrece. (⇒) En el caso general, la idea es esta: para cada $n$ se define $f_n(\lambda)=\frac{1}{2\pi n}\sum_{s,t=1}^{n}e^{-is\lambda}\gamma(s-t)e^{it\lambda}$, que es $\ge0$ por hipótesis (con $a_s=e^{-is\lambda}$), cumple $\int_{-\pi}^{\pi}e^{ih\lambda}f_n(\lambda)\,d\lambda=(1-|h|/n)\gamma(h)$ para $|h|<n$, y las distribuciones $F_n(\lambda)=\int_{-\pi}^\lambda f_n$ están acotadas por $\gamma(0)$; el teorema de selección de Helly extrae una subsucesión que converge a una $F$, y al pasar al límite se obtiene [(6.3)](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#eq:st06-herglotz). La unicidad sale de la unicidad de los coeficientes de Fourier. Esa demostración general se da solo como idea; el caso con autocovarianza sumable, el que usa el resto del capítulo, se demuestra completo a continuación. $\blacksquare$
+porque $F$ no decrece. (⇒) En el caso general, la idea es esta: para cada $n$ se define $f_n(\lambda)=\frac{1}{2\pi n}\sum_{s,t=1}^{n}e^{-is\lambda}\gamma(s-t)e^{it\lambda}$, que es $\ge0$ por hipótesis (con $a_s=e^{-is\lambda}$), cumple $\int_{-\pi}^{\pi}e^{ih\lambda}f_n(\lambda)\,d\lambda=(1-|h|/n)\gamma(h)$ para $|h|<n$, y las distribuciones $F_n(\lambda)=\int_{-\pi}^\lambda f_n$ están acotadas por $\gamma(0)$; el teorema de selección de Helly extrae una subsucesión que converge a una $F$, y al pasar al límite se obtiene [(6.3)](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#eq:st06-herglotz). La unicidad sale de la unicidad de los coeficientes de Fourier. Esa demostración general se da solo como idea; el caso con autocovarianza sumable, el que usa el resto del capítulo, se demuestra completo a continuación.
 
 ∎
 
@@ -2918,7 +2918,7 @@ $$
 0\le f_n(\lambda)=\frac1{2\pi n}\sum_{s,t=1}^{n}e^{-is\lambda}\gamma(s-t)e^{it\lambda}=\frac1{2\pi}\sum_{|h|<n}\Bigl(1-\frac{|h|}{n}\Bigr)\gamma(h)e^{-ih\lambda},
 $$
 
-donde se agruparon los $n-|h|$ pares con $s-t=h$. Los sumandos de la derecha están dominados por $|\gamma(h)|$, que es sumable, y convergen a $\gamma(h)e^{-ih\lambda}$; por convergencia dominada $f_n(\lambda)\to f(\lambda)$, y un límite de números no negativos es no negativo. $\blacksquare$
+donde se agruparon los $n-|h|$ pares con $s-t=h$. Los sumandos de la derecha están dominados por $|\gamma(h)|$, que es sumable, y convergen a $\gamma(h)e^{-ih\lambda}$; por convergencia dominada $f_n(\lambda)\to f(\lambda)$, y un límite de números no negativos es no negativo.
 
 ∎
 
@@ -2946,7 +2946,7 @@ $$
 2\pi f_X(\lambda)=\sigma^2\sum_{j,k\ge0}\psi_j\psi_ke^{-i(k-j)\lambda}=\sigma^2\Bigl(\sum_k\psi_ke^{-ik\lambda}\Bigr)\Bigl(\sum_j\psi_je^{ij\lambda}\Bigr)=\sigma^2\Psi(e^{-i\lambda})\overline{\Psi(e^{-i\lambda})},
 $$
 
-porque los $\psi_j$ son reales. $\blacksquare$
+porque los $\psi_j$ son reales.
 
 ∎
 
@@ -2956,7 +2956,7 @@ $$
 f(\lambda)=\frac{\sigma^2}{2\pi}\,\frac{|\theta(e^{-i\lambda})|^2}{|\phi(e^{-i\lambda})|^2}.\tag{6.6}
 $$
 
-**Demostración · [Corolario 6.5](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-cor-arma).** Por causalidad $X_t=\sum\psi_jZ_{t-j}$ con $\Psi(z)=\theta(z)/\phi(z)$, que es analítica en un disco de radio mayor que 1 (porque $\phi$ no tiene ceros en $|z|\le1$ y los ceros están separados del círculo). Por tanto $|\psi_j|\le C\rho^j$ con $\rho<1$ (cap. 5), $\sum|\psi_j|<\infty$ y se aplica [(6.5)](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#eq:st06-lineal) con $\Psi(e^{-i\lambda})=\theta(e^{-i\lambda})/\phi(e^{-i\lambda})$. $\blacksquare$
+**Demostración · [Corolario 6.5](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-cor-arma).** Por causalidad $X_t=\sum\psi_jZ_{t-j}$ con $\Psi(z)=\theta(z)/\phi(z)$, que es analítica en un disco de radio mayor que 1 (porque $\phi$ no tiene ceros en $|z|\le1$ y los ceros están separados del círculo). Por tanto $|\psi_j|\le C\rho^j$ con $\rho<1$ (cap. 5), $\sum|\psi_j|<\infty$ y se aplica [(6.5)](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#eq:st06-lineal) con $\Psi(e^{-i\lambda})=\theta(e^{-i\lambda})/\phi(e^{-i\lambda})$.
 
 ∎
 
@@ -2976,7 +2976,7 @@ $$
 
 **Proposición 6.6** (el pico del AR(2)). Sea $c_0=\phi_1(\phi_2-1)/(4\phi_2)$. Si $\phi_2<0$ y $|c_0|<1$, la densidad del AR(2) tiene un máximo local en $\lambda_0=\arccos c_0$ (si $\phi_2>0$ y $|c_0|<1$, ahí hay un mínimo local).
 
-**Demostración · [Proposición 6.6](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-prop-pico).** La densidad es máxima donde $D$ es mínima. De [(6.7)](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#eq:st06-D), $D'(\lambda)=2\phi_1(1-\phi_2)\sin\lambda+4\phi_2\sin2\lambda=2\sin\lambda\,[\phi_1(1-\phi_2)+4\phi_2\cos\lambda]$, que se anula en $\sin\lambda=0$ (los extremos del intervalo) o en $\cos\lambda=c_0$. En $\lambda_0$ el corchete se anula, así que $D''(\lambda_0)=2\sin\lambda_0\cdot(-4\phi_2\sin\lambda_0)=-8\phi_2\sin^2\lambda_0$, positiva si y solo si $\phi_2<0$: $D$ tiene un mínimo y $f$ un máximo. $\blacksquare$
+**Demostración · [Proposición 6.6](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-prop-pico).** La densidad es máxima donde $D$ es mínima. De [(6.7)](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#eq:st06-D), $D'(\lambda)=2\phi_1(1-\phi_2)\sin\lambda+4\phi_2\sin2\lambda=2\sin\lambda\,[\phi_1(1-\phi_2)+4\phi_2\cos\lambda]$, que se anula en $\sin\lambda=0$ (los extremos del intervalo) o en $\cos\lambda=c_0$. En $\lambda_0$ el corchete se anula, así que $D''(\lambda_0)=2\sin\lambda_0\cdot(-4\phi_2\sin\lambda_0)=-8\phi_2\sin^2\lambda_0$, positiva si y solo si $\phi_2<0$: $D$ tiene un mínimo y $f$ un máximo.
 
 ∎
 
@@ -3018,7 +3018,7 @@ $$
 \gamma_Y(h)=\int_{-\pi}^{\pi}e^{ih\lambda}\Bigl(\sum_j\psi_je^{-ij\lambda}\Bigr)\Bigl(\sum_k\psi_ke^{ik\lambda}\Bigr)f_X(\lambda)\,d\lambda=\int_{-\pi}^{\pi}e^{ih\lambda}\,|\Psi(e^{-i\lambda})|^2f_X(\lambda)\,d\lambda.
 $$
 
-El intercambio de la integral con la doble suma se justifica porque la suma de los valores absolutos está acotada por $(\sum|\psi_j|)^2\int f_X<\infty$. Por la unicidad de Herglotz, $|\Psi|^2f_X$ es la densidad de $Y$. $\blacksquare$
+El intercambio de la integral con la doble suma se justifica porque la suma de los valores absolutos está acotada por $(\sum|\psi_j|)^2\int f_X<\infty$. Por la unicidad de Herglotz, $|\Psi|^2f_X$ es la densidad de $Y$.
 
 ∎
 
@@ -3073,7 +3073,7 @@ $$
 
 y en las frecuencias de Fourier $\frac1n\sum_{j}I(\lambda_j)=\hat\gamma(0)$ (la suma recorre las $n$ frecuencias): **la varianza muestral se reparte entre las frecuencias.**
 
-**Demostración · [Proposición 6.8](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-prop-pares).** Se desarrolla el módulo al cuadrado y se agrupan los pares $(s,t)$ con $s-t=h$: $I(\lambda)=\frac1n\sum_{s,t}x_sx_te^{-i(s-t)\lambda}=\sum_{|h|<n}\bigl(\frac1n\sum_{t}x_{t+|h|}x_t\bigr)e^{-ih\lambda}=\sum_h\hat\gamma(h)e^{-ih\lambda}$. Es un polinomio trigonométrico, y sus coeficientes se recuperan con la ortogonalidad $\frac1{2\pi}\int e^{i(h-k)\lambda}d\lambda=\delta_{hk}$, lo que da la segunda igualdad. Para la tercera, $\frac1n\sum_{j}e^{-ih\lambda_j}$ vale 1 si $h=0$ y 0 si $0<|h|<n$ (suma geométrica de raíces $n$-ésimas de la unidad), de modo que $\frac1n\sum_jI(\lambda_j)=\sum_h\hat\gamma(h)\cdot\frac1n\sum_je^{-ih\lambda_j}=\hat\gamma(0)$. $\blacksquare$
+**Demostración · [Proposición 6.8](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-prop-pares).** Se desarrolla el módulo al cuadrado y se agrupan los pares $(s,t)$ con $s-t=h$: $I(\lambda)=\frac1n\sum_{s,t}x_sx_te^{-i(s-t)\lambda}=\sum_{|h|<n}\bigl(\frac1n\sum_{t}x_{t+|h|}x_t\bigr)e^{-ih\lambda}=\sum_h\hat\gamma(h)e^{-ih\lambda}$. Es un polinomio trigonométrico, y sus coeficientes se recuperan con la ortogonalidad $\frac1{2\pi}\int e^{i(h-k)\lambda}d\lambda=\delta_{hk}$, lo que da la segunda igualdad. Para la tercera, $\frac1n\sum_{j}e^{-ih\lambda_j}$ vale 1 si $h=0$ y 0 si $0<|h|<n$ (suma geométrica de raíces $n$-ésimas de la unidad), de modo que $\frac1n\sum_jI(\lambda_j)=\sum_h\hat\gamma(h)\cdot\frac1n\sum_je^{-ih\lambda_j}=\hat\gamma(0)$.
 
 ∎
 
@@ -3101,7 +3101,7 @@ Qué tan bien estima $I(\lambda)$ a $2\pi f(\lambda)$ se responde en dos partes,
 
 **Teorema 6.9** (el periodograma es asintóticamente insesgado). Sea $X_t$ estacionario con $\sum|\gamma(h)|<\infty$, y sean $\lambda_{j(n)}\ne0$ frecuencias de Fourier con $\lambda_{j(n)}\to\lambda$. Entonces $E\,I(\lambda_{j(n)})\to2\pi f(\lambda)$.
 
-**Demostración · [Teorema 6.9](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-teo-sesgo).** Como $\sum_te^{-it\lambda_j}=0$ para $j\ne0$, $I(\lambda_j)=\frac1n|\sum_t(X_t-\mu)e^{-it\lambda_j}|^2$ y, con la media $\mu$ ya restada, $E\,I(\lambda_j)=\frac1n\sum_{s,t}\gamma(s-t)e^{-i(s-t)\lambda_j}=\sum_{|h|<n}\bigl(1-\frac{|h|}n\bigr)\gamma(h)e^{-ih\lambda_j}$. Cada sumando converge a $\gamma(h)e^{-ih\lambda}$ y está dominado por $|\gamma(h)|$, que es sumable: por convergencia dominada el límite es $\sum_h\gamma(h)e^{-ih\lambda}=2\pi f(\lambda)$. $\blacksquare$
+**Demostración · [Teorema 6.9](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-teo-sesgo).** Como $\sum_te^{-it\lambda_j}=0$ para $j\ne0$, $I(\lambda_j)=\frac1n|\sum_t(X_t-\mu)e^{-it\lambda_j}|^2$ y, con la media $\mu$ ya restada, $E\,I(\lambda_j)=\frac1n\sum_{s,t}\gamma(s-t)e^{-i(s-t)\lambda_j}=\sum_{|h|<n}\bigl(1-\frac{|h|}n\bigr)\gamma(h)e^{-ih\lambda_j}$. Cada sumando converge a $\gamma(h)e^{-ih\lambda}$ y está dominado por $|\gamma(h)|$, que es sumable: por convergencia dominada el límite es $\sum_h\gamma(h)e^{-ih\lambda}=2\pi f(\lambda)$.
 
 ∎
 
@@ -3109,7 +3109,7 @@ El sesgo se va; la varianza no. El caso gaussiano de ruido blanco lo prueba comp
 
 **Proposición 6.10** (el periodograma del ruido blanco gaussiano). Si $Z_1,\dots,Z_n$ son independientes $N(0,\sigma^2)$, las ordenadas $I(\lambda_j)$ con $0<\lambda_j<\pi$ son **independientes** y cada una tiene la distribución de $\sigma^2\chi^2_2/2$, es decir, **exponencial** de media $\sigma^2=2\pi f$. En particular $\operatorname{Var}I(\lambda_j)=\sigma^4$ **no depende de $n$**.
 
-**Demostración · [Proposición 6.10](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-prop-expo).** Sean $A_j=\sqrt{2/n}\sum_tZ_t\cos t\lambda_j$ y $B_j=\sqrt{2/n}\sum_tZ_t\sin t\lambda_j$. Son combinaciones lineales de normales independientes: conjuntamente normales con media 0. Sus varianzas y covarianzas salen de la ortogonalidad de los cosenos y senos en las frecuencias de Fourier: para $0<j,k<n/2$, $\sum_{t=1}^n\cos t\lambda_j\cos t\lambda_k=\frac n2\delta_{jk}$, $\sum\sin t\lambda_j\sin t\lambda_k=\frac n2\delta_{jk}$ y $\sum\cos t\lambda_j\sin t\lambda_k=0$ (se reducen a $\sum_te^{it(\lambda_j\pm\lambda_k)}$, que vale 0 si $\lambda_j\pm\lambda_k\notin2\pi\mathbb Z$, por ser suma geométrica de raíces de la unidad). Luego $\operatorname{Var}A_j=\operatorname{Var}B_j=\sigma^2$ y todas las covarianzas son 0; normales no correlacionadas son independientes. Finalmente $I(\lambda_j)=\frac1n\bigl[(\sum Z_t\cos t\lambda_j)^2+(\sum Z_t\sin t\lambda_j)^2\bigr]=\frac12(A_j^2+B_j^2)$, y $(A_j^2+B_j^2)/\sigma^2\sim\chi^2_2$. Su media es $\sigma^2$ y su varianza $\sigma^4$, porque $\operatorname{Var}\chi^2_2=4$. $\blacksquare$
+**Demostración · [Proposición 6.10](https://aaramirez.github.io/mate-series-de-tiempo/06-representacion-espectral.html#st06-prop-expo).** Sean $A_j=\sqrt{2/n}\sum_tZ_t\cos t\lambda_j$ y $B_j=\sqrt{2/n}\sum_tZ_t\sin t\lambda_j$. Son combinaciones lineales de normales independientes: conjuntamente normales con media 0. Sus varianzas y covarianzas salen de la ortogonalidad de los cosenos y senos en las frecuencias de Fourier: para $0<j,k<n/2$, $\sum_{t=1}^n\cos t\lambda_j\cos t\lambda_k=\frac n2\delta_{jk}$, $\sum\sin t\lambda_j\sin t\lambda_k=\frac n2\delta_{jk}$ y $\sum\cos t\lambda_j\sin t\lambda_k=0$ (se reducen a $\sum_te^{it(\lambda_j\pm\lambda_k)}$, que vale 0 si $\lambda_j\pm\lambda_k\notin2\pi\mathbb Z$, por ser suma geométrica de raíces de la unidad). Luego $\operatorname{Var}A_j=\operatorname{Var}B_j=\sigma^2$ y todas las covarianzas son 0; normales no correlacionadas son independientes. Finalmente $I(\lambda_j)=\frac1n\bigl[(\sum Z_t\cos t\lambda_j)^2+(\sum Z_t\sin t\lambda_j)^2\bigr]=\frac12(A_j^2+B_j^2)$, y $(A_j^2+B_j^2)/\sigma^2\sim\chi^2_2$. Su media es $\sigma^2$ y su varianza $\sigma^4$, porque $\operatorname{Var}\chi^2_2=4$.
 
 ∎
 
@@ -3357,7 +3357,7 @@ El saldo más sencillo acumula movimientos que no tienen ninguna memoria. El pas
 
 **Proposición 7.2** (el paseo al azar no es estacionario). Para $s\le t$, $\operatorname{Cov}(X_s,X_t)=s\sigma^2$. En particular $\operatorname{Var}X_t=t\sigma^2$ y $\operatorname{Corr}(X_s,X_t)=\sqrt{s/t}$. Como la varianza depende de $t$, el proceso no es estacionario.
 
-**Demostración · [Proposición 7.2](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-paseo-no-est).** Por bilinealidad, $\operatorname{Cov}(X_s,X_t)=\sum_{u=1}^s\sum_{v=1}^t\operatorname{Cov}(Z_u,Z_v)$. Como el ruido blanco no tiene correlación, solo sobreviven los términos con $u=v$, que son $\sigma^2$ cada uno, y hay $\min(s,t)=s$ de ellos. Con $s=t$ sale $\operatorname{Var}X_t=t\sigma^2$, y la correlación es $s\sigma^2/\sqrt{s\sigma^2\cdot t\sigma^2}=\sqrt{s/t}$. $\blacksquare$
+**Demostración · [Proposición 7.2](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-paseo-no-est).** Por bilinealidad, $\operatorname{Cov}(X_s,X_t)=\sum_{u=1}^s\sum_{v=1}^t\operatorname{Cov}(Z_u,Z_v)$. Como el ruido blanco no tiene correlación, solo sobreviven los términos con $u=v$, que son $\sigma^2$ cada uno, y hay $\min(s,t)=s$ de ellos. Con $s=t$ sale $\operatorname{Var}X_t=t\sigma^2$, y la correlación es $s\sigma^2/\sqrt{s\sigma^2\cdot t\sigma^2}=\sqrt{s/t}$.
 
 ∎
 
@@ -3435,7 +3435,7 @@ Los $\psi_k$ de un ARIMA son las **sumas parciales** de los de su ARMA: un solo 
 
 **Proposición 7.5** (los pesos ψ de un ARIMA no son sumables). Si $d\ge1$ y $\theta(1)\ne0$, entonces $\sum_j|\psi_j|=\infty$. Para $d=1$ además $\psi_j\to\theta(1)/\phi(1)\ne0$, así que tampoco $\sum\psi_j^2$ converge.
 
-**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-psi-no-sum).** Por la definición de $\psi$ vale, como identidad de series de potencias, $\phi(z)(1-z)^d\,\psi(z)=\theta(z)$. Supón que $\sum|\psi_j|<\infty$. Entonces la serie $\psi(z)$ converge absolutamente en $|z|\le1$ y es continua allí (criterio de Weierstrass), y la identidad vale para $|z|<1$. Haciendo $z\to1^-$ el lado izquierdo tiende a $\phi(1)\cdot0\cdot\psi(1)=0$ y el derecho a $\theta(1)\ne0$: contradicción. Para $d=1$, por [(7.2)](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#eq:st07-psi), $\psi_k$ son las sumas parciales de los $\chi_j$, que son absolutamente sumables (el ARMA es causal), y tienden a $\sum\chi_j=\chi(1)=\theta(1)/\phi(1)$, distinto de cero. $\blacksquare$
+**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-psi-no-sum).** Por la definición de $\psi$ vale, como identidad de series de potencias, $\phi(z)(1-z)^d\,\psi(z)=\theta(z)$. Supón que $\sum|\psi_j|<\infty$. Entonces la serie $\psi(z)$ converge absolutamente en $|z|\le1$ y es continua allí (criterio de Weierstrass), y la identidad vale para $|z|<1$. Haciendo $z\to1^-$ el lado izquierdo tiende a $\phi(1)\cdot0\cdot\psi(1)=0$ y el derecho a $\theta(1)\ne0$: contradicción. Para $d=1$, por [(7.2)](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#eq:st07-psi), $\psi_k$ son las sumas parciales de los $\chi_j$, que son absolutamente sumables (el ARMA es causal), y tienden a $\sum\chi_j=\chi(1)=\theta(1)/\phi(1)$, distinto de cero.
 
 ∎
 
@@ -3445,7 +3445,7 @@ La forma invertida sí tiene buen comportamiento si $\theta$ es invertible, y ti
 
 **Proposición 7.6** (en un ARIMA invertible los pesos π suman cero). Si $d\ge1$ y $\theta(z)\ne0$ en $|z|\le1$, los $\pi_j$ decaen geométricamente y $\sum_j\pi_j=\pi(1)=0$. Por tanto $X_t=-\sum_{j\ge1}\pi_jX_{t-j}+Z_t$ con pesos $-\pi_j$ que **suman 1**: el pronóstico a un paso es una combinación del pasado de pesos unitarios.
 
-**Demostración · [Proposición 7.6](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-pi-suman).** Como $\theta$ no tiene ceros en el disco cerrado, $1/\theta(z)$ es analítica allí y sus coeficientes decaen geométricamente; lo mismo $\pi(z)=\phi(z)(1-z)^d/\theta(z)$, que converge absolutamente en $|z|\le1$ y es continua. En $|z|<1$, $\pi(z)\theta(z)=\phi(z)(1-z)^d$; con $z\to1^-$, $\pi(1)\theta(1)=0$ y $\theta(1)\ne0$, luego $\pi(1)=0$. Como $\pi_0=1$, $\sum_{j\ge1}(-\pi_j)=1$. $\blacksquare$
+**Demostración · [Proposición 7.6](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-pi-suman).** Como $\theta$ no tiene ceros en el disco cerrado, $1/\theta(z)$ es analítica allí y sus coeficientes decaen geométricamente; lo mismo $\pi(z)=\phi(z)(1-z)^d/\theta(z)$, que converge absolutamente en $|z|\le1$ y es continua. En $|z|<1$, $\pi(z)\theta(z)=\phi(z)(1-z)^d$; con $z\to1^-$, $\pi(1)\theta(1)=0$ y $\theta(1)\ne0$, luego $\pi(1)=0$. Como $\pi_0=1$, $\sum_{j\ge1}(-\pi_j)=1$.
 
 ∎
 
@@ -3487,7 +3487,7 @@ $$
 P_nX_{n+1}=X_n-\theta\bigl(X_n-P_{n-1}X_n\bigr)=(1-\theta)X_n+\theta\,P_{n-1}X_n,
 $$
 
-que es [(7.3)](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#eq:st07-ses) con $\alpha=1-\theta$. Para $h\ge2$, $X_{n+h}=X_{n+1}+\sum_{k=2}^h(Z_{n+k}-\theta Z_{n+k-1})$ y todos los $Z$ del segundo término son posteriores a $n$, luego ortogonales a $H_n$: $P_nX_{n+h}=P_nX_{n+1}$. El error es $X_{n+h}-P_nX_{n+1}=(1-\theta)\sum_{k=1}^{h-1}Z_{n+k}+Z_{n+h}$, con varianza $\sigma^2[(h-1)\alpha^2+1]$. $\blacksquare$
+que es [(7.3)](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#eq:st07-ses) con $\alpha=1-\theta$. Para $h\ge2$, $X_{n+h}=X_{n+1}+\sum_{k=2}^h(Z_{n+k}-\theta Z_{n+k-1})$ y todos los $Z$ del segundo término son posteriores a $n$, luego ortogonales a $H_n$: $P_nX_{n+h}=P_nX_{n+1}$. El error es $X_{n+h}-P_nX_{n+1}=(1-\theta)\sum_{k=1}^{h-1}Z_{n+k}+Z_{n+h}$, con varianza $\sigma^2[(h-1)\alpha^2+1]$.
 
 ∎
 
@@ -3517,7 +3517,7 @@ En el primer caso la tendencia es una recta fija y la serie oscila alrededor. En
 
 **Proposición 7.11** (un choque se olvida o se arrastra). Se suma $\kappa$ a la innovación $Z_{t_0}$ de un proceso cuya forma de *shocks* es $X_t=\text{tendencia}+\sum_j\psi_jZ_{t-j}$. El efecto sobre $X_{t_0+h}$ es $\kappa\psi_h$. En una serie estacionaria en tendencia, $\psi_h\to0$ (geométricamente) y el choque se olvida. En una estacionaria en diferencias con $d=1$, $\psi_h\to\theta(1)/\phi(1)\ne0$: el choque deja un cambio permanente de nivel. Con el paseo al azar es exactamente $\kappa$ para todo $h\ge0$.
 
-**Demostración · [Proposición 7.11](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-choque).** Todo es lineal en las innovaciones: sumar $\kappa$ a $Z_{t_0}$ suma $\kappa\psi_{t-t_0}$ a $X_t$ y deja los demás términos iguales. En una serie estacionaria en tendencia, $\psi_h$ son los pesos del ARMA causal $U_t$, que decaen geométricamente. En una estacionaria en diferencias, los $\psi_h$ son las sumas parciales de los del ARMA de las diferencias, y la proposición [Proposición 7.5](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-psi-no-sum) da su límite. $\blacksquare$
+**Demostración · [Proposición 7.11](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-choque).** Todo es lineal en las innovaciones: sumar $\kappa$ a $Z_{t_0}$ suma $\kappa\psi_{t-t_0}$ a $X_t$ y deja los demás términos iguales. En una serie estacionaria en tendencia, $\psi_h$ son los pesos del ARMA causal $U_t$, que decaen geométricamente. En una estacionaria en diferencias, los $\psi_h$ son las sumas parciales de los del ARMA de las diferencias, y la proposición [Proposición 7.5](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-psi-no-sum) da su límite.
 
 ∎
 
@@ -3529,7 +3529,7 @@ Hay otra manera de ver el contraste: ¿qué pasa si se diferencia una serie con 
 
 **Proposición 7.12** (diferenciar una tendencia lineal da un MA(1) con θ = 1). Si $X_t=a+bt+Z_t$ con $Z_t\sim\mathrm{RB}(0,\sigma^2)$, entonces $\nabla X_t=b+Z_t-Z_{t-1}$: un MA(1) con media $b$ y $\theta=1$ en la convención $1-\theta B$. Su autocorrelación es $\rho(1)=-1/2$ y $\rho(h)=0$ para $h\ge2$. El proceso no es invertible: ni siquiera $Z_t$ se puede expresar como límite de combinaciones del pasado de $\nabla X$.
 
-**Demostración · [Proposición 7.12](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-ma1-theta1).** $\nabla X_t=a+bt+Z_t-a-b(t-1)-Z_{t-1}=b+Z_t-Z_{t-1}$. Su autocovarianza: $\gamma(0)=2\sigma^2$, $\gamma(1)=\operatorname{Cov}(Z_t-Z_{t-1},Z_{t-1}-Z_{t-2})=-\sigma^2$ y $\gamma(h)=0$ para $h\ge2$, de donde $\rho(1)=-1/2$. Para la invertibilidad, el polinomio MA es $1-z$, con la raíz $z=1$ **sobre** el círculo unitario. Concretamente, sea $W_t=\nabla X_t-b=Z_t-Z_{t-1}$: la suma telescópica $\sum_{j=0}^mW_{t-j}=Z_t-Z_{t-m-1}$ no converge a $Z_t$ en media cuadrática, porque el error $Z_{t-m-1}$ tiene varianza $\sigma^2$ para todo $m$. $\blacksquare$
+**Demostración · [Proposición 7.12](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-ma1-theta1).** $\nabla X_t=a+bt+Z_t-a-b(t-1)-Z_{t-1}=b+Z_t-Z_{t-1}$. Su autocovarianza: $\gamma(0)=2\sigma^2$, $\gamma(1)=\operatorname{Cov}(Z_t-Z_{t-1},Z_{t-1}-Z_{t-2})=-\sigma^2$ y $\gamma(h)=0$ para $h\ge2$, de donde $\rho(1)=-1/2$. Para la invertibilidad, el polinomio MA es $1-z$, con la raíz $z=1$ **sobre** el círculo unitario. Concretamente, sea $W_t=\nabla X_t-b=Z_t-Z_{t-1}$: la suma telescópica $\sum_{j=0}^mW_{t-j}=Z_t-Z_{t-m-1}$ no converge a $Z_t$ en media cuadrática, porque el error $Z_{t-m-1}$ tiene varianza $\sigma^2$ para todo $m$.
 
 ∎
 
@@ -3551,7 +3551,7 @@ Diferenciar de menos deja una raíz unitaria sin quitar (la autocorrelación dec
 
 **Proposición 7.13** (una diferencia de más agrega una raíz unitaria al MA). Si $\{X_t\}$ es un ARMA(p, q) estacionario, $\phi(B)X_t=\theta(B)Z_t$, entonces $\nabla X_t$ es un ARMA(p, q+1) con polinomio de promedios móviles $(1-z)\theta(z)$. Tiene una raíz sobre el círculo unitario, y no es invertible.
 
-**Demostración · [Proposición 7.13](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-sobredif).** Aplicando $(1-B)$ a ambos lados, $\phi(B)\,\nabla X_t=(1-B)\theta(B)Z_t$, y $(1-z)\theta(z)$ es un polinomio de grado $q+1$ que se anula en $z=1$. $\blacksquare$
+**Demostración · [Proposición 7.13](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-sobredif).** Aplicando $(1-B)$ a ambos lados, $\phi(B)\,\nabla X_t=(1-B)\theta(B)Z_t$, y $(1-z)\theta(z)$ es un polinomio de grado $q+1$ que se anula en $z=1$.
 
 ∎
 
@@ -3559,7 +3559,7 @@ Si el proceso original ya era estacionario, la autocorrelación no se corrige: e
 
 **Proposición 7.14** (diferenciar ruido blanco k veces). Si $Z_t\sim\mathrm{RB}(0,\sigma^2)$, $\operatorname{Var}(\nabla^kZ_t)=\binom{2k}{k}\sigma^2$ y $\rho(1)=-k/(k+1)$. La varianza vale $\sigma^2$, $2\sigma^2$, $6\sigma^2$, $20\sigma^2$ y $70\sigma^2$ para $k=0,\dots,4$.
 
-**Demostración · [Proposición 7.14](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-var-dif).** $\nabla^kZ_t=\sum_{j=0}^k(-1)^j\binom kjZ_{t-j}$. Su autocovarianza es $\gamma(h)=\sigma^2\sum_j(-1)^j\binom kj(-1)^{j+h}\binom k{j+h}=(-1)^h\sigma^2\sum_j\binom kj\binom k{k-j-h}=(-1)^h\sigma^2\binom{2k}{k-h}$, por la identidad de Vandermonde. Con $h=0$, $\binom{2k}k\sigma^2$; y $\rho(1)=-\binom{2k}{k-1}/\binom{2k}k=-k/(k+1)$. $\blacksquare$
+**Demostración · [Proposición 7.14](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html#st07-var-dif).** $\nabla^kZ_t=\sum_{j=0}^k(-1)^j\binom kjZ_{t-j}$. Su autocovarianza es $\gamma(h)=\sigma^2\sum_j(-1)^j\binom kj(-1)^{j+h}\binom k{j+h}=(-1)^h\sigma^2\sum_j\binom kj\binom k{k-j-h}=(-1)^h\sigma^2\binom{2k}{k-h}$, por la identidad de Vandermonde. Con $h=0$, $\binom{2k}k\sigma^2$; y $\rho(1)=-\binom{2k}{k-1}/\binom{2k}k=-k/(k+1)$.
 
 ∎
 
@@ -3855,7 +3855,7 @@ $$
 
 es decir, $\rho_W(s)=-\tfrac12$. Es una media móvil estacional $(1-\Theta B^s)Z_t$ con $\Theta=1$ (aquí $\Theta>0$ con el signo menos de Box y Jenkins; ver la sección 4), y **no es invertible**: $Z_t$ no se puede escribir como una serie convergente de los $W_{t-j}$.
 
-**Demostración · [Proposición 8.2](https://aaramirez.github.io/mate-series-de-tiempo/08-modelos-estacionales.html#st08-prop-det).** Como $s_t-s_{t-s}=0$, $\nabla_sX_t=Z_t-Z_{t-s}$. La media es 0 y $\gamma_W(h)=\operatorname{Cov}(Z_t-Z_{t-s},Z_{t+h}-Z_{t+h-s})$. En $h=0$ solo sobreviven los dos cuadrados: $2\sigma^2$. En $h=\pm s$ solo se cruza $Z_{t-s}$ con $Z_{t}$ (o al revés), con signo menos: $-\sigma^2$. En cualquier otro $h$ no hay índices en común y la covarianza es 0. Entonces $\rho_W(s)=-\sigma^2/(2\sigma^2)=-\tfrac12$. Si fuera invertible, el inverso formal sería $Z_t=\sum_{j\ge0}W_{t-js}$, pero las sumas parciales valen $\sum_{j=0}^{k-1}W_{t-js}=Z_t-Z_{t-ks}$ (se anulan por pares) y $Z_{t-ks}$ no tiende a 0 en media cuadrática (su varianza es siempre $\sigma^2$): la serie no converge. $\blacksquare$
+**Demostración · [Proposición 8.2](https://aaramirez.github.io/mate-series-de-tiempo/08-modelos-estacionales.html#st08-prop-det).** Como $s_t-s_{t-s}=0$, $\nabla_sX_t=Z_t-Z_{t-s}$. La media es 0 y $\gamma_W(h)=\operatorname{Cov}(Z_t-Z_{t-s},Z_{t+h}-Z_{t+h-s})$. En $h=0$ solo sobreviven los dos cuadrados: $2\sigma^2$. En $h=\pm s$ solo se cruza $Z_{t-s}$ con $Z_{t}$ (o al revés), con signo menos: $-\sigma^2$. En cualquier otro $h$ no hay índices en común y la covarianza es 0. Entonces $\rho_W(s)=-\sigma^2/(2\sigma^2)=-\tfrac12$. Si fuera invertible, el inverso formal sería $Z_t=\sum_{j\ge0}W_{t-js}$, pero las sumas parciales valen $\sum_{j=0}^{k-1}W_{t-js}=Z_t-Z_{t-ks}$ (se anulan por pares) y $Z_{t-ks}$ no tiende a 0 en media cuadrática (su varianza es siempre $\sigma^2$): la serie no converge.
 
 ∎
 
@@ -3869,7 +3869,7 @@ $$
 
 Tiene las mismas autocovarianzas que una media móvil estacional $(1-\Theta B^s)e_t$ (con el signo de la sección 4) con $e_t\sim\mathrm{RB}(0,\sigma_e^2)$ y $0<\Theta\le1$ fijado por $r=(1-\Theta)^2/\Theta$. Con $r=0$ (sin deriva) es la proposición anterior, $\Theta=1$; cuando $r$ crece, $\Theta$ baja hacia 0.
 
-**Demostración · [Proposición 8.3](https://aaramirez.github.io/mate-series-de-tiempo/08-modelos-estacionales.html#st08-prop-sto).** Como $\omega_t$ es independiente de $Z$, la varianza suma las tres: $\sigma_\omega^2+\sigma^2+\sigma^2$. El único par de términos que se repite entre $W_t$ y $W_{t+s}$ es $-Z_{t-s+s}=-Z_t$ de $W_{t+s}$ con $+Z_t$ de $W_t$: covarianza $-\sigma^2$; las $\omega$ no se repiten. Un $(1-\Theta B^s)e_t$ tiene $\gamma(0)=\sigma_e^2(1+\Theta^2)$ y $\gamma(s)=-\Theta\sigma_e^2$. Igualando, $\Theta\sigma_e^2=\sigma^2$ y $(1+\Theta^2)\sigma_e^2=\sigma_\omega^2+2\sigma^2$; el cociente da $(1+\Theta^2)/\Theta=r+2$, o sea $r=(1-\Theta)^2/\Theta$. Para cada $r\ge0$ hay una sola solución en $(0,1]$ (la otra es $1/\Theta$); que el proceso $W$ tiene esa representación con ruido blanco $e_t$ se justifica con la generadora de autocovarianzas del [cap. 5](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html), como en el par de MA(1) con $\theta$ y $1/\theta$. $\blacksquare$
+**Demostración · [Proposición 8.3](https://aaramirez.github.io/mate-series-de-tiempo/08-modelos-estacionales.html#st08-prop-sto).** Como $\omega_t$ es independiente de $Z$, la varianza suma las tres: $\sigma_\omega^2+\sigma^2+\sigma^2$. El único par de términos que se repite entre $W_t$ y $W_{t+s}$ es $-Z_{t-s+s}=-Z_t$ de $W_{t+s}$ con $+Z_t$ de $W_t$: covarianza $-\sigma^2$; las $\omega$ no se repiten. Un $(1-\Theta B^s)e_t$ tiene $\gamma(0)=\sigma_e^2(1+\Theta^2)$ y $\gamma(s)=-\Theta\sigma_e^2$. Igualando, $\Theta\sigma_e^2=\sigma^2$ y $(1+\Theta^2)\sigma_e^2=\sigma_\omega^2+2\sigma^2$; el cociente da $(1+\Theta^2)/\Theta=r+2$, o sea $r=(1-\Theta)^2/\Theta$. Para cada $r\ge0$ hay una sola solución en $(0,1]$ (la otra es $1/\Theta$); que el proceso $W$ tiene esa representación con ruido blanco $e_t$ se justifica con la generadora de autocovarianzas del [cap. 5](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html), como en el par de MA(1) con $\theta$ y $1/\theta$.
 
 ∎
 
@@ -3907,7 +3907,7 @@ $$
 
 Su autocorrelación parcial es $\phi_{ss}=\Phi$ y $\phi_{hh}=0$ para todo $h\ne s$ (con $h\ge1$).
 
-**Demostración · [Proposición 8.4](https://aaramirez.github.io/mate-series-de-tiempo/08-modelos-estacionales.html#st08-prop-sar).** La serie $\sum_j\Phi^jZ_{t-js}$ converge en media cuadrática porque $\sum_j\Phi^{2j}<\infty$ (cap. 3) y satisface la ecuación: $\Phi X_{t-s}+Z_t=\sum_{j\ge1}\Phi^{j}Z_{t-js}+Z_t=X_t$. Es el proceso lineal de pesos $\psi_{js}=\Phi^j$ y $\psi_i=0$ si $s\nmid i$. Por la fórmula $\gamma(h)=\sigma^2\sum_i\psi_i\psi_{i+h}$ (cap. 4), si $h$ no es múltiplo de $s$ no hay dos pesos no nulos a distancia $h$ y $\gamma(h)=0$; si $h=ks$, $\gamma(ks)=\sigma^2\sum_j\Phi^j\Phi^{j+k}=\sigma^2\Phi^k/(1-\Phi^2)$, y al dividir por $\gamma(0)=\sigma^2/(1-\Phi^2)$ queda $\Phi^k$. Para la parcial, si $h<s$ todas las autocorrelaciones $\rho(1),\dots,\rho(h)$ valen 0, luego $\Gamma_h=I$ y el vector del lado derecho de las ecuaciones de predicción es $0$: $\phi_{hh}=0$. En $h=s$ el vector es $(0,\dots,0,\Phi)$ con $\Gamma_s=I$, así que $\phi_{ss}=\Phi$. Para $h>s$, el proceso es un AR($s$) (con $\phi_s=\Phi$ y los demás coeficientes nulos) y la parcial de un AR($p$) se anula después de $p$ (cap. 3). $\blacksquare$
+**Demostración · [Proposición 8.4](https://aaramirez.github.io/mate-series-de-tiempo/08-modelos-estacionales.html#st08-prop-sar).** La serie $\sum_j\Phi^jZ_{t-js}$ converge en media cuadrática porque $\sum_j\Phi^{2j}<\infty$ (cap. 3) y satisface la ecuación: $\Phi X_{t-s}+Z_t=\sum_{j\ge1}\Phi^{j}Z_{t-js}+Z_t=X_t$. Es el proceso lineal de pesos $\psi_{js}=\Phi^j$ y $\psi_i=0$ si $s\nmid i$. Por la fórmula $\gamma(h)=\sigma^2\sum_i\psi_i\psi_{i+h}$ (cap. 4), si $h$ no es múltiplo de $s$ no hay dos pesos no nulos a distancia $h$ y $\gamma(h)=0$; si $h=ks$, $\gamma(ks)=\sigma^2\sum_j\Phi^j\Phi^{j+k}=\sigma^2\Phi^k/(1-\Phi^2)$, y al dividir por $\gamma(0)=\sigma^2/(1-\Phi^2)$ queda $\Phi^k$. Para la parcial, si $h<s$ todas las autocorrelaciones $\rho(1),\dots,\rho(h)$ valen 0, luego $\Gamma_h=I$ y el vector del lado derecho de las ecuaciones de predicción es $0$: $\phi_{hh}=0$. En $h=s$ el vector es $(0,\dots,0,\Phi)$ con $\Gamma_s=I$, así que $\phi_{ss}=\Phi$. Para $h>s$, el proceso es un AR($s$) (con $\phi_s=\Phi$ y los demás coeficientes nulos) y la parcial de un AR($p$) se anula después de $p$ (cap. 3).
 
 ∎
 
@@ -3939,7 +3939,7 @@ una diferencia regular por una suma de $s$ términos consecutivos: la suma de un
 
 **Proposición 8.5** (qué anulan las diferencias). Si $x_t=a+bt+s_t$ con $s_{t+s}=s_t$, entonces $\nabla_sx_t=bs$ (constante) y $\nabla\nabla_sx_t=0$. Más en general, $\nabla_s$ anula todo patrón de periodo $s$ y $\nabla\nabla_s$ anula, además, toda tendencia lineal.
 
-**Demostración · [Proposición 8.5](https://aaramirez.github.io/mate-series-de-tiempo/08-modelos-estacionales.html#st08-prop-dif).** $\nabla_sx_t=b\,t+s_t-b(t-s)-s_{t-s}=bs+(s_t-s_{t-s})=bs$, porque $s_t=s_{t-s}$. Una constante tiene diferencia regular 0: $\nabla(bs)=0$. $\blacksquare$
+**Demostración · [Proposición 8.5](https://aaramirez.github.io/mate-series-de-tiempo/08-modelos-estacionales.html#st08-prop-dif).** $\nabla_sx_t=b\,t+s_t-b(t-s)-s_{t-s}=bs+(s_t-s_{t-s})=bs$, porque $s_t=s_{t-s}$. Una constante tiene diferencia regular 0: $\nabla(bs)=0$.
 
 ∎
 
@@ -3951,7 +3951,7 @@ una diferencia regular por una suma de $s$ términos consecutivos: la suma de un
 
 **Proposición 8.6** (las raíces de la diferencia estacional). Las raíces de $1-z^s$ son $z_k=e^{2\pi ik/s}$, $k=0,1,\dots,s-1$: son $s$, distintas y de módulo 1. La raíz $z_0=1$ es la de la diferencia regular; las otras $s-1$ son **raíces unitarias estacionales**, y la de índice $k$ corresponde a un ciclo de $k$ repeticiones por año, de periodo $s/k$ periodos.
 
-**Demostración · [Proposición 8.6](https://aaramirez.github.io/mate-series-de-tiempo/08-modelos-estacionales.html#st08-prop-raices).** $z^s=1$ implica $|z|=1$, así que $z=e^{i\alpha}$ con $z^s=e^{is\alpha}=1$, es decir $s\alpha=2\pi k$ con $k$ entero: $\alpha=2\pi k/s$, y hay $s$ valores distintos de $\alpha$ en $[0,2\pi)$. Son todas, porque el polinomio tiene grado $s$. La onda $\cos(2\pi kt/s)$ completa $k$ ciclos cada $s$ periodos, o sea su periodo es $s/k$. $\blacksquare$
+**Demostración · [Proposición 8.6](https://aaramirez.github.io/mate-series-de-tiempo/08-modelos-estacionales.html#st08-prop-raices).** $z^s=1$ implica $|z|=1$, así que $z=e^{i\alpha}$ con $z^s=e^{is\alpha}=1$, es decir $s\alpha=2\pi k$ con $k$ entero: $\alpha=2\pi k/s$, y hay $s$ valores distintos de $\alpha$ en $[0,2\pi)$. Son todas, porque el polinomio tiene grado $s$. La onda $\cos(2\pi kt/s)$ completa $k$ ciclos cada $s$ periodos, o sea su periodo es $s/k$.
 
 ∎
 
@@ -3983,7 +3983,7 @@ Los dos factores de cada lado se multiplican **como polinomios**: $\phi(B)\Phi(B
 
 **Proposición 8.8** (causalidad e invertibilidad del ARMA estacional). El **SARMA** (*seasonal ARMA*) estacionario $\phi(B)\Phi(B^s)W_t=\theta(B)\Theta(B^s)Z_t$ es, si $\tilde\phi=\phi(z)\Phi(z^s)$ y $\tilde\theta=\theta(z)\Theta(z^s)$ no tienen raíces comunes, **causal** (*causal*) si y solo si $\phi(z)\ne0$ y $\Phi(z)\ne0$ para $|z|\le1$, y es **invertible** (*invertible*) si y solo si $\theta(z)\ne0$ y $\Theta(z)\ne0$ para $|z|\le1$.
 
-**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-series-de-tiempo/08-modelos-estacionales.html#st08-prop-causal).** El polinomio autorregresivo del proceso es $\tilde\phi(z)=\phi(z)\Phi(z^s)$ y el de media móvil, $\tilde\theta(z)=\theta(z)\Theta(z^s)$. Por el criterio del cap. 5, el proceso es causal si y solo si $\tilde\phi(z)\ne0$ en $|z|\le1$ (si no hay raíces en común con $\tilde\theta$, que se supone). Un producto se anula si y solo si se anula algún factor, así que basta ver cuándo se anula $\Phi(z^s)$: $\Phi(z^s)=0$ si y solo si $w=z^s$ es raíz de $\Phi$, y entonces $|z|=|w|^{1/s}$. Como $s\ge1$, $|z|\le1$ si y solo si $|w|\le1$. Luego $\tilde\phi$ no tiene raíces en el disco cerrado si y solo si $\phi$ y $\Phi$ no las tienen. La invertibilidad es lo mismo con $\theta$ y $\Theta$. $\blacksquare$
+**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-series-de-tiempo/08-modelos-estacionales.html#st08-prop-causal).** El polinomio autorregresivo del proceso es $\tilde\phi(z)=\phi(z)\Phi(z^s)$ y el de media móvil, $\tilde\theta(z)=\theta(z)\Theta(z^s)$. Por el criterio del cap. 5, el proceso es causal si y solo si $\tilde\phi(z)\ne0$ en $|z|\le1$ (si no hay raíces en común con $\tilde\theta$, que se supone). Un producto se anula si y solo si se anula algún factor, así que basta ver cuándo se anula $\Phi(z^s)$: $\Phi(z^s)=0$ si y solo si $w=z^s$ es raíz de $\Phi$, y entonces $|z|=|w|^{1/s}$. Como $s\ge1$, $|z|\le1$ si y solo si $|w|\le1$. Luego $\tilde\phi$ no tiene raíces en el disco cerrado si y solo si $\phi$ y $\Phi$ no las tienen. La invertibilidad es lo mismo con $\theta$ y $\Theta$.
 
 ∎
 
@@ -4035,7 +4035,7 @@ $$
 
 **Demostración · [Teorema 8.9](https://aaramirez.github.io/mate-series-de-tiempo/08-modelos-estacionales.html#st08-teo-aire).** Los pesos del proceso lineal son $\psi_0=1$, $\psi_1=-\theta$, $\psi_{12}=-\Theta$, $\psi_{13}=\theta\Theta$ y cero en las demás posiciones. Por la fórmula $\gamma(h)=\sigma^2\sum_j\psi_j\psi_{j+h}$ (cap. 4), solo cuentan los pares de posiciones no nulas a distancia $h$. Las distancias posibles entre las posiciones $\{0,1,12,13\}$ son: $1$ (pares $(0,1)$ y $(12,13)$), $11$ (par $(1,12)$), $12$ (pares $(0,12)$ y $(1,13)$), $13$ (par $(0,13)$) y $0$ (cada posición con ella misma). Entonces: - $h=0$: $\psi_0^2+\psi_1^2+\psi_{12}^2+\psi_{13}^2=1+\theta^2+\Theta^2+\theta^2\Theta^2=(1+\theta^2)(1+\Theta^2)$. - $h=1$: $\psi_0\psi_1+\psi_{12}\psi_{13}=-\theta-\theta\Theta^2=-\theta(1+\Theta^2)$. - $h=11$: $\psi_1\psi_{12}=\theta\Theta$. - $h=12$: $\psi_0\psi_{12}+\psi_1\psi_{13}=-\Theta-\theta^2\Theta=-\Theta(1+\theta^2)$. - $h=13$: $\psi_0\psi_{13}=\theta\Theta$.
 
-Al dividir por $\gamma(0)$ se obtienen $\rho(1)=-\theta/(1+\theta^2)$ y $\rho(12)=-\Theta/(1+\Theta^2)$, y $\rho(11)=\rho(13)=\theta\Theta/[(1+\theta^2)(1+\Theta^2)]$, que es el producto de los dos: $\rho(1)\rho(12)=\frac{-\theta}{1+\theta^2}\cdot\frac{-\Theta}{1+\Theta^2}$. $\blacksquare$
+Al dividir por $\gamma(0)$ se obtienen $\rho(1)=-\theta/(1+\theta^2)$ y $\rho(12)=-\Theta/(1+\Theta^2)$, y $\rho(11)=\rho(13)=\theta\Theta/[(1+\theta^2)(1+\Theta^2)]$, que es el producto de los dos: $\rho(1)\rho(12)=\frac{-\theta}{1+\theta^2}\cdot\frac{-\Theta}{1+\Theta^2}$.
 
 ∎
 
@@ -4320,7 +4320,7 @@ La definición con $\lambda=0$ aparte parece arbitraria, pero no lo es: es el l�
 
 **Proposición 9.2** (el logaritmo es el límite de Box-Cox). Para todo $y>0$, $\displaystyle\lim_{\lambda\to0}\frac{y^{\lambda}-1}{\lambda}=\log y$.
 
-**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-limite).** Sea $a=\log y$ y $f(\lambda)=y^{\lambda}=e^{\lambda a}$. Entonces $(y^{\lambda}-1)/\lambda=(f(\lambda)-f(0))/(\lambda-0)$ es el cociente incremental de $f$ en $0$, que tiende a $f'(0)$. Como $f'(\lambda)=a\,e^{\lambda a}$, $f'(0)=a=\log y$. $\blacksquare$
+**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-limite).** Sea $a=\log y$ y $f(\lambda)=y^{\lambda}=e^{\lambda a}$. Entonces $(y^{\lambda}-1)/\lambda=(f(\lambda)-f(0))/(\lambda-0)$ es el cociente incremental de $f$ en $0$, que tiende a $f'(0)$. Como $f'(\lambda)=a\,e^{\lambda a}$, $f'(0)=a=\log y$.
 
 ∎
 
@@ -4328,7 +4328,7 @@ Así la familia es continua en $\lambda$, como en el laboratorio de abajo. ¿Qu�
 
 **Proposición 9.3** (qué λ estabiliza la varianza). Si la desviación típica de $Y_t$ es proporcional a una potencia de su media, $\operatorname{sd}(Y_t)=c\,\mu_t^{\,1-\lambda}$, entonces $\operatorname{Var}\bigl(Y_t^{(\lambda)}\bigr)\approx c^2$ no depende de $t$ (a primer orden).
 
-**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-delta).** Con $g(y)=(y^{\lambda}-1)/\lambda$ se tiene $g'(y)=y^{\lambda-1}$, también para $\lambda=0$ ($g=\log$, $g'=1/y$). Por el método delta, $\operatorname{Var}g(Y_t)\approx\mu_t^{2\lambda-2}\cdot c^2\mu_t^{2-2\lambda}=c^2$. $\blacksquare$
+**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-delta).** Con $g(y)=(y^{\lambda}-1)/\lambda$ se tiene $g'(y)=y^{\lambda-1}$, también para $\lambda=0$ ($g=\log$, $g'=1/y$). Por el método delta, $\operatorname{Var}g(Y_t)\approx\mu_t^{2\lambda-2}\cdot c^2\mu_t^{2-2\lambda}=c^2$.
 
 ∎
 
@@ -4404,7 +4404,7 @@ $$
 
 y el AR tiene una raíz unitaria ($\phi(1)=0$) si y solo si $\gamma=0$.
 
-**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-adf).** Para $j\ge2$, $X_{t-j}=X_{t-1}-\sum_{i=1}^{j-1}\nabla X_{t-i}$. Al sustituir en la ecuación, $X_t=\bigl(\sum_j\phi_j\bigr)X_{t-1}-\sum_{j\ge2}\phi_j\sum_{i=1}^{j-1}\nabla X_{t-i}+Z_t$. Al intercambiar las sumas, el coeficiente de $\nabla X_{t-i}$ es $-\sum_{j=i+1}^{p+1}\phi_j=\delta_i$. Restando $X_{t-1}$ a ambos lados queda [(9.3)](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#eq:st09-adf). Como $\phi(z)=1-\sum\phi_jz^j$, $\phi(1)=1-\sum\phi_j=-\gamma$. $\blacksquare$
+**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-adf).** Para $j\ge2$, $X_{t-j}=X_{t-1}-\sum_{i=1}^{j-1}\nabla X_{t-i}$. Al sustituir en la ecuación, $X_t=\bigl(\sum_j\phi_j\bigr)X_{t-1}-\sum_{j\ge2}\phi_j\sum_{i=1}^{j-1}\nabla X_{t-i}+Z_t$. Al intercambiar las sumas, el coeficiente de $\nabla X_{t-i}$ es $-\sum_{j=i+1}^{p+1}\phi_j=\delta_i$. Restando $X_{t-1}$ a ambos lados queda [(9.3)](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#eq:st09-adf). Como $\phi(z)=1-\sum\phi_jz^j$, $\phi(1)=1-\sum\phi_j=-\gamma$.
 
 ∎
 
@@ -4466,7 +4466,7 @@ La clave es el numerador.
 
 **Lema 9.5** (la suma que lo cambia todo). $\displaystyle\sum_{t=1}^nX_{t-1}Z_t=\tfrac12\Bigl(X_n^2-\sum_{t=1}^nZ_t^2\Bigr)$.
 
-**Demostración · [Lema 9.5](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-suma).** De $X_t=X_{t-1}+Z_t$, $X_t^2=X_{t-1}^2+2X_{t-1}Z_t+Z_t^2$, es decir $X_{t-1}Z_t=\tfrac12(X_t^2-X_{t-1}^2-Z_t^2)$. Sumando de $t=1$ a $n$, los términos $X_t^2-X_{t-1}^2$ se cancelan en cadena y queda $\tfrac12(X_n^2-X_0^2)-\tfrac12\sum Z_t^2$, con $X_0=0$. $\blacksquare$
+**Demostración · [Lema 9.5](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-suma).** De $X_t=X_{t-1}+Z_t$, $X_t^2=X_{t-1}^2+2X_{t-1}Z_t+Z_t^2$, es decir $X_{t-1}Z_t=\tfrac12(X_t^2-X_{t-1}^2-Z_t^2)$. Sumando de $t=1$ a $n$, los términos $X_t^2-X_{t-1}^2$ se cancelan en cadena y queda $\tfrac12(X_n^2-X_0^2)-\tfrac12\sum Z_t^2$, con $X_0=0$.
 
 ∎
 
@@ -4480,7 +4480,7 @@ $$
 
 Con constante, el denominador usa $W^\mu=W-\int_0^1W$ y el numerador es $\int_0^1W^\mu\,dW=\tfrac12\bigl(W(1)^2-1\bigr)-W(1)\int_0^1W$; con constante y tendencia, $W^\mu$ se reemplaza por los residuos de regresar $W$ sobre $1$ y $r$.
 
-**Demostración · [Teorema 9.6](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-df).** Se divide el numerador y el denominador de $n\hat\gamma$ por $n\sigma^2$ y $n^2\sigma^2$: $n\hat\gamma=\dfrac{(n\sigma^2)^{-1}\sum X_{t-1}Z_t}{(n^2\sigma^2)^{-1}\sum X_{t-1}^2}$. Por el lema [Lema 9.5](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-suma), el numerador es $\tfrac12\bigl(X_n^2/(n\sigma^2)-n^{-1}\sum Z_t^2/\sigma^2\bigr)$. Por el principio de invariancia de Donsker (se enuncia: el paseo reescalado $X_{\lfloor nr\rfloor}/(\sigma\sqrt n)$ converge en distribución a $W(r)$), $X_n/(\sigma\sqrt n)\Rightarrow W(1)$, y por la ley de los grandes números, $n^{-1}\sum Z_t^2\to\sigma^2$: el numerador converge a $\tfrac12(W(1)^2-1)$. En el denominador, $n^{-2}\sigma^{-2}\sum X_{t-1}^2=n^{-1}\sum\bigl(X_{t-1}/(\sigma\sqrt n)\bigr)^2$ es una suma de Riemann de $\int_0^1W^2$ (se enuncia, por el teorema de la aplicación continua). Los dos límites ocurren **juntos**, con el mismo $W$. Para $\tau$, el error estándar es $\hat s/(\sum X_{t-1}^2)^{1/2}$ con $\hat s^2\to\sigma^2$, y al dividir sale la segunda expresión. El caso con constante o tendencia es el mismo argumento con los residuos de la regresión de $X_t$ sobre esos términos, y da el numerador del enunciado. $\blacksquare$
+**Demostración · [Teorema 9.6](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-df).** Se divide el numerador y el denominador de $n\hat\gamma$ por $n\sigma^2$ y $n^2\sigma^2$: $n\hat\gamma=\dfrac{(n\sigma^2)^{-1}\sum X_{t-1}Z_t}{(n^2\sigma^2)^{-1}\sum X_{t-1}^2}$. Por el lema [Lema 9.5](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-suma), el numerador es $\tfrac12\bigl(X_n^2/(n\sigma^2)-n^{-1}\sum Z_t^2/\sigma^2\bigr)$. Por el principio de invariancia de Donsker (se enuncia: el paseo reescalado $X_{\lfloor nr\rfloor}/(\sigma\sqrt n)$ converge en distribución a $W(r)$), $X_n/(\sigma\sqrt n)\Rightarrow W(1)$, y por la ley de los grandes números, $n^{-1}\sum Z_t^2\to\sigma^2$: el numerador converge a $\tfrac12(W(1)^2-1)$. En el denominador, $n^{-2}\sigma^{-2}\sum X_{t-1}^2=n^{-1}\sum\bigl(X_{t-1}/(\sigma\sqrt n)\bigr)^2$ es una suma de Riemann de $\int_0^1W^2$ (se enuncia, por el teorema de la aplicación continua). Los dos límites ocurren **juntos**, con el mismo $W$. Para $\tau$, el error estándar es $\hat s/(\sum X_{t-1}^2)^{1/2}$ con $\hat s^2\to\sigma^2$, y al dividir sale la segunda expresión. El caso con constante o tendencia es el mismo argumento con los residuos de la regresión de $X_t$ sobre esos términos, y da el numerador del enunciado.
 
 ∎
 
@@ -4537,7 +4537,7 @@ Con esa fórmula se obtienen valores iniciales por el **método de los momentos*
 
 **Proposición 9.7** (la huella de un atípico aditivo en la doble diferencia). Si $x_t=n_t+\omega\,\mathbb 1\{t=t_0\}$ (un **atípico aditivo**, *additive outlier*: un valor aislado fuera de lugar), entonces $\nabla\nabla_{12}x_t=\nabla\nabla_{12}n_t+\omega\,(\delta_{t,t_0}-\delta_{t,t_0+1}-\delta_{t,t_0+12}+\delta_{t,t_0+13})$, donde $\delta$ es la delta de Kronecker.
 
-**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-eco).** Por linealidad basta aplicar el operador a $\mathbb 1\{t=t_0\}$. Como $\nabla\nabla_{12}=(1-B)(1-B^{12})=1-B-B^{12}+B^{13}$ y $B^k\mathbb 1\{t=t_0\}=\mathbb 1\{t-k=t_0\}=\mathbb 1\{t=t_0+k\}$, se obtiene $\mathbb 1\{t=t_0\}-\mathbb 1\{t=t_0+1\}-\mathbb 1\{t=t_0+12\}+\mathbb 1\{t=t_0+13\}$. $\blacksquare$
+**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-series-de-tiempo/09-identificacion.html#st09-eco).** Por linealidad basta aplicar el operador a $\mathbb 1\{t=t_0\}$. Como $\nabla\nabla_{12}=(1-B)(1-B^{12})=1-B-B^{12}+B^{13}$ y $B^k\mathbb 1\{t=t_0\}=\mathbb 1\{t-k=t_0\}=\mathbb 1\{t=t_0+k\}$, se obtiene $\mathbb 1\{t=t_0\}-\mathbb 1\{t=t_0+1\}-\mathbb 1\{t=t_0+12\}+\mathbb 1\{t=t_0+13\}$.
 
 ∎
 
@@ -4790,7 +4790,7 @@ $$
 
 con $\Gamma_p=[\gamma(i-j)]_{i,j=1}^p$ y $\gamma_p=(\gamma(1),\dots,\gamma(p))^\top$. Además $\phi$ es el vector de coeficientes del mejor predictor lineal de $X_{p+1}$ a partir de $X_p,\dots,X_1$, y $\sigma^2$ es su error cuadrático medio.
 
-**Demostración · [Teorema 10.1](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-yw).** La ecuación del cap. 4 dice $\gamma(h)-\sum_{k=1}^p\phi_k\gamma(h-k)=0$ para $h=1,\dots,p$ y $=\sigma^2$ para $h=0$. Las $p$ primeras son la fila $h$ de $\Gamma_p\phi=\gamma_p$, y la de $h=0$ da $\sigma^2=\gamma(0)-\phi^\top\gamma_p$. Es el sistema de predicción del cap. 3 con $n=p$: el predictor óptimo con $p$ valores tiene coeficientes $\Gamma_p^{-1}\gamma_p=\phi$ y error $\sigma^2$. $\blacksquare$
+**Demostración · [Teorema 10.1](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-yw).** La ecuación del cap. 4 dice $\gamma(h)-\sum_{k=1}^p\phi_k\gamma(h-k)=0$ para $h=1,\dots,p$ y $=\sigma^2$ para $h=0$. Las $p$ primeras son la fila $h$ de $\Gamma_p\phi=\gamma_p$, y la de $h=0$ da $\sigma^2=\gamma(0)-\phi^\top\gamma_p$. Es el sistema de predicción del cap. 3 con $n=p$: el predictor óptimo con $p$ valores tiene coeficientes $\Gamma_p^{-1}\gamma_p=\phi$ y error $\sigma^2$.
 
 ∎
 
@@ -4800,7 +4800,7 @@ Reemplazando $\gamma$ por $\hat\gamma$ (divisor $n$, como en el [cap. 1](https:/
 
 **Proposición 10.3** (la matriz muestral de Toeplitz es invertible). Si $\hat\gamma(0)>0$, $\hat\Gamma_p$ es definida positiva para todo $p<n$.
 
-**Demostración · [Proposición 10.3](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-yw-inv).** Sea $d_t=x_t-\bar x$ para $1\le t\le n$ y $d_t=0$ fuera de ese rango. Para todo entero $s$, $\sum_{t\in\mathbb Z}d_{t-i}d_{t-j}=\sum_sd_sd_{s+i-j}=n\hat\gamma(i-j)$ (el divisor $n$ es justo el que cuenta cada producto una vez). Entonces, para $c\in\mathbb R^p$, $c^\top\hat\Gamma_pc=\frac1n\sum_{t\in\mathbb Z}\bigl(\sum_{k=1}^pc_kd_{t-k}\bigr)^2\ge0$. Si fuera $0$, todos los números $\sum_kc_kd_{t-k}$ serían cero, que son los coeficientes del producto de polinomios $C(z)D(z)$ con $C(z)=\sum_kc_kz^k$ y $D(z)=\sum_td_tz^t$. Pero $D\ne0$ (porque $\hat\gamma(0)>0$) y el producto de dos polinomios no nulos no es nulo: luego $c=0$. $\blacksquare$
+**Demostración · [Proposición 10.3](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-yw-inv).** Sea $d_t=x_t-\bar x$ para $1\le t\le n$ y $d_t=0$ fuera de ese rango. Para todo entero $s$, $\sum_{t\in\mathbb Z}d_{t-i}d_{t-j}=\sum_sd_sd_{s+i-j}=n\hat\gamma(i-j)$ (el divisor $n$ es justo el que cuenta cada producto una vez). Entonces, para $c\in\mathbb R^p$, $c^\top\hat\Gamma_pc=\frac1n\sum_{t\in\mathbb Z}\bigl(\sum_{k=1}^pc_kd_{t-k}\bigr)^2\ge0$. Si fuera $0$, todos los números $\sum_kc_kd_{t-k}$ serían cero, que son los coeficientes del producto de polinomios $C(z)D(z)$ con $C(z)=\sum_kc_kz^k$ y $D(z)=\sum_td_tz^t$. Pero $D\ne0$ (porque $\hat\gamma(0)>0$) y el producto de dos polinomios no nulos no es nulo: luego $c=0$.
 
 ∎
 
@@ -4838,7 +4838,7 @@ $$
 \hat X_{n+2}=\underbrace{\sum_{j=1}^n\phi_{nj}X_{n+2-j}}_{\text{proyección sobre }H}+a\,U,\qquad a=\frac{\langle X_{n+2},U\rangle}{\|U\|^2}=\frac{\gamma(n+1)-\sum_j\phi_{nj}\gamma(n+1-j)}{v_n}.
 $$
 
-El coeficiente de $X_1$ en $\hat X_{n+2}$ es el de $aU$, es decir $a=\phi_{n+1,n+1}$, que es la fórmula [(10.2)](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#eq:st10-dl-a). Para los demás, $X_{1+k}$ aparece en $U$ con coeficiente $-\phi_{nk}$, y $X_{1+k}=X_{n+2-j}$ con $j=n+1-k$; luego el coeficiente de $X_{n+2-j}$ es $\phi_{nj}-a\,\phi_{n,n+1-j}$. Por último, el error de la proyección sobre $H\oplus\operatorname{span}\{U\}$ es el de la proyección sobre $H$ menos lo que aporta $aU$ (Pitágoras): $v_{n+1}=v_n-a^2\|U\|^2=v_n(1-a^2)$. Y $a$ es la parcial del cap. 3: la correlación entre $X_{n+2}$ y $X_1$ una vez quitado el efecto de los valores intermedios. $\blacksquare$
+El coeficiente de $X_1$ en $\hat X_{n+2}$ es el de $aU$, es decir $a=\phi_{n+1,n+1}$, que es la fórmula [(10.2)](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#eq:st10-dl-a). Para los demás, $X_{1+k}$ aparece en $U$ con coeficiente $-\phi_{nk}$, y $X_{1+k}=X_{n+2-j}$ con $j=n+1-k$; luego el coeficiente de $X_{n+2-j}$ es $\phi_{nj}-a\,\phi_{n,n+1-j}$. Por último, el error de la proyección sobre $H\oplus\operatorname{span}\{U\}$ es el de la proyección sobre $H$ menos lo que aporta $aU$ (Pitágoras): $v_{n+1}=v_n-a^2\|U\|^2=v_n(1-a^2)$. Y $a$ es la parcial del cap. 3: la correlación entre $X_{n+2}$ y $X_1$ una vez quitado el efecto de los valores intermedios.
 
 ∎
 
@@ -4866,7 +4866,7 @@ Yule-Walker iguala momentos. La otra manera, que viene de la regresión, es eleg
 
 **Proposición 10.5** (mínimos cuadrados es máxima verosimilitud condicional). Sea $Z_t\sim\mathrm{N}(0,\sigma^2)$ independiente. La verosimilitud del AR($p$) **condicional** a los $p$ primeros valores es $L_c(\phi,\sigma^2)=(2\pi\sigma^2)^{-(n-p)/2}\exp\{-S(\phi)/(2\sigma^2)\}$. Se maximiza en el $\hat\phi$ que minimiza $S$ y en $\hat\sigma^2=S(\hat\phi)/(n-p)$.
 
-**Demostración · [Proposición 10.5](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-mco-ml).** Dados $x_1,\dots,x_{t-1}$, el valor $x_t$ es normal de media $\sum_i\phi_ix_{t-i}$ y varianza $\sigma^2$, porque $Z_t$ es independiente del pasado. La densidad de $x_{p+1},\dots,x_n$ dados los $p$ primeros es el producto de estas densidades, con logaritmo $-\frac{n-p}2\ln(2\pi\sigma^2)-\frac1{2\sigma^2}S(\phi)$. Para $\sigma^2$ fijo, maximizar en $\phi$ es minimizar $S$; derivando en $\sigma^2$ sale $\hat\sigma^2=S/(n-p)$. $\blacksquare$
+**Demostración · [Proposición 10.5](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-mco-ml).** Dados $x_1,\dots,x_{t-1}$, el valor $x_t$ es normal de media $\sum_i\phi_ix_{t-i}$ y varianza $\sigma^2$, porque $Z_t$ es independiente del pasado. La densidad de $x_{p+1},\dots,x_n$ dados los $p$ primeros es el producto de estas densidades, con logaritmo $-\frac{n-p}2\ln(2\pi\sigma^2)-\frac1{2\sigma^2}S(\phi)$. Para $\sigma^2$ fijo, maximizar en $\phi$ es minimizar $S$; derivando en $\sigma^2$ sale $\hat\sigma^2=S/(n-p)$.
 
 ∎
 
@@ -4898,7 +4898,7 @@ $$
 L=(2\pi)^{-n/2}\Bigl(\prod_{j=1}^nv_{j-1}\Bigr)^{-1/2}\exp\Bigl\{-\frac12\sum_{j=1}^n\frac{(X_j-\hat X_j)^2}{v_{j-1}}\Bigr\}.\tag{10.5}
 $$
 
-**Demostración · [Teorema 10.6](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-verosimilitud).** La densidad conjunta se factoriza con la regla de la cadena, $f(x_1,\dots,x_n)=\prod_{j=1}^nf(x_j\mid x_{j-1},\dots,x_1)$. El error $e_j=X_j-\hat X_j$ es ortogonal a $X_1,\dots,X_{j-1}$ por la caracterización de la proyección (cap. 3); como $(e_j,X_1,\dots,X_{j-1})$ es normal y $e_j$ no tiene correlación con el pasado, **es independiente de él**. Dado el pasado, $X_j=\hat X_j+e_j$ con $\hat X_j$ conocido y $e_j\sim\mathrm N(0,v_{j-1})$: $X_j\mid\text{pasado}\sim\mathrm N(\hat X_j,v_{j-1})$. Multiplicando estas $n$ densidades normales queda [(10.5)](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#eq:st10-ver). $\blacksquare$
+**Demostración · [Teorema 10.6](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-verosimilitud).** La densidad conjunta se factoriza con la regla de la cadena, $f(x_1,\dots,x_n)=\prod_{j=1}^nf(x_j\mid x_{j-1},\dots,x_1)$. El error $e_j=X_j-\hat X_j$ es ortogonal a $X_1,\dots,X_{j-1}$ por la caracterización de la proyección (cap. 3); como $(e_j,X_1,\dots,X_{j-1})$ es normal y $e_j$ no tiene correlación con el pasado, **es independiente de él**. Dado el pasado, $X_j=\hat X_j+e_j$ con $\hat X_j$ conocido y $e_j\sim\mathrm N(0,v_{j-1})$: $X_j\mid\text{pasado}\sim\mathrm N(\hat X_j,v_{j-1})$. Multiplicando estas $n$ densidades normales queda [(10.5)](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#eq:st10-ver).
 
 ∎
 
@@ -4918,7 +4918,7 @@ $$
 c_{n,n-k}=\frac1{v_k}\Bigl[\gamma(n-k)-\sum_{j=0}^{k-1}c_{k,k-j}\,c_{n,n-j}\,v_j\Bigr]\ (k=0,\dots,n-1),\qquad v_n=\gamma(0)-\sum_{j=0}^{n-1}c_{n,n-j}^2\,v_j .\tag{10.7}
 $$
 
-**Demostración · [Teorema 10.7](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-innov).** Las innovaciones $U_1,\dots,U_n$ generan el mismo espacio que $X_1,\dots,X_n$ y son ortogonales, con $\|U_{j+1}\|^2=v_j$. Por la proyección sobre una base ortogonal, $\hat X_{n+1}=\sum_{k=0}^{n-1}\frac{\langle X_{n+1},U_{k+1}\rangle}{v_k}U_{k+1}$, de modo que $c_{n,n-k}=\langle X_{n+1},U_{k+1}\rangle/v_k$. Para calcular el numerador se escribe $U_{k+1}=X_{k+1}-\sum_{j=0}^{k-1}c_{k,k-j}U_{j+1}$ y se toma el producto con $X_{n+1}$: $\langle X_{n+1},U_{k+1}\rangle=\gamma(n-k)-\sum_{j=0}^{k-1}c_{k,k-j}\langle X_{n+1},U_{j+1}\rangle=\gamma(n-k)-\sum_jc_{k,k-j}c_{n,n-j}v_j$. El error es $v_n=\|X_{n+1}\|^2-\|\hat X_{n+1}\|^2=\gamma(0)-\sum_jc_{n,n-j}^2v_j$ por Pitágoras. $\blacksquare$
+**Demostración · [Teorema 10.7](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-innov).** Las innovaciones $U_1,\dots,U_n$ generan el mismo espacio que $X_1,\dots,X_n$ y son ortogonales, con $\|U_{j+1}\|^2=v_j$. Por la proyección sobre una base ortogonal, $\hat X_{n+1}=\sum_{k=0}^{n-1}\frac{\langle X_{n+1},U_{k+1}\rangle}{v_k}U_{k+1}$, de modo que $c_{n,n-k}=\langle X_{n+1},U_{k+1}\rangle/v_k$. Para calcular el numerador se escribe $U_{k+1}=X_{k+1}-\sum_{j=0}^{k-1}c_{k,k-j}U_{j+1}$ y se toma el producto con $X_{n+1}$: $\langle X_{n+1},U_{k+1}\rangle=\gamma(n-k)-\sum_{j=0}^{k-1}c_{k,k-j}\langle X_{n+1},U_{j+1}\rangle=\gamma(n-k)-\sum_jc_{k,k-j}c_{n,n-j}v_j$. El error es $v_n=\|X_{n+1}\|^2-\|\hat X_{n+1}\|^2=\gamma(0)-\sum_jc_{n,n-j}^2v_j$ por Pitágoras.
 
 ∎
 
@@ -4962,7 +4962,7 @@ $$
 E(X\mid Y=y)=\mu_X+\Sigma_{XY}\Sigma_{YY}^{-1}(y-\mu_Y),\qquad \operatorname{Var}(X\mid Y=y)=\Sigma_{XX}-\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX}.
 $$
 
-**Demostración · [Lema 10.9](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-lema-normal).** Sea $W=X-\mu_X-\Sigma_{XY}\Sigma_{YY}^{-1}(Y-\mu_Y)$. Es combinación lineal de $(X,Y)$, así que $(W,Y)$ es normal conjunta. Su covarianza es $\operatorname{Cov}(W,Y)=\Sigma_{XY}-\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YY}=0$, y para normales conjuntas «sin correlación» significa «independientes»: $W$ es independiente de $Y$. Por tanto, dado $Y=y$, $X=W+\mu_X+\Sigma_{XY}\Sigma_{YY}^{-1}(y-\mu_Y)$ es normal con la media escrita y la varianza de $W$, que vale $\Sigma_{XX}-2\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX}+\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YY}\Sigma_{YY}^{-1}\Sigma_{YX}=\Sigma_{XX}-\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX}$. $\blacksquare$
+**Demostración · [Lema 10.9](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-lema-normal).** Sea $W=X-\mu_X-\Sigma_{XY}\Sigma_{YY}^{-1}(Y-\mu_Y)$. Es combinación lineal de $(X,Y)$, así que $(W,Y)$ es normal conjunta. Su covarianza es $\operatorname{Cov}(W,Y)=\Sigma_{XY}-\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YY}=0$, y para normales conjuntas «sin correlación» significa «independientes»: $W$ es independiente de $Y$. Por tanto, dado $Y=y$, $X=W+\mu_X+\Sigma_{XY}\Sigma_{YY}^{-1}(y-\mu_Y)$ es normal con la media escrita y la varianza de $W$, que vale $\Sigma_{XX}-2\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX}+\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YY}\Sigma_{YY}^{-1}\Sigma_{YX}=\Sigma_{XX}-\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX}$.
 
 ∎
 
@@ -4976,7 +4976,7 @@ $$
 
 Además, $v_t\sim\mathrm N(0,F_t)$ y las innovaciones son independientes entre sí.
 
-**Demostración · [Teorema 10.10](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-kalman).** Por inducción. Para $t=1$ vale la hipótesis inicial $\alpha_1\sim\mathrm N(a_1,P_1)$. Supóngase que $\alpha_t\mid y_{1:t-1}\sim\mathrm N(a_t,P_t)$. Como $y_t=M\alpha_t+\varepsilon_t$ con $\varepsilon_t$ independiente, dado $y_{1:t-1}$ el par $(\alpha_t,y_t)$ es normal conjunto, con medias $(a_t,Ma_t)$, $\operatorname{Var}(\alpha_t)=P_t$, $\operatorname{Var}(y_t)=MP_tM^\top+H=F_t$ y $\operatorname{Cov}(\alpha_t,y_t)=P_tM^\top$. El lema da $\alpha_t\mid y_{1:t}\sim\mathrm N\bigl(a_t+P_tM^\top F_t^{-1}(y_t-Ma_t),\ P_t-P_tM^\top F_t^{-1}MP_t\bigr)$, que es la primera mitad de [(10.9)](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#eq:st10-kalman). Luego $\alpha_{t+1}=T\alpha_t+R\eta_t$ con $\eta_t$ independiente de todo lo anterior: es normal con media $Ta_{t|t}$ y varianza $TP_{t|t}T^\top+RQR^\top$. Finalmente, $v_t=y_t-Ma_t$ tiene media $0$ y varianza $F_t$ dado el pasado, y su distribución condicional no depende del pasado: son independientes. $\blacksquare$
+**Demostración · [Teorema 10.10](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-kalman).** Por inducción. Para $t=1$ vale la hipótesis inicial $\alpha_1\sim\mathrm N(a_1,P_1)$. Supóngase que $\alpha_t\mid y_{1:t-1}\sim\mathrm N(a_t,P_t)$. Como $y_t=M\alpha_t+\varepsilon_t$ con $\varepsilon_t$ independiente, dado $y_{1:t-1}$ el par $(\alpha_t,y_t)$ es normal conjunto, con medias $(a_t,Ma_t)$, $\operatorname{Var}(\alpha_t)=P_t$, $\operatorname{Var}(y_t)=MP_tM^\top+H=F_t$ y $\operatorname{Cov}(\alpha_t,y_t)=P_tM^\top$. El lema da $\alpha_t\mid y_{1:t}\sim\mathrm N\bigl(a_t+P_tM^\top F_t^{-1}(y_t-Ma_t),\ P_t-P_tM^\top F_t^{-1}MP_t\bigr)$, que es la primera mitad de [(10.9)](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#eq:st10-kalman). Luego $\alpha_{t+1}=T\alpha_t+R\eta_t$ con $\eta_t$ independiente de todo lo anterior: es normal con media $Ta_{t|t}$ y varianza $TP_{t|t}T^\top+RQR^\top$. Finalmente, $v_t=y_t-Ma_t$ tiene media $0$ y varianza $F_t$ dado el pasado, y su distribución condicional no depende del pasado: son independientes.
 
 ∎
 
@@ -5439,7 +5439,7 @@ Lo notable de un atípico aditivo es el patrón que deja en los residuos.
 
 **Proposición 11.3** (un atípico aditivo se reparte en los residuos con los pesos π). Sea $\{x^*_t\}$ un ARIMA invertible con $\pi(B)x^*_t=Z_t$ ($\pi_0=1$) y se observa $x_t=x^*_t+\omega\,\mathbf 1[t=\tau]$. Los residuos del modelo, calculados con el modelo verdadero, son $\hat Z_t=Z_t+\omega\,\pi_{t-\tau}$ (con $\pi_j=0$ si $j<0$): el atípico aparece completo en $t=\tau$ y de allí en adelante se reparte con los pesos $\pi_1,\pi_2,\dots$, que decaen.
 
-**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-series-de-tiempo/11-diagnostico-y-prediccion.html#st11-ao).** Por linealidad, $\hat Z_t=\pi(B)x_t=\pi(B)x^*_t+\omega\,\pi(B)\mathbf 1[\,\cdot=\tau]_t=Z_t+\omega\sum_j\pi_j\mathbf 1[t-j=\tau]=Z_t+\omega\pi_{t-\tau}$. $\blacksquare$
+**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-series-de-tiempo/11-diagnostico-y-prediccion.html#st11-ao).** Por linealidad, $\hat Z_t=\pi(B)x_t=\pi(B)x^*_t+\omega\,\pi(B)\mathbf 1[\,\cdot=\tau]_t=Z_t+\omega\sum_j\pi_j\mathbf 1[t-j=\tau]=Z_t+\omega\pi_{t-\tau}$.
 
 ∎
 
@@ -5501,7 +5501,7 @@ $$
 
 su error es $X_{n+h}-P_nX_{n+h}=\sum_{j=0}^{h-1}\psi_jZ_{n+h-j}$ y su varianza, $v(h)=\sigma^2\sum_{j=0}^{h-1}\psi_j^2$.
 
-**Demostración · [Proposición 11.4](https://aaramirez.github.io/mate-series-de-tiempo/11-diagnostico-y-prediccion.html#st11-pred-h).** Por invertibilidad, cada $Z_s$ con $s\le n$ pertenece al espacio generado por $X_s,X_{s-1},\dots$, es decir, al pasado $\mathcal H$. La suma $S=\sum_{j\ge h}\psi_jZ_{n+h-j}$ solo contiene innovaciones de tiempo $\le n$, luego está en $\mathcal H$. El error $E=X_{n+h}-S=\sum_{j<h}\psi_jZ_{n+h-j}$ solo contiene innovaciones de tiempo $n+1,\dots,n+h$, y como $Z_s\perp\mathcal H$ para $s>n$ (no tienen correlación con $Z_s$ del pasado ni, por tanto, con $\mathcal H$), $E\perp\mathcal H$. Por la caracterización de la proyección por ortogonalidad, $S=P_nX_{n+h}$. La varianza de $E$ es la de una suma de ruidos blancos sin correlación con pesos $\psi_j$: $\sigma^2\sum_{j<h}\psi_j^2$. $\blacksquare$
+**Demostración · [Proposición 11.4](https://aaramirez.github.io/mate-series-de-tiempo/11-diagnostico-y-prediccion.html#st11-pred-h).** Por invertibilidad, cada $Z_s$ con $s\le n$ pertenece al espacio generado por $X_s,X_{s-1},\dots$, es decir, al pasado $\mathcal H$. La suma $S=\sum_{j\ge h}\psi_jZ_{n+h-j}$ solo contiene innovaciones de tiempo $\le n$, luego está en $\mathcal H$. El error $E=X_{n+h}-S=\sum_{j<h}\psi_jZ_{n+h-j}$ solo contiene innovaciones de tiempo $n+1,\dots,n+h$, y como $Z_s\perp\mathcal H$ para $s>n$ (no tienen correlación con $Z_s$ del pasado ni, por tanto, con $\mathcal H$), $E\perp\mathcal H$. Por la caracterización de la proyección por ortogonalidad, $S=P_nX_{n+h}$. La varianza de $E$ es la de una suma de ruidos blancos sin correlación con pesos $\psi_j$: $\sigma^2\sum_{j<h}\psi_j^2$.
 
 ∎
 
@@ -5509,7 +5509,7 @@ Ahora se ve lo que dice el predictor sobre el futuro.
 
 **Proposición 11.5** (el error de predicción crece con h). $v(h)$ es creciente en $h$. Si el proceso es estacionario (ARMA causal), $v(h)\uparrow\gamma(0)=\sigma^2\sum_j\psi_j^2<\infty$. Si es un ARIMA con $d\ge1$ y $\theta(1)\ne0$, $v(h)\to\infty$, y para $d=1$ $v(h)\sim\sigma^2c^2h$ con $c=\theta(1)/\phi(1)$.
 
-**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-series-de-tiempo/11-diagnostico-y-prediccion.html#st11-v-h).** $v(h+1)-v(h)=\sigma^2\psi_h^2\ge0$, luego $v$ crece. En el caso estacionario, $\sum\psi_j^2<\infty$ (los $\psi_j$ decaen geométricamente) y las sumas parciales tienden a $\gamma(0)/\sigma^2$ ([cap. 5](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html)). En el integrado con $d=1$, la proposición sobre los pesos $\psi$ del [cap. 7](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html) da $\psi_j\to c\ne0$; entonces $\psi_j^2\ge c^2/2$ para $j\ge J$ y la suma supera $(h-J)c^2/2\to\infty$; con más precisión, $\tfrac1h\sum_{j<h}\psi_j^2\to c^2$ (promedio de Cesàro). Con $d\ge2$ los $\psi_j$ crecen y diverge más rápido. $\blacksquare$
+**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-series-de-tiempo/11-diagnostico-y-prediccion.html#st11-v-h).** $v(h+1)-v(h)=\sigma^2\psi_h^2\ge0$, luego $v$ crece. En el caso estacionario, $\sum\psi_j^2<\infty$ (los $\psi_j$ decaen geométricamente) y las sumas parciales tienden a $\gamma(0)/\sigma^2$ ([cap. 5](https://aaramirez.github.io/mate-series-de-tiempo/05-arma.html)). En el integrado con $d=1$, la proposición sobre los pesos $\psi$ del [cap. 7](https://aaramirez.github.io/mate-series-de-tiempo/07-arima.html) da $\psi_j\to c\ne0$; entonces $\psi_j^2\ge c^2/2$ para $j\ge J$ y la suma supera $(h-J)c^2/2\to\infty$; con más precisión, $\tfrac1h\sum_{j<h}\psi_j^2\to c^2$ (promedio de Cesàro). Con $d\ge2$ los $\psi_j$ crecen y diverge más rápido.
 
 ∎
 

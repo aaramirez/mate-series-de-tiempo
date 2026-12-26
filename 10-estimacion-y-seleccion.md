@@ -35,7 +35,7 @@ $$
 
 con $\Gamma_p=[\gamma(i-j)]_{i,j=1}^p$ y $\gamma_p=(\gamma(1),\dots,\gamma(p))^\top$. Además $\phi$ es el vector de coeficientes del mejor predictor lineal de $X_{p+1}$ a partir de $X_p,\dots,X_1$, y $\sigma^2$ es su error cuadrático medio.
 
-**Demostración · [Teorema 10.1](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-yw).** La ecuación del cap. 4 dice $\gamma(h)-\sum_{k=1}^p\phi_k\gamma(h-k)=0$ para $h=1,\dots,p$ y $=\sigma^2$ para $h=0$. Las $p$ primeras son la fila $h$ de $\Gamma_p\phi=\gamma_p$, y la de $h=0$ da $\sigma^2=\gamma(0)-\phi^\top\gamma_p$. Es el sistema de predicción del cap. 3 con $n=p$: el predictor óptimo con $p$ valores tiene coeficientes $\Gamma_p^{-1}\gamma_p=\phi$ y error $\sigma^2$. $\blacksquare$
+**Demostración · [Teorema 10.1](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-yw).** La ecuación del cap. 4 dice $\gamma(h)-\sum_{k=1}^p\phi_k\gamma(h-k)=0$ para $h=1,\dots,p$ y $=\sigma^2$ para $h=0$. Las $p$ primeras son la fila $h$ de $\Gamma_p\phi=\gamma_p$, y la de $h=0$ da $\sigma^2=\gamma(0)-\phi^\top\gamma_p$. Es el sistema de predicción del cap. 3 con $n=p$: el predictor óptimo con $p$ valores tiene coeficientes $\Gamma_p^{-1}\gamma_p=\phi$ y error $\sigma^2$.
 
 ∎
 
@@ -45,7 +45,7 @@ Reemplazando $\gamma$ por $\hat\gamma$ (divisor $n$, como en el [cap. 1](https:/
 
 **Proposición 10.3** (la matriz muestral de Toeplitz es invertible). Si $\hat\gamma(0)>0$, $\hat\Gamma_p$ es definida positiva para todo $p<n$.
 
-**Demostración · [Proposición 10.3](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-yw-inv).** Sea $d_t=x_t-\bar x$ para $1\le t\le n$ y $d_t=0$ fuera de ese rango. Para todo entero $s$, $\sum_{t\in\mathbb Z}d_{t-i}d_{t-j}=\sum_sd_sd_{s+i-j}=n\hat\gamma(i-j)$ (el divisor $n$ es justo el que cuenta cada producto una vez). Entonces, para $c\in\mathbb R^p$, $c^\top\hat\Gamma_pc=\frac1n\sum_{t\in\mathbb Z}\bigl(\sum_{k=1}^pc_kd_{t-k}\bigr)^2\ge0$. Si fuera $0$, todos los números $\sum_kc_kd_{t-k}$ serían cero, que son los coeficientes del producto de polinomios $C(z)D(z)$ con $C(z)=\sum_kc_kz^k$ y $D(z)=\sum_td_tz^t$. Pero $D\ne0$ (porque $\hat\gamma(0)>0$) y el producto de dos polinomios no nulos no es nulo: luego $c=0$. $\blacksquare$
+**Demostración · [Proposición 10.3](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-yw-inv).** Sea $d_t=x_t-\bar x$ para $1\le t\le n$ y $d_t=0$ fuera de ese rango. Para todo entero $s$, $\sum_{t\in\mathbb Z}d_{t-i}d_{t-j}=\sum_sd_sd_{s+i-j}=n\hat\gamma(i-j)$ (el divisor $n$ es justo el que cuenta cada producto una vez). Entonces, para $c\in\mathbb R^p$, $c^\top\hat\Gamma_pc=\frac1n\sum_{t\in\mathbb Z}\bigl(\sum_{k=1}^pc_kd_{t-k}\bigr)^2\ge0$. Si fuera $0$, todos los números $\sum_kc_kd_{t-k}$ serían cero, que son los coeficientes del producto de polinomios $C(z)D(z)$ con $C(z)=\sum_kc_kz^k$ y $D(z)=\sum_td_tz^t$. Pero $D\ne0$ (porque $\hat\gamma(0)>0$) y el producto de dos polinomios no nulos no es nulo: luego $c=0$.
 
 ∎
 
@@ -83,7 +83,7 @@ $$
 \hat X_{n+2}=\underbrace{\sum_{j=1}^n\phi_{nj}X_{n+2-j}}_{\text{proyección sobre }H}+a\,U,\qquad a=\frac{\langle X_{n+2},U\rangle}{\|U\|^2}=\frac{\gamma(n+1)-\sum_j\phi_{nj}\gamma(n+1-j)}{v_n}.
 $$
 
-El coeficiente de $X_1$ en $\hat X_{n+2}$ es el de $aU$, es decir $a=\phi_{n+1,n+1}$, que es la fórmula [(10.2)](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#eq:st10-dl-a). Para los demás, $X_{1+k}$ aparece en $U$ con coeficiente $-\phi_{nk}$, y $X_{1+k}=X_{n+2-j}$ con $j=n+1-k$; luego el coeficiente de $X_{n+2-j}$ es $\phi_{nj}-a\,\phi_{n,n+1-j}$. Por último, el error de la proyección sobre $H\oplus\operatorname{span}\{U\}$ es el de la proyección sobre $H$ menos lo que aporta $aU$ (Pitágoras): $v_{n+1}=v_n-a^2\|U\|^2=v_n(1-a^2)$. Y $a$ es la parcial del cap. 3: la correlación entre $X_{n+2}$ y $X_1$ una vez quitado el efecto de los valores intermedios. $\blacksquare$
+El coeficiente de $X_1$ en $\hat X_{n+2}$ es el de $aU$, es decir $a=\phi_{n+1,n+1}$, que es la fórmula [(10.2)](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#eq:st10-dl-a). Para los demás, $X_{1+k}$ aparece en $U$ con coeficiente $-\phi_{nk}$, y $X_{1+k}=X_{n+2-j}$ con $j=n+1-k$; luego el coeficiente de $X_{n+2-j}$ es $\phi_{nj}-a\,\phi_{n,n+1-j}$. Por último, el error de la proyección sobre $H\oplus\operatorname{span}\{U\}$ es el de la proyección sobre $H$ menos lo que aporta $aU$ (Pitágoras): $v_{n+1}=v_n-a^2\|U\|^2=v_n(1-a^2)$. Y $a$ es la parcial del cap. 3: la correlación entre $X_{n+2}$ y $X_1$ una vez quitado el efecto de los valores intermedios.
 
 ∎
 
@@ -111,7 +111,7 @@ Yule-Walker iguala momentos. La otra manera, que viene de la regresión, es eleg
 
 **Proposición 10.5** (mínimos cuadrados es máxima verosimilitud condicional). Sea $Z_t\sim\mathrm{N}(0,\sigma^2)$ independiente. La verosimilitud del AR($p$) **condicional** a los $p$ primeros valores es $L_c(\phi,\sigma^2)=(2\pi\sigma^2)^{-(n-p)/2}\exp\{-S(\phi)/(2\sigma^2)\}$. Se maximiza en el $\hat\phi$ que minimiza $S$ y en $\hat\sigma^2=S(\hat\phi)/(n-p)$.
 
-**Demostración · [Proposición 10.5](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-mco-ml).** Dados $x_1,\dots,x_{t-1}$, el valor $x_t$ es normal de media $\sum_i\phi_ix_{t-i}$ y varianza $\sigma^2$, porque $Z_t$ es independiente del pasado. La densidad de $x_{p+1},\dots,x_n$ dados los $p$ primeros es el producto de estas densidades, con logaritmo $-\frac{n-p}2\ln(2\pi\sigma^2)-\frac1{2\sigma^2}S(\phi)$. Para $\sigma^2$ fijo, maximizar en $\phi$ es minimizar $S$; derivando en $\sigma^2$ sale $\hat\sigma^2=S/(n-p)$. $\blacksquare$
+**Demostración · [Proposición 10.5](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-mco-ml).** Dados $x_1,\dots,x_{t-1}$, el valor $x_t$ es normal de media $\sum_i\phi_ix_{t-i}$ y varianza $\sigma^2$, porque $Z_t$ es independiente del pasado. La densidad de $x_{p+1},\dots,x_n$ dados los $p$ primeros es el producto de estas densidades, con logaritmo $-\frac{n-p}2\ln(2\pi\sigma^2)-\frac1{2\sigma^2}S(\phi)$. Para $\sigma^2$ fijo, maximizar en $\phi$ es minimizar $S$; derivando en $\sigma^2$ sale $\hat\sigma^2=S/(n-p)$.
 
 ∎
 
@@ -143,7 +143,7 @@ $$
 L=(2\pi)^{-n/2}\Bigl(\prod_{j=1}^nv_{j-1}\Bigr)^{-1/2}\exp\Bigl\{-\frac12\sum_{j=1}^n\frac{(X_j-\hat X_j)^2}{v_{j-1}}\Bigr\}.\tag{10.5}
 $$
 
-**Demostración · [Teorema 10.6](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-verosimilitud).** La densidad conjunta se factoriza con la regla de la cadena, $f(x_1,\dots,x_n)=\prod_{j=1}^nf(x_j\mid x_{j-1},\dots,x_1)$. El error $e_j=X_j-\hat X_j$ es ortogonal a $X_1,\dots,X_{j-1}$ por la caracterización de la proyección (cap. 3); como $(e_j,X_1,\dots,X_{j-1})$ es normal y $e_j$ no tiene correlación con el pasado, **es independiente de él**. Dado el pasado, $X_j=\hat X_j+e_j$ con $\hat X_j$ conocido y $e_j\sim\mathrm N(0,v_{j-1})$: $X_j\mid\text{pasado}\sim\mathrm N(\hat X_j,v_{j-1})$. Multiplicando estas $n$ densidades normales queda [(10.5)](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#eq:st10-ver). $\blacksquare$
+**Demostración · [Teorema 10.6](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-verosimilitud).** La densidad conjunta se factoriza con la regla de la cadena, $f(x_1,\dots,x_n)=\prod_{j=1}^nf(x_j\mid x_{j-1},\dots,x_1)$. El error $e_j=X_j-\hat X_j$ es ortogonal a $X_1,\dots,X_{j-1}$ por la caracterización de la proyección (cap. 3); como $(e_j,X_1,\dots,X_{j-1})$ es normal y $e_j$ no tiene correlación con el pasado, **es independiente de él**. Dado el pasado, $X_j=\hat X_j+e_j$ con $\hat X_j$ conocido y $e_j\sim\mathrm N(0,v_{j-1})$: $X_j\mid\text{pasado}\sim\mathrm N(\hat X_j,v_{j-1})$. Multiplicando estas $n$ densidades normales queda [(10.5)](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#eq:st10-ver).
 
 ∎
 
@@ -163,7 +163,7 @@ $$
 c_{n,n-k}=\frac1{v_k}\Bigl[\gamma(n-k)-\sum_{j=0}^{k-1}c_{k,k-j}\,c_{n,n-j}\,v_j\Bigr]\ (k=0,\dots,n-1),\qquad v_n=\gamma(0)-\sum_{j=0}^{n-1}c_{n,n-j}^2\,v_j .\tag{10.7}
 $$
 
-**Demostración · [Teorema 10.7](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-innov).** Las innovaciones $U_1,\dots,U_n$ generan el mismo espacio que $X_1,\dots,X_n$ y son ortogonales, con $\|U_{j+1}\|^2=v_j$. Por la proyección sobre una base ortogonal, $\hat X_{n+1}=\sum_{k=0}^{n-1}\frac{\langle X_{n+1},U_{k+1}\rangle}{v_k}U_{k+1}$, de modo que $c_{n,n-k}=\langle X_{n+1},U_{k+1}\rangle/v_k$. Para calcular el numerador se escribe $U_{k+1}=X_{k+1}-\sum_{j=0}^{k-1}c_{k,k-j}U_{j+1}$ y se toma el producto con $X_{n+1}$: $\langle X_{n+1},U_{k+1}\rangle=\gamma(n-k)-\sum_{j=0}^{k-1}c_{k,k-j}\langle X_{n+1},U_{j+1}\rangle=\gamma(n-k)-\sum_jc_{k,k-j}c_{n,n-j}v_j$. El error es $v_n=\|X_{n+1}\|^2-\|\hat X_{n+1}\|^2=\gamma(0)-\sum_jc_{n,n-j}^2v_j$ por Pitágoras. $\blacksquare$
+**Demostración · [Teorema 10.7](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-innov).** Las innovaciones $U_1,\dots,U_n$ generan el mismo espacio que $X_1,\dots,X_n$ y son ortogonales, con $\|U_{j+1}\|^2=v_j$. Por la proyección sobre una base ortogonal, $\hat X_{n+1}=\sum_{k=0}^{n-1}\frac{\langle X_{n+1},U_{k+1}\rangle}{v_k}U_{k+1}$, de modo que $c_{n,n-k}=\langle X_{n+1},U_{k+1}\rangle/v_k$. Para calcular el numerador se escribe $U_{k+1}=X_{k+1}-\sum_{j=0}^{k-1}c_{k,k-j}U_{j+1}$ y se toma el producto con $X_{n+1}$: $\langle X_{n+1},U_{k+1}\rangle=\gamma(n-k)-\sum_{j=0}^{k-1}c_{k,k-j}\langle X_{n+1},U_{j+1}\rangle=\gamma(n-k)-\sum_jc_{k,k-j}c_{n,n-j}v_j$. El error es $v_n=\|X_{n+1}\|^2-\|\hat X_{n+1}\|^2=\gamma(0)-\sum_jc_{n,n-j}^2v_j$ por Pitágoras.
 
 ∎
 
@@ -207,7 +207,7 @@ $$
 E(X\mid Y=y)=\mu_X+\Sigma_{XY}\Sigma_{YY}^{-1}(y-\mu_Y),\qquad \operatorname{Var}(X\mid Y=y)=\Sigma_{XX}-\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX}.
 $$
 
-**Demostración · [Lema 10.9](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-lema-normal).** Sea $W=X-\mu_X-\Sigma_{XY}\Sigma_{YY}^{-1}(Y-\mu_Y)$. Es combinación lineal de $(X,Y)$, así que $(W,Y)$ es normal conjunta. Su covarianza es $\operatorname{Cov}(W,Y)=\Sigma_{XY}-\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YY}=0$, y para normales conjuntas «sin correlación» significa «independientes»: $W$ es independiente de $Y$. Por tanto, dado $Y=y$, $X=W+\mu_X+\Sigma_{XY}\Sigma_{YY}^{-1}(y-\mu_Y)$ es normal con la media escrita y la varianza de $W$, que vale $\Sigma_{XX}-2\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX}+\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YY}\Sigma_{YY}^{-1}\Sigma_{YX}=\Sigma_{XX}-\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX}$. $\blacksquare$
+**Demostración · [Lema 10.9](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-lema-normal).** Sea $W=X-\mu_X-\Sigma_{XY}\Sigma_{YY}^{-1}(Y-\mu_Y)$. Es combinación lineal de $(X,Y)$, así que $(W,Y)$ es normal conjunta. Su covarianza es $\operatorname{Cov}(W,Y)=\Sigma_{XY}-\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YY}=0$, y para normales conjuntas «sin correlación» significa «independientes»: $W$ es independiente de $Y$. Por tanto, dado $Y=y$, $X=W+\mu_X+\Sigma_{XY}\Sigma_{YY}^{-1}(y-\mu_Y)$ es normal con la media escrita y la varianza de $W$, que vale $\Sigma_{XX}-2\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX}+\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YY}\Sigma_{YY}^{-1}\Sigma_{YX}=\Sigma_{XX}-\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX}$.
 
 ∎
 
@@ -221,7 +221,7 @@ $$
 
 Además, $v_t\sim\mathrm N(0,F_t)$ y las innovaciones son independientes entre sí.
 
-**Demostración · [Teorema 10.10](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-kalman).** Por inducción. Para $t=1$ vale la hipótesis inicial $\alpha_1\sim\mathrm N(a_1,P_1)$. Supóngase que $\alpha_t\mid y_{1:t-1}\sim\mathrm N(a_t,P_t)$. Como $y_t=M\alpha_t+\varepsilon_t$ con $\varepsilon_t$ independiente, dado $y_{1:t-1}$ el par $(\alpha_t,y_t)$ es normal conjunto, con medias $(a_t,Ma_t)$, $\operatorname{Var}(\alpha_t)=P_t$, $\operatorname{Var}(y_t)=MP_tM^\top+H=F_t$ y $\operatorname{Cov}(\alpha_t,y_t)=P_tM^\top$. El lema da $\alpha_t\mid y_{1:t}\sim\mathrm N\bigl(a_t+P_tM^\top F_t^{-1}(y_t-Ma_t),\ P_t-P_tM^\top F_t^{-1}MP_t\bigr)$, que es la primera mitad de [(10.9)](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#eq:st10-kalman). Luego $\alpha_{t+1}=T\alpha_t+R\eta_t$ con $\eta_t$ independiente de todo lo anterior: es normal con media $Ta_{t|t}$ y varianza $TP_{t|t}T^\top+RQR^\top$. Finalmente, $v_t=y_t-Ma_t$ tiene media $0$ y varianza $F_t$ dado el pasado, y su distribución condicional no depende del pasado: son independientes. $\blacksquare$
+**Demostración · [Teorema 10.10](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#st10-kalman).** Por inducción. Para $t=1$ vale la hipótesis inicial $\alpha_1\sim\mathrm N(a_1,P_1)$. Supóngase que $\alpha_t\mid y_{1:t-1}\sim\mathrm N(a_t,P_t)$. Como $y_t=M\alpha_t+\varepsilon_t$ con $\varepsilon_t$ independiente, dado $y_{1:t-1}$ el par $(\alpha_t,y_t)$ es normal conjunto, con medias $(a_t,Ma_t)$, $\operatorname{Var}(\alpha_t)=P_t$, $\operatorname{Var}(y_t)=MP_tM^\top+H=F_t$ y $\operatorname{Cov}(\alpha_t,y_t)=P_tM^\top$. El lema da $\alpha_t\mid y_{1:t}\sim\mathrm N\bigl(a_t+P_tM^\top F_t^{-1}(y_t-Ma_t),\ P_t-P_tM^\top F_t^{-1}MP_t\bigr)$, que es la primera mitad de [(10.9)](https://aaramirez.github.io/mate-series-de-tiempo/10-estimacion-y-seleccion.html#eq:st10-kalman). Luego $\alpha_{t+1}=T\alpha_t+R\eta_t$ con $\eta_t$ independiente de todo lo anterior: es normal con media $Ta_{t|t}$ y varianza $TP_{t|t}T^\top+RQR^\top$. Finalmente, $v_t=y_t-Ma_t$ tiene media $0$ y varianza $F_t$ dado el pasado, y su distribución condicional no depende del pasado: son independientes.
 
 ∎
 
