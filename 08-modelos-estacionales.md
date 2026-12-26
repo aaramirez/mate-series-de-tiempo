@@ -404,7 +404,7 @@ Rscript sarima_pasajeros.R
 
 **Pista**
 
-`w = np.log(demanda()).diff().diff(12).dropna()` y `acf(w, nlags=13)` de `statsmodels.tsa.stattools`.
+`x = np.log(demanda())`, `w = x.diff().diff(12).dropna()` y `acf(w, nlags=13)` de `statsmodels.tsa.stattools`.
 
 **Solución.** $r_1=-0{,}317$, $r_{11}=0{,}161$, $r_{12}=-0{,}451$, $r_{13}=0{,}163$ con $n=227$ y banda $\pm0{,}130$. El producto $r_1r_{12}=0{,}143$ es cercano a $r_{11}$ y $r_{13}$ (diferencias de $0{,}02$, dentro del error de muestreo), así que la estructura de las líneas aéreas es razonable para proponerla; los demás retardos hasta el 13 tienen poca estructura, aunque tres superan la banda $\pm0{,}130$ ($r_5=-0{,}192$, $r_7=0{,}148$ y $r_{10}=0{,}153$), sin formar el patrón estacional.
 
